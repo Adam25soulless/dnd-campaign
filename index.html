@@ -4,146 +4,344 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0b10">
+<meta name="color-scheme" content="dark">
 <title>سجل الحملة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0b10;--top:#2a1d38;--c1:#17131c;--c2:#211a29;--ln:#3b2f48;--gold:#d8ab4e;--tx:#efe6d8;--mu:#a094ae;--rd:#d24b44;--ok:#52b583;--hdbg:#0d0b10ee;--navbg:#120e17f2;--pk:#1c1710;--pkb:#5a4a26;--done:#3b2d10;--tvbg:radial-gradient(circle at 50% 0,#1d1526,#0f0c14);--rad:14px;--rad2:12px;--rad3:10px;--glow:none;--pat:none;--ls:0px;--nav:64px}
-body[data-theme=crimson]{--bg:#0e0708;--top:#3a1216;--c1:#1b0e10;--c2:#2a1418;--ln:#5e2b31;--gold:#e8643e;--tx:#f4e4df;--mu:#b89892;--rd:#ff6b6b;--ok:#72c492;--hdbg:#0e0708ee;--navbg:#140a0cf2;--pk:#221110;--pkb:#7a3a2c;--done:#4a1e16;--tvbg:radial-gradient(circle at 50% 0,#2a1013,#0c0607);--rad:3px;--rad2:2px;--rad3:2px;--glow:inset 0 0 0 1px #ffffff0a;--pat:repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 16px);--ls:.6px}
-body[data-theme=arcane]{--bg:#060c18;--top:#12315c;--c1:#0e1a2e;--c2:#15263f;--ln:#2b4c7c;--gold:#5cd2ff;--tx:#e4f1ff;--mu:#8fa9c8;--rd:#ff6b8a;--ok:#5ce0a0;--hdbg:#060c18ee;--navbg:#0a1424f2;--pk:#10213a;--pkb:#3a6aa8;--done:#10426a;--tvbg:radial-gradient(circle at 50% 0,#12315c,#070d19);--rad:22px;--rad2:18px;--rad3:14px;--glow:0 0 16px #5cd2ff22;--pat:radial-gradient(circle at 85% 8%,#5cd2ff14,transparent 35%);--ls:0px}
-body[data-theme=abyss]{--bg:#040909;--top:#0b2a28;--c1:#0a1413;--c2:#101f1e;--ln:#1f3f3b;--gold:#4ee0b4;--tx:#d6ece6;--mu:#76a198;--rd:#ff7a6b;--ok:#4ee0b4;--hdbg:#040909ee;--navbg:#071110f2;--pk:#0d1a18;--pkb:#2a5a52;--done:#0d3a33;--tvbg:radial-gradient(circle at 50% 0,#0b2a28,#040808);--rad:0px;--rad2:0px;--rad3:0px;--glow:none;--pat:repeating-linear-gradient(0deg,#4ee0b409 0 1px,transparent 1px 5px);--ls:1px}
+:root{--bg:#0d0b10;--top:#2a1d38;--c0:#120e17;--c1:#17131c;--c2:#211a29;--c3:#2b2235;--ln:#3b2f48;--gold:#d8ab4e;--gold2:#f0cf86;--acc2:#8f5fe0;--tx:#efe6d8;--mu:#a094ae;--rd:#d24b44;--ok:#52b583;
+--hdbg:#0d0b10ee;--navbg:#110d16f5;--pk:#1c1710;--pkb:#5a4a26;--done:#3b2d10;--tvbg:radial-gradient(circle at 50% 0,#1d1526,#0f0c14);
+--rad:16px;--rad2:12px;--rad3:10px;--glow:none;--pat:none;--ls:0px;--nav:68px;--sh:0 10px 26px #0007,0 2px 6px #0006;
+--k-red:#e0584a;--k-green:#52b583;--k-orange:#e8a13a;--k-blue:#4a90d9;--k-violet:#9b6fd8;--k-pink:#d86fa4;--k-yellow:#e6c13a;--k-steel:#8a96b0;--k-brown:#b39668;--k-lime:#a8c21f;--k-cyan:#4fb4e6;--k-fire:#ee7a3a;--k-gold:#f0c040;--k-slate:#7f9ac0}
+body[data-theme=crimson]{--bg:#0e0708;--top:#3a1216;--c0:#130a0c;--c1:#1b0e10;--c2:#2a1418;--c3:#381a1f;--ln:#5e2b31;--gold:#e8643e;--gold2:#ffa27a;--acc2:#c2415a;--tx:#f4e4df;--mu:#b89892;--rd:#ff6b6b;--ok:#72c492;--hdbg:#0e0708ee;--navbg:#140a0cf5;--pk:#221110;--pkb:#7a3a2c;--done:#4a1e16;--tvbg:radial-gradient(circle at 50% 0,#2a1013,#0c0607);--rad:5px;--rad2:4px;--rad3:3px;--glow:inset 0 0 0 1px #ffffff0a;--pat:repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 16px);--ls:.6px;--k-red:#ff6a5a;--k-green:#7ccf8c;--k-orange:#ffa84a;--k-blue:#6aa6e0;--k-violet:#b58ae6;--k-pink:#f080b0;--k-yellow:#ffd24a;--k-fire:#ff8a4a}
+body[data-theme=arcane]{--bg:#060c18;--top:#12315c;--c0:#080f1d;--c1:#0e1a2e;--c2:#15263f;--c3:#1c3253;--ln:#2b4c7c;--gold:#5cd2ff;--gold2:#a8e8ff;--acc2:#7a8cff;--tx:#e4f1ff;--mu:#8fa9c8;--rd:#ff6b8a;--ok:#5ce0a0;--hdbg:#060c18ee;--navbg:#0a1424f5;--pk:#10213a;--pkb:#3a6aa8;--done:#10426a;--tvbg:radial-gradient(circle at 50% 0,#12315c,#070d19);--rad:22px;--rad2:18px;--rad3:14px;--glow:0 0 18px #5cd2ff22;--pat:radial-gradient(circle at 85% 8%,#5cd2ff14,transparent 35%);--ls:0px;--k-red:#ff7a92;--k-green:#5ce0a0;--k-orange:#ffb85c;--k-blue:#5cb0ff;--k-violet:#a58cff;--k-pink:#ff8ad0;--k-yellow:#ffe25c;--k-fire:#ff9a5c;--k-cyan:#5cd2ff}
+body[data-theme=abyss]{--bg:#040909;--top:#0b2a28;--c0:#060e0d;--c1:#0a1413;--c2:#101f1e;--c3:#162b29;--ln:#1f3f3b;--gold:#4ee0b4;--gold2:#9af2d6;--acc2:#3aa6d8;--tx:#d6ece6;--mu:#76a198;--rd:#ff7a6b;--ok:#4ee0b4;--hdbg:#040909ee;--navbg:#071110f5;--pk:#0d1a18;--pkb:#2a5a52;--done:#0d3a33;--tvbg:radial-gradient(circle at 50% 0,#0b2a28,#040808);--rad:0px;--rad2:0px;--rad3:0px;--glow:none;--pat:repeating-linear-gradient(0deg,#4ee0b409 0 1px,transparent 1px 5px);--ls:1px;--k-red:#ff8a7a;--k-green:#4ee0b4;--k-orange:#ffb870;--k-blue:#5ab8e8;--k-violet:#a090f0;--k-pink:#f088c0;--k-yellow:#e8e070;--k-fire:#ff9a70;--k-lime:#b8e060}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
-body{background:var(--pat),radial-gradient(120% 50% at 50% 0,var(--top),var(--bg) 62%) fixed;color:var(--tx);font:15px/1.6 Cairo,system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--pat),radial-gradient(120% 55% at 50% 0,var(--top),var(--bg) 62%) fixed;color:var(--tx);font:15px/1.65 Cairo,system-ui,sans-serif;overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--hdbg);border-bottom:1px solid var(--ln);backdrop-filter:blur(6px)}
-.hd h1{font-size:18px;font-weight:800;color:var(--gold);flex:1}
-.chip{font-size:12px;padding:2px 10px;border:1px solid var(--gold);color:var(--gold);border-radius:99px}
-.ib{background:var(--c2);border:1px solid var(--ln);border-radius:var(--rad3);min-width:44px;height:44px;cursor:pointer}
-main{padding:14px 14px calc(var(--nav) + 24px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
-nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--navbg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;height:var(--nav);background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;cursor:pointer}
-nav button i{font-style:normal;font-size:21px}
-nav button.on{color:var(--gold);box-shadow:inset 0 3px var(--gold)}
-h2{font-size:15px;color:var(--gold);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
-h2:after{content:"";flex:1;height:1px;background:var(--ln)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.ch{background:var(--c1);border:1px solid var(--ln);border-radius:var(--rad);padding:8px 6px;text-align:center;cursor:pointer;animation:up .25s both}
-.av{aspect-ratio:1;border-radius:var(--rad3);background:var(--c2);display:grid;place-items:center;font-size:30px;color:var(--mu);margin-bottom:6px;font-weight:800}
-.ch b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tag{display:inline-block;font-size:10px;color:var(--rd);border:1px solid var(--rd);border-radius:6px;padding:0 5px;margin-inline-start:4px}
-.card{background:var(--c1);border:1px solid var(--ln);border-radius:var(--rad);padding:12px;margin-bottom:12px}
-.btn{display:block;width:100%;min-height:46px;border-radius:var(--rad2);border:1px solid var(--gold);background:linear-gradient(var(--c2),var(--c1));color:var(--gold);font-weight:800;cursor:pointer;margin-top:10px}
-.btn.red{border-color:var(--rd);color:var(--rd)}
-.btn:disabled{opacity:.5}
-input,textarea,select{width:100%;min-height:46px;border-radius:var(--rad3);border:1px solid var(--ln);background:var(--c2);padding:0 12px;margin-top:6px}
-textarea{padding:8px 12px;min-height:120px;font:inherit;color:inherit;resize:vertical}
-label{font-size:13px;color:var(--mu);display:block;margin-top:10px}
-summary{cursor:pointer;font-weight:800;min-height:32px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.st{background:var(--c1);border:1px solid var(--ln);border-radius:var(--rad2);padding:8px 4px;text-align:center;position:relative}
-.st .ic{font-size:20px}.st .n{font-size:12px;color:var(--mu)}
-.st .v{font-size:24px;font-weight:800;line-height:1.2}.st .v small{font-size:13px;color:var(--gold);font-weight:600;margin-inline-start:3px}
-.st .pl{position:absolute;top:4px;inset-inline-start:4px;width:34px;height:34px;border-radius:8px;border:1px solid var(--ok);background:none;color:var(--ok);font-weight:800;cursor:pointer}
-.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-.kv div{background:var(--c1);border:1px solid var(--ln);border-radius:var(--rad3);padding:6px 10px;font-size:13px;display:flex;justify-content:space-between}
-.ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.ph .av{width:52px;margin:0;font-size:22px}.ph h3{flex:1;font-size:17px;line-height:1.3}
+button{cursor:pointer}
+.ic{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.ic .f{fill:currentColor;fill-opacity:.2;stroke:none}
+.ic .s{fill:currentColor;stroke:none}
+.ttl,h1,h2,h3{font-family:'Reem Kufi',Cairo,system-ui,sans-serif;letter-spacing:var(--ls)}
+/* header + nav */
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--hdbg);border-bottom:1px solid var(--ln);backdrop-filter:blur(10px)}
+.brand{flex:1;display:flex;align-items:center;gap:8px;font:700 20px 'Reem Kufi',Cairo;color:var(--gold);letter-spacing:var(--ls)}
+.brand .ic{width:24px;height:24px}
+.ib{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--rad2);background:linear-gradient(180deg,var(--c3),var(--c2));border:1px solid var(--ln);color:var(--tx);transition:transform .12s,border-color .2s,filter .2s}
+.ib .ic{width:22px;height:22px}
+.ib:active{transform:scale(.9)}.ib:hover{border-color:var(--gold)}
+.ib.sm{width:36px;height:36px}.ib.sm .ic{width:18px;height:18px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 10px;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);color:var(--gold);border-radius:99px;background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.chip .ic{width:13px;height:13px}
+main{padding:14px 14px calc(var(--nav) + 26px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--navbg);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);z-index:6;backdrop-filter:blur(10px)}
+nav button{position:relative;flex:1;height:var(--nav);background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;transition:color .2s}
+nav button .ic{width:25px;height:25px;transition:transform .25s}
+nav button.on{color:var(--gold)}
+nav button.on .ic{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--gold) 55%,transparent))}
+nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+nav button:active{transform:scale(.94)}
+/* typography + sections */
+h2{font-size:16px;color:var(--gold);margin:18px 0 10px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none;box-shadow:0 0 8px color-mix(in srgb,var(--gold) 60%,transparent)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln),transparent)}
+h2 .ib{margin-inline-start:auto;order:3}
+h2:first-child{margin-top:4px}
+h3{font-size:18px}
 .mut{color:var(--mu);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;color:var(--rd);border:1px solid var(--rd);border-radius:6px;padding:0 5px;margin-top:2px}
+.ostag{color:#3fb6a8;border-color:#3fb6a8}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:1px 10px;border-radius:99px;border:1px solid var(--ln);background:var(--c0);font-size:12px;color:var(--mu)}
+.pill .ic{width:13px;height:13px}.pill.g{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}.pill.os{color:#3fb6a8;border-color:#3fb6a8;border-style:dashed}
+/* cards */
+.card{background:linear-gradient(180deg,var(--c2),var(--c1)) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--gold) 55%,transparent),var(--ln) 38%,var(--ln) 62%,color-mix(in srgb,var(--acc2) 45%,transparent)) border-box;border:1px solid transparent;border-radius:var(--rad);padding:14px;margin-bottom:14px;box-shadow:var(--sh),var(--glow)}
+.card>h2:first-child{margin-top:0}
+.card.pocket{background:linear-gradient(180deg,var(--pk),var(--c0)) padding-box,linear-gradient(140deg,var(--pkb),var(--ln) 50%,var(--pkb)) border-box}
+.card.over{background:linear-gradient(180deg,var(--pk),var(--c0)) padding-box,linear-gradient(140deg,var(--rd),var(--ln),var(--rd)) border-box}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.ch{position:relative;background:linear-gradient(180deg,var(--c2),var(--c1));border:1px solid var(--ln);border-radius:var(--rad);padding:9px 6px 8px;text-align:center;cursor:pointer;box-shadow:var(--sh),var(--glow);transition:transform .15s,border-color .2s}
+.ch:active{transform:scale(.96)}.ch:hover{border-color:var(--gold)}
+.ch b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}
+.ch .lv{position:absolute;top:6px;inset-inline-end:6px;font:700 11px 'Reem Kufi';background:var(--c0);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold);border-radius:99px;padding:0 7px;z-index:1}
+.ch .ap{position:absolute;top:8px;inset-inline-start:8px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);z-index:1}
+.ch.os,.card.os{border-style:dashed!important;border-color:#3fb6a8!important}
+.av{aspect-ratio:1;border-radius:calc(var(--rad) - 4px);background:radial-gradient(circle at 50% 30%,var(--c3),var(--c0));display:grid;place-items:center;font:700 30px 'Reem Kufi';color:var(--mu);overflow:hidden;border:1px solid var(--ln)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.sec2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.it{background:linear-gradient(180deg,var(--c2),var(--c1));border:1px solid var(--ln);border-radius:var(--rad2);padding:9px 11px;box-shadow:var(--glow);transition:transform .15s,border-color .2s}
+.it[data-sk],.it[data-ske],.it[data-acc],.it[data-acc-ch]{cursor:pointer}
+.it[data-sk]:active,.it[data-ske]:active,.it[data-acc]:active,.it[data-acc-ch]:active{transform:scale(.97)}
+.it .t{font-weight:800;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .m{font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:22px}
+.it .m b{color:var(--gold)}
+.it .bt{display:flex;gap:2px;margin:4px -6px -4px}
+.it .bt button{flex:1;display:grid;place-items:center;height:38px;background:none;border:0;border-radius:8px;color:var(--mu);transition:background .15s,color .15s,transform .12s}
+.it .bt button:hover{background:var(--c3);color:var(--gold)}.it .bt button:active{transform:scale(.88)}
+.it .bt .ic{width:19px;height:19px}
+.osb{display:flex;align-items:center;gap:8px;border:1px dashed #3fb6a8;color:#3fb6a8;border-radius:var(--rad3);padding:7px 11px;font-size:13px;margin-bottom:12px;background:color-mix(in srgb,#3fb6a8 8%,transparent)}
+.osb .ic{width:18px;height:18px}
+/* buttons + fields */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:var(--rad2);border:1px solid color-mix(in srgb,var(--gold) 80%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 20%,var(--c2)),var(--c1));color:var(--gold2);font-weight:800;margin-top:10px;box-shadow:0 4px 14px #0005,inset 0 1px 0 #ffffff14;transition:transform .12s,filter .2s,box-shadow .2s}
+.btn .ic{width:20px;height:20px}
+.btn:active{transform:scale(.97);filter:brightness(1.15)}.btn:hover{box-shadow:0 4px 18px color-mix(in srgb,var(--gold) 25%,transparent)}
+.btn.red{border-color:var(--rd);color:var(--rd);background:linear-gradient(180deg,color-mix(in srgb,var(--rd) 14%,var(--c2)),var(--c1))}
+.btn.sec{border-color:var(--ln);color:var(--mu);background:var(--c1)}
+.btn.sec:hover{border-color:var(--mu)}
+.btn:disabled{opacity:.45;filter:grayscale(.4);transform:none}
+input,textarea,select{width:100%;min-height:48px;border-radius:var(--rad3);border:1px solid var(--ln);background:var(--c0);padding:0 12px;margin-top:6px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+textarea{padding:9px 12px;min-height:120px;resize:vertical}
+select{padding:0 10px}option{background:var(--c1)}
+label{font-size:13px;color:var(--mu);display:block;margin-top:12px}
+summary{cursor:pointer;font-weight:800;min-height:34px;display:flex;align-items:center;gap:8px}
+summary .ic{width:18px;height:18px}
 .sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.sw button{border:1px solid var(--ln);background:var(--c2);border-radius:var(--rad2);padding:10px 6px;cursor:pointer;min-height:56px}
-.sw button.on{border-color:var(--gold);color:var(--gold)}
-#toast{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline:14px;max-width:420px;margin:auto;z-index:20;padding:10px 14px;border-radius:var(--rad2);background:var(--c2);border:1px solid var(--ok);display:none;text-align:center}
-#toast.err{border-color:var(--rd)}
-.log{font-size:12px;border-bottom:1px solid var(--ln);padding:5px 0;display:flex;justify-content:space-between;gap:8px}
-.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
-.sec2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.it{background:var(--c2);border:1px solid var(--ln);border-radius:var(--rad2);padding:8px 10px}
-.it .t{font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.it .m{font-size:11px;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
-.it button{background:none;border:0;min-width:40px;min-height:40px;font-size:17px;cursor:pointer}
-.pocket{background:var(--pk);border-color:var(--pkb)}.over{border-color:var(--rd)!important;box-shadow:0 0 0 1px var(--rd)}
-.im{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.im div{background:var(--c1);border:1px solid var(--ln);border-radius:var(--rad3);padding:6px 2px;text-align:center;font-size:12px}
-.im b{display:block;font-size:15px;color:var(--gold)}
-h2 .ib{min-width:40px;height:40px}
-#modal{position:fixed;inset:0;z-index:30;background:#000b;display:none;align-items:flex-end;justify-content:center}
-#modal .box{background:var(--c1);border:1px solid var(--ln);border-radius:16px 16px 0 0;width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
-#modal .bd{overflow:auto;flex:1}#modal .ft{padding-top:6px}
-select{padding:0 10px;margin-top:6px}option{background:var(--c1)}
-.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tgl{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:var(--rad3);padding:0 10px;min-height:40px;margin:0;color:var(--tx);font-size:13px}.tgl input{width:auto;min-height:0;margin:0}
-.sw button.on{border-color:var(--gold);color:var(--gold)}
-#tv{height:calc(100vh - 270px);min-height:340px;border:1px solid var(--ln);border-radius:var(--rad);background:var(--tvbg);overflow:hidden}
-.tvw{position:relative}.tz{position:absolute;top:8px;inset-inline-end:8px;display:flex;flex-direction:column;gap:6px}.tz .ib{opacity:.9}
-.tn circle,.tn rect{fill:var(--c1);stroke:var(--ln);stroke-width:2.5;cursor:pointer}
-.tn text{fill:var(--tx);text-anchor:middle;pointer-events:none;font-family:Cairo,system-ui,sans-serif}.tn .lb{fill:var(--mu)}
-.tn .dot{fill:var(--gold);stroke:none}
-.tn.lock circle,.tn.lock rect{opacity:.5}.tn.lock text{opacity:.6}
-.tn.avail circle{stroke:var(--ok);stroke-width:4}
-.tn.done circle,.tn.open rect{fill:var(--done);stroke:var(--gold);stroke-width:3}
-.tn.ed circle,.tn.ed rect{stroke:var(--gold)}
-.tn.sel circle,.tn.sel rect{stroke:#6ec1ff;stroke-width:5}
+.sw button{border:1px solid var(--ln);background:var(--c1);border-radius:var(--rad2);padding:9px 6px;min-height:50px;color:var(--mu);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.sw button.on{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--c1))}
+.sw button:active{transform:scale(.96)}
+.sw.s5 button{font-size:12px;min-height:44px;padding:4px 2px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tgl{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:var(--rad3);padding:0 10px;min-height:40px;margin:0;color:var(--tx);font-size:13px;background:var(--c1)}
+.tgl input{width:auto;min-height:0;margin:0}
+/* profile hero */
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 12px}
+.hero .av{width:68px;height:68px;aspect-ratio:auto;border-radius:50%;font-size:28px;border:2px solid var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 14%,transparent),0 0 16px color-mix(in srgb,var(--gold) 25%,transparent)}
+.hero .nm{font:700 21px/1.25 'Reem Kufi',Cairo;letter-spacing:var(--ls);overflow-wrap:anywhere}
+.hero .pr{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.hero .ib{align-self:start}
+/* stats + immunities */
+.cap{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.cap h2{margin:0;flex:1}.cap span{font-size:12px;color:var(--mu)}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 4px 9px;border-radius:var(--rad2);background:linear-gradient(180deg,var(--c1),var(--c0));border:1px solid var(--ln)}
+.ring{--s:46px;position:relative;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;color:var(--c);border:2px solid var(--c);background:radial-gradient(circle,color-mix(in srgb,var(--c) 24%,transparent),transparent 72%);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 12%,transparent),0 0 16px color-mix(in srgb,var(--c) 30%,transparent);flex:none}
+.ring .ic{width:54%;height:54%}
+.st .v{font:700 27px/1.05 'Reem Kufi';margin-top:5px}
+.st .v small{font-size:13px;color:var(--gold);margin-inline-start:4px;font-weight:500}
+.st .n{font-size:12px;color:var(--mu)}
+.st .mx{font-size:10px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:99px;padding:0 6px;line-height:1.5}
+.pl{position:absolute;top:6px;inset-inline-start:6px;width:30px;height:30px;border-radius:50%;border:0;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#1a1206;display:grid;place-items:center;box-shadow:0 2px 8px #0009;transition:transform .12s}
+.pl .ic{width:18px;height:18px;stroke-width:2.4}.pl:active{transform:scale(.85)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.kv div{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,var(--c1),var(--c0));border:1px solid var(--ln);border-radius:var(--rad2);padding:8px 11px;font-size:13px}
+.kv div .ic{width:20px;height:20px;color:var(--gold)}.kv div b{margin-inline-start:auto;font:700 17px 'Reem Kufi'}
+.im{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.im div{display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(180deg,var(--c1),var(--c0));border:1px solid var(--ln);border-radius:var(--rad2);padding:10px 2px 8px;font-size:12px;color:var(--mu)}
+.im div .ic{width:26px;height:26px;color:var(--c)}
+.im b{font:700 17px 'Reem Kufi';color:var(--tx)}.im div.hi b{color:var(--gold)}
+/* modal, toast, fx */
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline:14px;max-width:440px;margin:auto;z-index:60;padding:11px 16px;border-radius:var(--rad2);background:linear-gradient(180deg,var(--c3),var(--c2));border:1px solid var(--ok);display:none;text-align:center;box-shadow:var(--sh);font-weight:600}
+#toast.err{border-color:var(--rd)}#toast.show{display:block;animation:drop .3s cubic-bezier(.2,.9,.2,1)}
+#modal{position:fixed;inset:0;z-index:30;background:#000c;display:none;align-items:flex-end;justify-content:center;animation:fade .18s both;backdrop-filter:blur(3px)}
+#modal .box{background:linear-gradient(180deg,var(--c2),var(--c1)) padding-box,linear-gradient(160deg,color-mix(in srgb,var(--gold) 50%,transparent),var(--ln) 30%) border-box;border:1px solid transparent;border-bottom:0;border-radius:calc(var(--rad) + 6px) calc(var(--rad) + 6px) 0 0;width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px #000a;animation:sheet .3s cubic-bezier(.2,.9,.2,1) both}
+#modal.out{animation:fade .18s reverse both}#modal.out .box{animation:sheet .19s ease-in reverse both}
+#modal .bd{overflow:auto;flex:1;padding-bottom:4px}#modal .ft{padding-top:6px}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.mh h3{flex:1;color:var(--gold);font-size:20px;overflow-wrap:anywhere}
+.mrow{display:flex;align-items:center;gap:14px;margin:8px 0 10px}
+.mrow .ring{--s:62px}.mrow .big{font:700 22px/1.25 'Reem Kufi',Cairo}
+.box .st-line{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:14px;margin-top:6px}
+.box .st-line .ic{width:18px;height:18px}.box .st-line b{color:var(--tx)}
+.why{margin-top:10px;border:1px solid color-mix(in srgb,var(--rd) 55%,transparent);background:color-mix(in srgb,var(--rd) 8%,transparent);border-radius:var(--rad3);padding:10px 12px;font-size:14px}
+.why .ic{width:18px;height:18px;color:var(--rd);display:inline-block;vertical-align:-4px;margin-inline-end:4px}
+.why ul{margin:6px 0 0;padding-inline-start:20px;color:var(--mu)}
+.okb{margin-top:10px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:var(--rad3);padding:10px 12px;font-size:14px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.burst{position:absolute;width:0;height:0}
+.burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--bc,var(--gold));border-radius:2px;box-shadow:0 0 8px var(--bc,var(--gold));animation:bs .95s cubic-bezier(.1,.8,.3,1) forwards}
+.burst.ring2{width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid var(--bc,var(--gold));animation:rg .7s ease-out forwards}
+@keyframes bs{from{opacity:1;transform:translate(0,0) rotate(45deg) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--r) + 45deg)) scale(.2)}}
+@keyframes rg{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(9)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes sheet{from{transform:translateY(46px);opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.14)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.pg{animation:up .3s cubic-bezier(.2,.8,.2,1) both}
+.pg .ch,.pg .it,.pg .st,.pg .card{animation:up .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*30ms)}
+.sk{height:62px;border-radius:var(--rad2);background:linear-gradient(90deg,var(--c1),var(--c3),var(--c1));background-size:200% 100%;animation:shine 1.3s linear infinite}
+/* auth */
+.emb{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);background:radial-gradient(circle,color-mix(in srgb,var(--gold) 20%,transparent),transparent 70%);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 10%,transparent),0 0 30px color-mix(in srgb,var(--gold) 25%,transparent)}
+.emb .ic{width:46px;height:46px}
+/* tree */
+#tv{height:calc(100vh - 300px);min-height:340px;border:1px solid var(--ln);border-radius:var(--rad);background:var(--tvbg);overflow:hidden;box-shadow:inset 0 0 40px #0009}
+.tvw{position:relative}.tz{position:absolute;top:8px;inset-inline-end:8px;display:flex;flex-direction:column;gap:6px}
+.tn{cursor:pointer}
+.tn .bg{fill:var(--c1);stroke:var(--ln);stroke-width:2.5}
+.tn .ico{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.tn .ico .f{fill:var(--c);fill-opacity:.22;stroke:none}.tn .ico .s{fill:var(--c);stroke:none}
+.tn text{fill:var(--tx);text-anchor:middle;pointer-events:none;font-family:Cairo,system-ui,sans-serif}.tn .lb{fill:var(--mu);font-size:11px}
+.tn .dot{fill:var(--gold);stroke:var(--c0);stroke-width:1.5}
+.tn .halo{fill:none;stroke:var(--ok);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.tn.lock{opacity:.55}
+.tn.avail .bg{stroke:var(--ok);stroke-width:3.5}.tn.avail .halo{opacity:.6;animation:pulse 1.8s ease-in-out infinite}
+.tn.done .bg,.tn.open .bg{fill:var(--done);stroke:var(--gold);stroke-width:3}
+.tn.ed .bg{stroke:var(--gold)}.tn.sel .bg{stroke:#6ec1ff;stroke-width:5}
+.tn.pop{animation:pop .55s ease-out;transform-box:fill-box;transform-origin:center}
+.tn .ok{fill:var(--gold);stroke:var(--c0);stroke-width:1.5}.tn .okc{fill:none;stroke:#1a1206;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .te{fill:none;stroke:var(--ln);stroke-width:2.5}.te.on{stroke:var(--gold)}
-.sw.s5 button{font-size:12px;min-height:46px;padding:4px 2px}
-.card,.ch,.st,.it,.kv div,.im div{box-shadow:var(--glow)}h2,h3,.hd h1,nav button{letter-spacing:var(--ls)}
-.os{border-style:dashed!important;border-color:#3fb6a8!important}.ostag{color:#3fb6a8;border-color:#3fb6a8}
-.osb{border:1px dashed #3fb6a8;color:#3fb6a8;border-radius:var(--rad3);padding:6px 10px;font-size:13px;margin-bottom:10px;text-align:center}
-.th{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;border:1px solid var(--ln);background:var(--c2);border-radius:var(--rad2);padding:8px 12px;margin-top:8px;cursor:pointer;text-align:start}.th.on{border-color:var(--gold);color:var(--gold)}.th i{display:flex;gap:3px;font-style:normal}.th i b{width:22px;height:22px;border-radius:50%;border:1px solid #fff3;display:block}
-@keyframes up{from{opacity:0;transform:translateY(6px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.tbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 10px;border:1px solid var(--ln);border-radius:var(--rad2);background:var(--c1);min-height:56px}
+.tbar .nm{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+/* wheel */
+.wrap{max-width:340px;margin:2px auto 0}
+.wic{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.wic .f{fill:#fff;fill-opacity:.25;stroke:none}.wic .s{fill:#fff;stroke:none}
+.wres{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;margin-top:6px;font:700 20px 'Reem Kufi',Cairo;animation:up .35s both}
+.wres .ring{--s:52px}
+.cd{font:700 22px 'Reem Kufi';letter-spacing:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast" role="status"></div>
 <div id="modal"></div>
+<div id="fx" aria-hidden="true"></div>
 <input type="file" id="fi" accept="image/*" hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SB_URL='https://gcugljwwejvmjlpwxacs.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjdWdsand3ZWp2bWpscHd4YWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2Njg4NDgsImV4cCI6MjExMjI0NDg0OH0.19hfPoSdTLPMlMtYwc2phmboVuIfd6iI5CxjVlqhmVc';
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
-const STATS=[['str','القوة','⚔️'],['dex','الرشاقة','🏹'],['con','الصلابة','🛡️'],['int','الذكاء','📖'],['wis','الحكمة','🔮'],['cha','الكاريزما','👑']];
-const LBL={password_reset_by_dm:'كلمة مرور مؤقتة (DM)',account_mode_changed:'تغيير وضع حساب',account_disabled:'تعطيل حساب',account_enabled:'تفعيل حساب',wheel_spin:'تدوير العجلة',discount_used:'استخدام خصم',wheel_weights_changed:'تعديل احتمالات العجلة',node_unlocked:'فتح انبثاق',tree_node_created:'إنشاء انبثاق',tree_node_edited:'تعديل انبثاق',tree_node_deleted:'حذف انبثاق',tree_edge_added:'ربط انبثاقات',tree_edge_removed:'إزالة ربط',tree_layout_saved:'حفظ مواضع الشجرة',skill_purchased:'شراء مهارة',skill_added_oneshot:'إضافة مهارة (ون شوت)',skill_created:'إنشاء مهارة',skill_edited:'تعديل مهارة',skill_deleted:'حذف مهارة',tier_changed:'تغيير درجة متجر',skill_granted:'منح مهارة',character_skill_saved:'تعديل مهارة شخصية',character_skill_deleted:'حذف مهارة شخصية',item_saved:'تعديل جيب',item_deleted:'حذف عنصر',immunities_updated:'تعديل حصانات',account_created:'إنشاء حساب',character_created:'إنشاء شخصية',stats_rolled:'رمي إحصائيات',character_approved:'اعتماد شخصية',stat_point_allocated:'تخصيص نقطة',npc_created:'إنشاء NPC',character_updated:'تعديل شخصية',character_deleted:'حذف شخصية',character_profile_edited:'تعديل اسم/صورة',dm_assigned:'تعيين DM'};
-const S={p:null,chars:[],log:[],tab:'chars',open:null,auth:'login',mode:'normal',det:null,tiers:[],skillsAll:[],asub:'chars',dq:'',dtier:'',shop:{q:'',rank:'',type:'',sort:'rank',items:[],page:0,more:false,busy:false,loaded:false},recovery:false,tview:null,tdata:null,wslots:[],wheel:{},accounts:[],aq:'',tr:{nodes:[],edges:[],loaded:false},tmode:null,tcid:null,nkey:null};
-const TYPES=[['attack','هجوم'],['defense','دفاع'],['movement','حركة'],['buff','تعزيز'],['detection','كشف'],['stealth','إخفاء'],['control','سيطرة'],['healing','شفاء'],['utility','نفعية'],['summon','استدعاء'],['aoe','منطقة تأثير']];
-const tierOf=a=>Array.isArray(a)?a[0]&&a[0].tier:a&&a.tier;
-const rk=r=>r==0?'حيلة':'الرتبة '+r;
-const sg=v=>(v>=0?'+':'-')+Math.abs(v);
-const dice=(k,c)=>'!roll 1d20'+sg(k.modifier)+(k.affinity?sg(mod(c['stat_'+k.affinity])):'');
-async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('تم النسخ')}
-const IMM=[['slashing','القطع','🗡️'],['bludgeoning','السحق','🔨'],['piercing','الثقب','📌'],['fire','النار','🔥'],['cold','البرد','❄️'],['lightning','البرق','⚡'],['poison','السم','☠️'],['acid','الحمض','🧪'],['force','القوة','💥'],['necrotic','النخر','💀'],['psychic','النفس','🌀'],['radiant','المقدس','✨']];
-const imgUrl=p=>SB_URL+'/storage/v1/object/public/character-images/'+encodeURI(p);
-const av=c=>c.image_path?`<div class="av"><img src="${imgUrl(c.image_path)}" alt="" loading="lazy"></div>`:`<div class="av">${ini(c.name)}</div>`;
-function curId(){if(S.open)return S.open;if(S.tab==='mine'&&S.p){const c=S.chars.find(x=>x.owner_id===S.p.id&&x.is_approved);return c&&c.id}return null}
-async function loadDetail(){
-  const id=curId();if(!id){S.det=null;return}
-  const [i,m,k]=await Promise.all([sb.from('character_items').select('*').eq('character_id',id).order('created_at'),sb.from('character_immunities').select('*').eq('character_id',id),sb.from('character_skills').select('*').eq('character_id',id).order('created_at')]);
-  S.det=(i.error||m.error||k.error)?null:{id,items:i.data,skills:k.data,imm:Object.fromEntries(m.data.map(r=>[r.kind,r.pct]))};
-}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mod=v=>Math.floor((v-10)/2);
 const fm=m=>(m>=0?'+':'-')+Math.abs(m);
+const sg=v=>(v>=0?'+':'-')+Math.abs(v);
 const ini=n=>esc([...String(n)][0]||'?');
-let busy=false,tm,rt;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
 
-function toast(m,e){const t=$('#toast');t.textContent=m;t.className=e?'err':'';t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',3200)}
+/* ================= Icon system (custom SVG, one visual language) =================
+   24x24 grid, 1.7 stroke, round joins, a translucent "inlay" layer (.f) and solid rivets (.s).
+   Everything uses currentColor, so icons follow the active theme. */
+const F=d=>`<path class="f" d="${d}"/><path d="${d}"/>`,P=d=>`<path d="${d}"/>`;
+const C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,CF=(x,y,r)=>`<circle class="f" cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r}"/>`,SD=(x,y,r)=>`<circle class="s" cx="${x}" cy="${y}" r="${r}"/>`;
+const RC=(x,y,w,h,r,f)=>(f?`<rect class="f" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`:'')+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const IC={
+ sword:F('M20.5 3.5l-.6 4.6-8.3 8.3-4-4 8.3-8.3z')+P('M5.8 10.6l7.6 7.6M9.6 14.4l-4.1 4.1')+SD(4.7,19.3,1.3),
+ wind:P('M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2'),
+ shield:F('M12 2.8l7.7 3v5.6c0 4.6-3.2 8.4-7.7 9.8-4.5-1.4-7.7-5.2-7.7-9.8V5.8z')+P('M12 7.5v9M8.6 11h6.8'),
+ book:F('M12 6.4C9.8 4.9 7 4.5 3.5 5v13.5c3.5-.5 6.3-.1 8.5 1.4 2.2-1.5 5-1.9 8.5-1.4V5c-3.5-.5-6.3-.1-8.5 1.4z')+P('M12 6.4v13.5'),
+ eye:F('M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z')+C(12,12,3.2)+SD(12,12,1.2),
+ crown:F('M3.5 17.5l-1-10 5.2 4.3L12 5l4.3 6.8 5.2-4.3-1 10z')+P('M5 20.5h14'),
+ slash:P('M4.5 19.5c6.5-1.5 12-7 15-15M9 20.5c4.5-1 8.5-4 11.5-9M15.5 3.5l.9 2.4'),
+ hammer:F('M13.5 3.8l6.7 6.7-3 3-6.7-6.7z')+P('M13.2 10.8l-9 9')+SD(4,20,1.2),
+ pierce:F('M20.7 3.3l-6 1.2 4.8 4.8z')+P('M18.4 5.6L5.5 18.5M5.5 18.5l-2 .2.2-2')+SD(3.8,20.2,1),
+ flame:F('M12 2.8c.9 3.4 5.6 5.6 5.6 10.2a5.6 5.6 0 0 1-11.2 0c0-2.1 1-3.6 2.3-4.9.2 1.7 1 2.7 2 3.1.4-3.3.5-5.4 1.3-8.4z')+P('M12 19.2a2.4 2.4 0 0 1-2.4-2.4c0-1.4 1.3-2.2 2.4-3.8 1.1 1.6 2.4 2.4 2.4 3.8a2.4 2.4 0 0 1-2.4 2.4z'),
+ snow:P('M12 3v18M4.4 7.5l15.2 9M19.6 7.5l-15.2 9M9.6 4.8L12 6.8l2.4-2M9.6 19.2L12 17.2l2.4 2'),
+ bolt:F('M13.4 2.5L5 13.6h6.1l-1 7.9 8.9-11.4h-6.3z'),
+ flask:F('M9.5 3.5h5M10.3 3.5v5.4L5.3 18a2.1 2.1 0 0 0 1.9 3.1h9.6a2.1 2.1 0 0 0 1.9-3.1l-5-9.1V3.5')+P('M7.2 15.2h9.6')+C(11,18,.7)+C(14,17,.6),
+ drop:F('M12 2.8c3.6 4.5 6.2 7.7 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-3.5 2.6-6.7 6.2-11.2z')+P('M8.8 14.6a3.3 3.3 0 0 0 2.4 3'),
+ force:F('M12 2.8l2.3 6.9 6.9 2.3-6.9 2.3L12 21.2l-2.3-6.9L2.8 12l6.9-2.3z')+P('M19 2.6v3.4M17.3 4.3h3.4'),
+ skull:F('M12 2.8a8.2 8.2 0 0 0-5.6 14.2V19a1.2 1.2 0 0 0 1.2 1.2h8.8a1.2 1.2 0 0 0 1.2-1.2v-2A8.2 8.2 0 0 0 12 2.8z')+C(9,11.5,1.8)+C(15,11.5,1.8)+P('M12 14.2l-1 2.2h2zM10.2 20.2v-2.2M13.8 20.2v-2.2'),
+ psychic:C(12,12,9)+C(12,12,5.4)+SD(12,12,1.9)+P('M12 1.8v2.2M12 20v2.2M1.8 12h2.2M20 12h2.2'),
+ sun:CF(12,12,4.3)+P('M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1'),
+ heart:F('M12 20.6C5.2 15.8 3 12 3 8.8A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9 2.2c0 3.2-2.2 7-9 11.8z'),
+ star:F('M12 3l2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9z'),
+ question:C(12,12,9.2)+P('M9.2 9.4a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.2')+SD(12,17.4,.9),
+ users:C(9,8,3.2)+P('M3 19.5c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8')+C(17,9,2.5)+P('M15.6 14c2.9-.3 5.4 1.6 5.4 4.6'),
+ hero:F('M5 19.5v-7.2a7 7 0 0 1 14 0v7.2z')+P('M5 12.5h14M12 12.5v7M8.5 12.5v-2M15.5 12.5v-2'),
+ shop:F('M6.5 8.5h11l1.5 11.5H5z')+P('M9 8.5V7a3 3 0 0 1 6 0v1.5M9.5 13.5a2.5 2.5 0 0 0 5 0'),
+ tree:P('M12 21v-7M12 14L6.5 9.5M12 14l5.5-4.5M12 14V7')+CF(12,4.8,2.2)+CF(6.2,7.4,2)+CF(17.8,7.4,2)+SD(12,21,1.2),
+ wand:P('M4.5 19.5l11-11')+F('M16 3.5l1.2 2.8 2.8 1.2-2.8 1.2L16 11.5l-1.2-2.8-2.8-1.2 2.8-1.2z')+P('M19.5 14.5v3M18 16h3M5 5.5v2.5M3.8 6.8h2.5'),
+ wheel:C(12,12,9)+CF(12,12,2.3)+P('M12 3v6.7M12 14.3V21M3 12h6.7M14.3 12H21M5.6 5.6l4.7 4.7M13.7 13.7l4.7 4.7M18.4 5.6l-4.7 4.7M10.3 13.7l-4.7 4.7'),
+ palette:F('M12 3a9 9 0 1 0 0 18c1.5 0 2.2-1 1.7-2.1-.5-1.3.3-2.6 1.8-2.6H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z')+SD(7.6,11.3,1.1)+SD(10,7.6,1.1)+SD(14.4,7.6,1.1)+SD(17,11,1.1),
+ user:C(12,8.2,3.8)+P('M4.5 20c0-4 3.4-6.4 7.5-6.4s7.5 2.4 7.5 6.4'),
+ logout:P('M10 4H5.5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1H10M15.5 8l4 4-4 4M19.5 12H9.5'),
+ key:C(8,15.5,4)+P('M11 12.5l9-9M16.5 7l3 3M14.2 9.3l2 2'),
+ copy:RC(8.5,8.5,12,12,2.2)+P('M15.5 8.5V5.7a1.2 1.2 0 0 0-1.2-1.2H5.7a1.2 1.2 0 0 0-1.2 1.2v8.6a1.2 1.2 0 0 0 1.2 1.2h2.8'),
+ dice:F('M12 2.6l8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3z')+P('M12 8.2l-3.8 6.6h7.6zM12 2.6v5.6M8.2 14.8l-4.4 1.9M15.8 14.8l4.4 1.9'),
+ edit:P('M4 20l1-4.2L16.3 4.5a2.1 2.1 0 0 1 3 3L8 18.8zM14.2 6.6l3.2 3.2'),
+ trash:P('M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5.5M14 11v5.5'),
+ plus:P('M12 5v14M5 12h14'),minus:P('M5 12h14'),close:P('M6 6l12 12M18 6L6 18'),check:P('M5 12.5l4.6 4.6L19 7.4'),
+ lock:RC(5,11,14,9.5,2.2,1)+P('M8 11V8a4 4 0 0 1 8 0v3')+SD(12,15.7,1.3),
+ back:P('M5 12h14M13.5 6l6 6-6 6'),
+ camera:F('M3.8 8.5h3.2l1.6-2.7h6.8L17 8.5h3.2v11H3.8z')+C(12,13.8,3.3),
+ link:P('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),
+ move:P('M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3'),
+ fit:C(12,12,8)+SD(12,12,2)+P('M12 2v3M12 19v3M2 12h3M19 12h3'),
+ layout:RC(9,3,6,4,1.2,1)+RC(3,15,6,4,1.2,1)+RC(15,15,6,4,1.2,1)+P('M12 7v3.5M6 15v-2.5h12V15M12 10.5v2'),
+ hourglass:P('M6.5 3h11M6.5 21h11M7.5 3c0 5.2 4.5 6 4.5 9s-4.5 3.8-4.5 9M16.5 3c0 5.2-4.5 6-4.5 9s4.5 3.8 4.5 9'),
+ coin:C(12,12,9)+C(12,12,5.8)+F('M12 8.7l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z'),
+ compass:C(12,12,9)+F('M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z')+SD(12,12,1),
+ tag:F('M3.5 4.5v7.2l9 9 8-8-9-9z')+SD(7.7,8.7,1.4),
+ ban:C(12,12,8.6)+P('M6 18L18 6'),
+ sparkle:F('M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'),
+ image:RC(3.5,4.5,17,15,2.5)+C(9,10,1.8)+P('M4 17l5-4.5 3.5 3L15.5 13l4.5 4'),
+ emblem:F('M12 2.8l7.7 3v5.6c0 4.6-3.2 8.4-7.7 9.8-4.5-1.4-7.7-5.2-7.7-9.8V5.8z')+P('M8.5 14l-.6-4.2 2.5 2L12 8.2l1.6 3.6 2.5-2L15.5 14zM9.2 16.2h5.6')
+};
+const KCOL={sword:'red',wind:'green',shield:'orange',book:'blue',eye:'violet',crown:'pink',slash:'steel',hammer:'brown',pierce:'slate',flame:'fire',snow:'cyan',bolt:'yellow',flask:'green',drop:'lime',force:'violet',skull:'steel',psychic:'pink',sun:'gold',heart:'red',star:'yellow',question:'steel',coin:'gold',compass:'cyan',tag:'violet',ban:'steel'};
+const ic=(n,sz,cls)=>`<svg class="ic${cls?' '+cls:''}" viewBox="0 0 24 24"${sz?` style="width:${sz}px;height:${sz}px"`:''} aria-hidden="true">${IC[n]||''}</svg>`;
+const ring=(n,sz)=>`<span class="ring" style="--c:var(--k-${KCOL[n]||'gold'});--s:${sz||46}px">${ic(n)}</span>`;
+const ico=(n,txt,sz)=>`${ic(n,sz)}${txt?`<span>${txt}</span>`:''}`;
 
+/* ================= Domain data ================= */
+const STATS=[['str','القوة','sword'],['dex','الرشاقة','wind'],['con','الصلابة','shield'],['int','الذكاء','book'],['wis','الحكمة','eye'],['cha','الكاريزما','crown']];
+const IMM=[['slashing','القطع','slash'],['bludgeoning','السحق','hammer'],['piercing','الثقب','pierce'],['fire','النار','flame'],['cold','البرد','snow'],['lightning','البرق','bolt'],['poison','السم','flask'],['acid','الحمض','drop'],['force','القوة','force'],['necrotic','النخر','skull'],['psychic','النفس','psychic'],['radiant','المقدس','sun']];
+const STATK=STATS.map(x=>x[0]),IMMK=IMM.map(x=>x[0]);
+const RW={};STATS.forEach(([k,n,i])=>RW[k]=[i,n]);IMM.forEach(([k,n,i])=>RW[k]=[i,n]);RW.health=['heart','الصحة'];RW.unassigned=['star','نقطة'];RW.unknown=['question','مجهول'];
+const TYPES=[['attack','هجوم'],['defense','دفاع'],['movement','حركة'],['buff','تعزيز'],['detection','كشف'],['stealth','إخفاء'],['control','سيطرة'],['healing','شفاء'],['utility','نفعية'],['summon','استدعاء'],['aoe','منطقة تأثير']];
+const THEMES=[['dark-fantasy','الفانتازيا المظلمة',['#0d0b10','#d8ab4e','#2a1d38']],['crimson','قرمزي',['#0e0708','#e8643e','#3a1216']],['arcane','أركاني',['#060c18','#5cd2ff','#12315c']],['abyss','الهاوية',['#040909','#4ee0b4','#0b2a28']]];
+const LBL={character_type_changed:'تغيير نوع شخصية',tree_layout_auto:'توزيع تلقائي للشجرة',password_reset_by_dm:'كلمة مرور مؤقتة (DM)',account_mode_changed:'تغيير وضع حساب',account_disabled:'تعطيل حساب',account_enabled:'تفعيل حساب',wheel_spin:'تدوير العجلة',discount_used:'استخدام خصم',wheel_weights_changed:'تعديل احتمالات العجلة',node_unlocked:'فتح انبثاق',tree_node_created:'إنشاء انبثاق',tree_node_edited:'تعديل انبثاق',tree_node_deleted:'حذف انبثاق',tree_edge_added:'ربط انبثاقات',tree_edge_removed:'إزالة ربط',tree_layout_saved:'حفظ مواضع الشجرة',skill_purchased:'شراء مهارة',skill_added_oneshot:'إضافة مهارة (ون شوت)',skill_created:'إنشاء مهارة',skill_edited:'تعديل مهارة',skill_deleted:'حذف مهارة',tier_changed:'تغيير درجة متجر',skill_granted:'منح مهارة',character_skill_saved:'تعديل مهارة شخصية',character_skill_deleted:'حذف مهارة شخصية',item_saved:'تعديل جيب',item_deleted:'حذف عنصر',immunities_updated:'تعديل حصانات',account_created:'إنشاء حساب',character_created:'إنشاء شخصية',stats_rolled:'رمي إحصائيات',character_approved:'اعتماد شخصية',stat_point_allocated:'تخصيص نقطة',npc_created:'إنشاء NPC',character_updated:'تعديل شخصية',character_deleted:'حذف شخصية',character_profile_edited:'تعديل اسم/صورة',dm_assigned:'تعيين DM'};
+const tierOf=a=>Array.isArray(a)?a[0]&&a[0].tier:a&&a.tier;
+const rk=r=>r==0?'حيلة':'الرتبة '+r;
+const dice=(k,c)=>'!roll 1d20'+sg(k.modifier)+(k.affinity?sg(mod(c['stat_'+k.affinity])):'');
+const imgUrl=p=>SB_URL+'/storage/v1/object/public/character-images/'+encodeURI(p);
+const av=(c,cls)=>`<div class="av${cls?' '+cls:''}">${c.image_path?`<img src="${imgUrl(c.image_path)}" alt="" loading="lazy">`:ini(c.name)}</div>`;
+const fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)};
+
+/* ================= State ================= */
+const S={p:null,chars:[],log:[],tab:'chars',open:null,auth:'login',det:null,recovery:false,anim:true,
+ tview:null,tdata:null,tr:{nodes:[],edges:[],loaded:false},tmode:null,tcid:null,nkey:null,tsel:null,
+ wslots:[],wheel:{},accounts:[],aq:'',tiers:[],skillsAll:[],asub:'chars',dq:'',dtier:'',
+ shop:{q:'',rank:'',type:'',sort:'rank',items:[],page:0,more:false,busy:false,loaded:false},newImg:null};
+const meChars=()=>S.p?S.chars.filter(c=>c.owner_id===S.p.id):[];
+const appr=()=>S.p&&S.chars.find(c=>c.owner_id===S.p.id&&c.is_approved)||null;
+const isOS=()=>{const a=appr();return !!(a&&a.is_oneshot)};
+const isDM=()=>!!S.p&&S.p.role==='dm';
+const nav=fn=>{S.anim=true;fn()};
+
+/* ================= Feedback: toast, modal, fx ================= */
+let busy=false,tm,mtm,rt,wt=null;
+function toast(m,e){const t=$('#toast');t.textContent=m;t.className=(e?'err ':'')+'show';clearTimeout(tm);tm=setTimeout(()=>{t.className=''},3400)}
+function modal(h){clearTimeout(mtm);const m=$('#modal');m.innerHTML=`<div class="box">${h}</div>`;m.classList.remove('out');m.style.display='flex'}
+function closeModal(){clearInterval(wt);const m=$('#modal');if(m.style.display!=='flex')return;m.classList.add('out');mtm=setTimeout(()=>{m.style.display='none';m.classList.remove('out');m.innerHTML=''},RM&&RM.matches?0:190)}
+const mhead=(t,sub)=>`<div class="mh"><h3>${t}</h3><button class="ib sm" data-x="1" aria-label="إغلاق">${ic('close')}</button></div>${sub?`<p class="mut" style="margin-top:-2px">${sub}</p>`:''}`;
+const GHOST=`<button class="btn sec" data-x="1">إغلاق</button>`;
+function burst(x,y,col){
+  if(RM&&RM.matches)return;
+  const f=$('#fx');if(x==null){x=innerWidth/2;y=innerHeight/2}
+  const el=document.createElement('div');el.className='burst';el.style.cssText=`left:${x}px;top:${y}px;--bc:${col||'var(--gold)'}`;
+  let h='';for(let i=0;i<18;i++){const a=Math.random()*6.283,d=46+Math.random()*90;h+=`<i style="--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*360).toFixed(0)}deg"></i>`}
+  el.innerHTML=h;f.appendChild(el);
+  const r=document.createElement('div');r.className='burst ring2';r.style.cssText=`left:${x}px;top:${y}px;--bc:${col||'var(--gold)'}`;f.appendChild(r);
+  setTimeout(()=>{el.remove();r.remove()},1000);
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('تم النسخ')}
+const applyTheme=t=>{document.body.dataset.theme=t||'dark-fantasy'};
+
+/* ================= Data ================= */
 async function gw(b){
   const r=await fetch(SB_URL+'/functions/v1/account-gateway',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(b)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.error||'تعذّر الاتصال بالخادم');
   return j;
 }
-
 async function act(fn,ok){
   if(busy)return;busy=true;
   document.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{const r=await fn();if(r&&r.error)throw r.error;busy=false;await load();if(ok)toast(ok);return r}
   catch(e){busy=false;toast(e.message||'فشلت العملية',1);render();document.querySelectorAll('#modal button').forEach(b=>b.disabled=false)}
 }
-
+function curId(){if(S.open)return S.open;if(S.tab==='mine'&&S.p){const c=appr();return c&&c.id}return null}
+async function loadDetail(){
+  const id=curId();if(!id){S.det=null;return}
+  const [i,m,k]=await Promise.all([sb.from('character_items').select('*').eq('character_id',id).order('created_at'),sb.from('character_immunities').select('*').eq('character_id',id),sb.from('character_skills').select('*').eq('character_id',id).order('created_at')]);
+  S.det=(i.error||m.error||k.error)?null:{id,items:i.data,skills:k.data,imm:Object.fromEntries(m.data.map(r=>[r.kind,r.pct]))};
+}
 async function load(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){S.p=null;return render()}
@@ -152,99 +350,140 @@ async function load(){
   if(!p.data){await sb.auth.signOut();S.p=null;return render()}
   S.p=p.data;S.chars=c.data||[];applyTheme(S.p.theme);
   if(S.p.role==='dm'){
-    const [l,t,k,ws,ac]=await Promise.all([sb.from('admin_log').select('*').order('id',{ascending:false}).limit(60),sb.from('shop_tiers').select('*').order('tier'),sb.from('skills').select('id,name,skill_rank,types,modifier,affinity,price,stock,skill_admin(tier)').order('created_at',{ascending:false}).limit(1000),sb.from('wheel_slots').select('*').order('id'),sb.from('profiles').select('id,username,mode,role,is_disabled,created_at').order('created_at',{ascending:false})]);
+    const [l,t,k,ws,ac]=await Promise.all([sb.from('admin_log').select('*').order('id',{ascending:false}).limit(60),sb.from('shop_tiers').select('*').order('tier'),sb.from('skills').select('id,name,skill_rank,types,modifier,affinity,price,stock,skill_admin(tier)').order('created_at',{ascending:false}).limit(1000),sb.from('wheel_slots').select('*').order('id'),sb.from('profiles').select('id,username,role,is_disabled,created_at').order('created_at',{ascending:false})]);
     S.log=l.data||[];S.wslots=ws.data||[];S.accounts=ac.data||[];S.tiers=t.data||[];S.skillsAll=(k.data||[]).map(x=>({...x,tier:tierOf(x.skill_admin)}));
   }
-  await loadDetail();if(S.tdata&&S.tdata.cid&&S.tmode&&S.tmode!=='edit')S.tdata.state=await treeState(S.tdata.cid);render();
+  await loadDetail();
+  if(S.tdata&&S.tdata.cid&&S.tmode&&S.tmode!=='edit')S.tdata.state=await treeState(S.tdata.cid);
+  render();
 }
-
-function recoveryView(){return `<main style="padding-top:8vh"><div class="card"><h1 style="text-align:center;color:var(--gold);font-size:22px">🔑 كلمة مرور جديدة</h1><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="np1" type="password" autocomplete="new-password" dir="ltr"><label>تأكيد كلمة المرور</label><input id="np2" type="password" autocomplete="new-password" dir="ltr"><button class="btn" id="rcset">حفظ كلمة المرور</button></div></main>`}
+/* ================= Auth ================= */
+function recoveryView(){return `<main class="pg" style="padding-top:7vh"><div class="card"><div class="emb">${ic('key')}</div><h1 style="text-align:center;color:var(--gold);font-size:24px">كلمة مرور جديدة</h1><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="np1" type="password" autocomplete="new-password" dir="ltr"><label>تأكيد كلمة المرور</label><input id="np2" type="password" autocomplete="new-password" dir="ltr"><button class="btn" id="rcset">${ic('check')}حفظ كلمة المرور</button></div></main>`}
 function authView(){
-  if(S.auth==='recover')return `<main style="padding-top:8vh"><div class="card"><h1 style="text-align:center;color:var(--gold);font-size:22px">استعادة الحساب</h1><p class="mut" style="text-align:center">أدخل اسم المستخدم وسنرسل رابط الاستعادة إلى البريد المسجل في حسابك.</p><label>اسم المستخدم</label><input id="u" autocomplete="username" maxlength="24"><button class="btn" id="rcsend">إرسال رابط الاستعادة</button><p class="mut" style="margin-top:10px">إن لم يصلك البريد، اطلب من DM تعيين كلمة مرور مؤقتة لك.</p><button class="btn" id="rcback" style="border-color:var(--ln);color:var(--mu)">رجوع</button></div></main>`;
+  if(S.auth==='recover')return `<main class="pg" style="padding-top:7vh"><div class="card"><div class="emb">${ic('key')}</div><h1 style="text-align:center;color:var(--gold);font-size:24px">استعادة الحساب</h1><p class="mut" style="text-align:center">أدخل اسم المستخدم وسنرسل رابط الاستعادة إلى البريد المسجل في حسابك.</p><label>اسم المستخدم</label><input id="u" autocomplete="username" maxlength="24"><button class="btn" id="rcsend">إرسال رابط الاستعادة</button><p class="mut" style="margin-top:12px">إن لم يصلك البريد، اطلب من DM تعيين كلمة مرور مؤقتة لك.</p><button class="btn sec" id="rcback">رجوع</button></div></main>`;
   const su=S.auth==='signup';
-  return `<main style="padding-top:8vh"><div class="card"><h1 style="text-align:center;color:var(--gold);font-size:24px">⚔️ سجل الحملة</h1>
-<p class="mut" style="text-align:center">${su?'إنشاء حساب جديد':'تسجيل الدخول'}</p>
+  return `<main class="pg" style="padding-top:6vh"><div class="card"><div class="emb">${ic('emblem')}</div><h1 style="text-align:center;color:var(--gold);font-size:28px">سجل الحملة</h1><p class="mut" style="text-align:center">${su?'إنشاء حساب جديد':'سجّل الدخول لمتابعة رحلتك'}</p>
 <label>اسم المستخدم</label><input id="u" autocomplete="username" maxlength="24">
 ${su?'<label>البريد الإلكتروني (لاستعادة الحساب)</label><input id="e" type="email" autocomplete="email" dir="ltr">':''}
 <label>كلمة المرور</label><input id="pw" type="password" autocomplete="${su?'new-password':'current-password'}" dir="ltr">
-${su?`<label>وضع الحساب (لا يمكن تغييره لاحقًا)</label><div class="sw"><button data-m="normal" class="${S.mode==='normal'?'on':''}">⚔️ الوضع العادي</button><button data-m="oneshot" class="${S.mode==='oneshot'?'on':''}">🎲 ون شوت</button></div>`:''}
 <button class="btn" id="go">${su?'إنشاء الحساب':'دخول'}</button>
-<button class="btn" id="sw" style="border-color:var(--ln);color:var(--mu)">${su?'لدي حساب':'إنشاء حساب جديد'}</button>${su?'':'<button class="btn" id="forgot" style="border-color:transparent;color:var(--mu)">نسيت كلمة المرور؟</button>'}</div></main>`;
+<button class="btn sec" id="sw">${su?'لدي حساب':'إنشاء حساب جديد'}</button>${su?'':'<button class="btn sec" id="forgot" style="border-color:transparent">نسيت كلمة المرور؟</button>'}</div></main>`;
 }
 
+/* ================= Characters ================= */
 function card(c,i){
-  return `<div class="ch${c.is_oneshot?' os':''}" data-o="${c.id}" style="animation-delay:${Math.min(i,12)*25}ms">${av(c)}<b>${esc(c.name)}</b>${c.is_npc?'<span class="tag">NPC</span>':''}${c.is_oneshot?'<span class="tag ostag">ون شوت</span>':''}</div>`;
+  return `<div class="ch${c.is_oneshot?' os':''}" data-o="${c.id}" style="--i:${Math.min(i,10)}">${S.p&&c.owner_id===S.p.id&&c.is_approved?'<i class="ap" title="معتمدة"></i>':''}<span class="lv">${c.level}</span>${av(c)}<b>${esc(c.name)}</b>${c.is_npc?'<span class="tag">NPC</span>':''}${c.is_oneshot?'<span class="tag ostag">ون شوت</span>':''}</div>`;
 }
-
 function listView(){
-  const me=S.p.id,dm=S.p.role==='dm';
-  const my=S.chars.filter(c=>c.owner_id===me),ot=S.chars.filter(c=>!c.is_npc&&c.owner_id!==me),np=S.chars.filter(c=>c.is_npc);
-  const sec=(t,a)=>a.length?`<h2>${t}</h2><div class="grid">${a.map(card).join('')}</div>`:'';
-  const mine=dm?'':`<h2>شخصياتي</h2>${my.length?`<div class="grid">${my.map(card).join('')}</div>`:'<p class="mut">لا شخصيات بعد.</p>'}<button class="btn" id="new">＋ شخصية جديدة</button>`;
-  return mine+sec('شخصيات اللاعبين',ot)+sec('شخصيات NPC',np)+(dm&&!S.chars.length?'<p class="mut" style="text-align:center;margin-top:20px">لا توجد شخصيات في الحملة بعد.</p>':'');
+  const me=S.p.id,my=S.chars.filter(c=>c.owner_id===me),ot=S.chars.filter(c=>!c.is_npc&&c.owner_id!==me),np=S.chars.filter(c=>c.is_npc);
+  const g=a=>`<div class="grid">${a.map(card).join('')}</div>`;
+  let h=`<h2>شخصياتي</h2>${my.length?g(my):'<p class="mut">لا شخصيات بعد. أنشئ شخصيتك الأولى لتبدأ.</p>'}<button class="btn" id="new">${ic('plus')}شخصية جديدة</button>`;
+  if(ot.length)h+=`<h2>شخصيات اللاعبين</h2>${g(ot)}`;
+  if(np.length)h+=`<h2>شخصيات NPC</h2>${g(np)}`;
+  return h;
 }
-
 function mineView(){
-  const c=S.chars.find(x=>x.owner_id===S.p.id&&x.is_approved);
-  return c?profile(c):`<div class="card" style="text-align:center"><p>لا توجد شخصية معتمدة بعد.</p><button class="btn" id="new">＋ شخصية جديدة</button></div>`;
+  const c=appr();
+  return c?profile(c):`<div class="card" style="text-align:center"><div class="emb" style="width:64px;height:64px">${ic('hero')}</div><p>لا توجد شخصية معتمدة بعد.</p><button class="btn" id="new">${ic('plus')}شخصية جديدة</button></div>`;
 }
-
+const CT_HINT={normal:'كل أنظمة الموقع تعمل عند اعتمادها: النقاط والمتجر وشجرة المسار والعجلة.',oneshot:'عند اعتمادها: لا نقاط ولا شجرة مسار ولا عجلة، وتُضاف المهارات مجانًا. لا تتأثر شخصياتك الأخرى.'};
+function charModal(){
+  S.newImg=null;S.newType='normal';
+  modal(mhead('شخصية جديدة')+`<div class="bd"><div style="display:flex;align-items:center;gap:14px;margin:10px 0 2px"><div class="av" id="cprev" style="width:88px;border-radius:50%;flex:none;aspect-ratio:1">${ic('image',32)}</div><div style="flex:1"><button class="btn sec" data-cimg="1" style="margin:0;min-height:44px">${ic('camera')}صورة (اختيارية)</button><button class="btn sec" data-cimgx="1" id="cimgx" style="margin:6px 0 0;min-height:36px;display:none">إزالة الصورة</button></div></div><label>اسم الشخصية (إلزامي)</label><input id="cn" maxlength="60" autocomplete="off"><label>نوع الشخصية</label><div class="sw"><button data-ct="normal" class="on">${ic('hero')}عادية</button><button data-ct="oneshot">${ic('dice')}ون شوت</button></div><p class="mut" id="cth" style="margin-top:10px">${CT_HINT.normal}</p></div><div class="ft"><button class="btn" data-csave="1">${ic('check')}إنشاء الشخصية</button></div>`);
+}
 function profile(c){
-  const own=c.owner_id===S.p.id,dm=S.p.role==='dm',ed=own||dm;
-  let h=`<div class="ph">${S.open?'<button class="ib" id="back" aria-label="رجوع">→</button>':''}${av(c)}<h3>${esc(c.name)}${c.is_npc?'<span class="tag">NPC</span>':''}${own&&c.is_approved?'<span class="chip" style="margin-inline-start:6px">معتمدة</span>':''}<div class="mut">المستوى ${c.level}</div></h3>${!c.is_npc&&!c.is_oneshot?`<button class="ib" data-vt="${c.id}" aria-label="شجرة المسار">🌳</button>`:''}</div>`;
-  if(c.is_oneshot)h+='<div class="osb">🎲 شخصية ون شوت — بلا نقاط ولا شجرة مسار</div>';
+  const own=c.owner_id===S.p.id,dm=isDM(),ed=own||dm;
+  let h='';
+  const back=S.open?`<button class="ib" id="back" aria-label="رجوع">${ic('back')}</button>`:'';
+  const tb=!c.is_npc&&!c.is_oneshot?`<button class="ib" data-vt="${c.id}" aria-label="شجرة المسار">${ic('tree')}</button>`:'';
+  h+=`<div class="card hero${c.is_oneshot?' os':''}">${av(c)}<div><div class="nm">${esc(c.name)}</div><div class="pr"><span class="pill g">${ic('star')}المستوى ${c.level}</span>${c.is_npc?'<span class="pill">NPC</span>':''}${c.is_oneshot?`<span class="pill os">${ic('dice')}ون شوت</span>`:''}${own&&c.is_approved?`<span class="pill g">${ic('check')}معتمدة</span>`:''}</div></div><div style="display:flex;flex-direction:column;gap:8px">${back}${tb}</div></div>`;
+  if(c.is_oneshot)h+=`<div class="osb">${ic('dice')}<span>شخصية ون شوت — عند اعتمادها تتعطل النقاط وشجرة المسار والعجلة وتُضاف المهارات مجانًا.</span></div>`;
   if(!c.stats_rolled){
-    h+=own?`<div class="card" style="text-align:center"><p>حان وقت تحديد إحصائيات شخصيتك.</p><p class="mut">ست رميات من 4d6 مع إسقاط أدنى نرد. لا يمكن إعادة الرمي.</p><button class="btn" data-roll="${c.id}">🎲 نرد الإحصائيات</button></div>`:'<p class="mut">لم تُحدَّد إحصائيات هذه الشخصية بعد.</p>';
+    h+=own?`<div class="card" style="text-align:center"><div class="emb" style="width:64px;height:64px">${ic('dice')}</div><h3>حان وقت تحديد إحصائيات شخصيتك</h3><p class="mut">ست رميات من 4d6 مع إسقاط أدنى نرد. لا يمكن إعادة الرمي.</p><button class="btn" data-roll="${c.id}">${ic('dice')}نرد الإحصائيات</button></div>`:'<p class="mut">لم تُحدَّد إحصائيات هذه الشخصية بعد.</p>';
   }else{
-    h+='<div class="stats">'+STATS.map(([k,n,i])=>{const v=c['stat_'+k];return `<div class="st">${own&&c.unassigned_points>0&&v<30?`<button class="pl" data-al="${k}" data-c="${c.id}" aria-label="رفع ${n}">+</button>`:''}<div class="ic">${i}</div><div class="n">${n}</div><div class="v">${v}<small>(${fm(mod(v))})</small></div></div>`}).join('')+'</div>';
-    const kv=[['الصحة',c.health]];
-    if(ed&&!c.is_npc){kv.push(['نقاط غير مخصصة',c.unassigned_points]);if(!(own&&S.p.mode==='oneshot'))kv.push(['نقاط المسار',c.path_points],['نقاط المتجر',c.shop_points])}
-    h+=`<div class="kv">${kv.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
-    h+=pocketHtml(c,ed,dm);
+    const tiles=STATS.map(([k,n,i],x)=>{const v=c['stat_'+k],cap=v>=30;return `<div class="st" style="--i:${x}">${own&&c.unassigned_points>0&&!cap?`<button class="pl" data-al="${k}" data-c="${c.id}" aria-label="رفع ${n}">${ic('plus')}</button>`:''}${ring(i,46)}<div class="v">${v}<small>(${fm(mod(v))})</small></div><div class="n">${n}</div>${cap?'<span class="mx">سقف</span>':''}</div>`}).join('');
+    h+=`<div class="card"><div class="cap"><h2>الإحصائيات</h2><span>الحد الأقصى 30</span></div><div class="stg">${tiles}</div></div>`;
+    const kv=[['heart','الصحة',c.health]];
+    if(ed&&!c.is_npc){kv.push(['star','نقاط غير مخصصة',c.unassigned_points]);if(dm||!c.is_oneshot)kv.push(['compass','نقاط المسار',c.path_points],['coin','نقاط المتجر',c.shop_points])}
+    h+=`<div class="kv" style="margin-top:0">${kv.map(([i,k,v])=>`<div>${ic(i)}<span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+    h+=`<div id="pd">${pocketHtml(c,ed,dm)}</div>`;
   }
-  if(ed)h+=`<div class="row2" style="margin-top:6px"><button class="btn" data-img="${c.id}">📷 ${c.image_path?'تغيير الصورة':'إضافة صورة'}</button>${c.image_path?`<button class="btn red" data-rmi="${c.id}">🗑 حذف الصورة</button>`:''}</div>`;
-  if(own){h+=`<button class="btn" data-ren="${c.id}">✏️ تغيير الاسم</button>`;if(!c.is_approved)h+=`<button class="btn" data-ap="${c.id}">✅ اعتماد الشخصية</button>`}
+  if(ed)h+=`<div class="row2"><button class="btn sec" data-img="${c.id}">${ic('camera')}${c.image_path?'تغيير الصورة':'إضافة صورة'}</button>${c.image_path?`<button class="btn red" data-rmi="${c.id}">${ic('trash')}حذف الصورة</button>`:''}</div>`;
+  if(own){h+=`<button class="btn sec" data-ren="${c.id}">${ic('edit')}تغيير الاسم</button>`;if(!c.is_approved)h+=`<button class="btn" data-ap="${c.id}">${ic('check')}اعتماد الشخصية</button>`}
   if(dm){
     const f=[['name','الاسم',1],['level','المستوى'],...STATS.map(([k,n])=>['stat_'+k,n]),['health','الصحة'],['unassigned_points','نقاط غير مخصصة'],['path_points','نقاط المسار'],['shop_points','نقاط المتجر']];
-    h+=`<details class="card" style="margin-top:12px"><summary>🛠 تعديل DM</summary>${f.map(([k,n,t])=>`<label>${n}</label><input data-f="${k}" ${t?'maxlength="60"':'type="number" min="0" inputmode="numeric"'} value="${esc(c[k])}">`).join('')}<button class="btn" data-sv="${c.id}">حفظ التعديلات</button><button class="btn red" data-del="${c.id}">حذف الشخصية</button></details>`;
+    h+=`<details class="card" style="margin-top:14px"><summary>${ic('wand')}أدوات DM</summary><label>نوع الشخصية</label><select id="dtype"><option value="0"${c.is_oneshot?'':' selected'}>عادية</option><option value="1"${c.is_oneshot?' selected':''}>ون شوت</option></select>${f.map(([k,n,t])=>`<label>${n}</label><input data-f="${k}" ${t?'maxlength="60"':'type="number" min="0" inputmode="numeric"'} value="${esc(c[k])}">`).join('')}<button class="btn" data-sv="${c.id}">${ic('check')}حفظ التعديلات</button><button class="btn red" data-del="${c.id}">${ic('trash')}حذف الشخصية</button></details>`;
   }
   return h;
 }
 
-function adminView(){
-  const subs=[['chars','NPC'],['accounts','الحسابات'],['skills','المهارات'],['tiers','الدرجات'],['tree','الشجرة'],['settings','الإعدادات'],['log','السجل']];
-  const nav=`<div class="sw s5" style="grid-template-columns:repeat(4,1fr)">${subs.map(([k,n])=>`<button data-as="${k}" class="${S.asub===k?'on':''}">${n}</button>`).join('')}</div>`;
-  let b;
-  if(S.asub==='chars')b=`<h2>إنشاء NPC</h2><div class="card"><label>اسم الشخصية</label><input id="npcn" maxlength="60"><button class="btn" id="npc">إنشاء</button></div><p class="mut">لتعديل أي شخصية افتحها من تبويب «الشخصيات».</p>`;
-  else if(S.asub==='tiers')b='<h2>درجات المتجر</h2>'+S.tiers.map(t=>{const n=S.skillsAll.filter(x=>x.tier===t.tier).length;return `<div class="card" style="display:flex;align-items:center;gap:8px"><b style="flex:1">الدرجة ${t.tier}</b><span class="mut">${n} مهارة</span><span class="chip" style="${t.is_open?'':'color:var(--rd);border-color:var(--rd)'}">${t.is_open?'مفتوحة':'مغلقة'}</span><button class="ib" data-tg="${t.tier}" style="padding:0 12px">${t.is_open?'إغلاق':'فتح'}</button></div>`}).join('');
-  else if(S.asub==='skills')b=`<h2>المهارات (${S.skillsAll.length})</h2><button class="btn" id="sknew">＋ مهارة جديدة</button><input id="dq" placeholder="بحث باسم المهارة" value="${esc(S.dq)}"><select id="dt"><option value="">كل الدرجات</option>${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}"${S.dtier==i?' selected':''}>الدرجة ${i}</option>`).join('')}</select><div id="dlist" style="margin-top:10px"></div>`;
-  else if(S.asub==='tree'){S.tmode='edit';b=treeScreen('edit')}
-  else if(S.asub==='settings')b=settingsView();
-  else if(S.asub==='accounts')b=accountsView();
-  else b=`<h2>سجل العمليات</h2><div class="card">${S.log.length?S.log.map(l=>`<div class="log"><span>${esc(LBL[l.action_type]||l.action_type)}</span><span class="mut">${new Date(l.created_at).toLocaleString('ar')}</span></div>`).join(''):'<p class="mut">السجل فارغ.</p>'}</div>`;
-  return nav+b;
+/* ===== skills / pocket / immunities inside a profile ===== */
+function skillsHtml(c,det,ed,dm){
+  const sk=det.skills||[];
+  return `<h2>المهارات${dm?`<button class="ib sm" data-cka="${c.id}" aria-label="إضافة مهارة">${ic('plus')}</button>`:''}</h2>`+(sk.length?`<div class="sec2">${sk.map((k,i)=>`<div class="it" style="--i:${Math.min(i,8)}"><div class="t">${esc(k.name)}</div><div class="m"><span class="pill g">${rk(k.skill_rank)}</span>${k.modifier?`<span>${sg(k.modifier)}</span>`:''}</div><div class="bt"><button data-cd="${k.id}" aria-label="نسخ الوصف">${ic('copy')}</button><button data-cr="${k.id}" aria-label="نسخ أمر النرد">${ic('dice')}</button><button data-cv="${k.id}" aria-label="عرض المعلومات">${ic('eye')}</button></div></div>`).join('')}</div>`:'<p class="mut">لا مهارات بعد.</p>');
+}
+function pocketHtml(c,ed,dm){
+  const det=S.det&&S.det.id===c.id?S.det:null;
+  if(!det)return `<div style="margin-top:14px"><div class="sk"></div><div class="sk" style="margin-top:10px"></div></div>`;
+  const cur=det.items.reduce((s,x)=>s+Number(x.weight),0),mx=6*c.stat_str,over=cur>mx;
+  return skillsHtml(c,det,ed,dm)+`<h2>الجيب${ed?`<button class="ib sm" data-itn="${c.id}" aria-label="إضافة عنصر">${ic('plus')}</button>`:''}</h2><div class="card pocket${over?' over':''}"><div style="display:flex;align-items:center;gap:8px;color:${over?'var(--rd)':'var(--mu)'};font-size:13px">${over?ic('lock',18):ic('shop',18)}<span>الوزن ${+cur.toFixed(2)} / ${mx} كغ${over?' — تجاوز الحد':''}</span></div>${det.items.length?`<div class="sec2" style="margin-top:10px">${det.items.map((x,i)=>`<div class="it" data-iti="${x.id}" style="cursor:pointer;--i:${Math.min(i,8)}"><div class="t">${esc(x.name)}</div><div class="m"><span>${esc(x.item_rank)||'—'}</span><b>${+x.weight} كغ</b></div></div>`).join('')}</div>`:'<p class="mut" style="margin-top:10px">الجيب فارغ.</p>'}</div><h2>الحصانات${dm?`<button class="ib sm" data-imm="${c.id}" aria-label="تعديل الحصانات">${ic('edit')}</button>`:''}</h2><div class="im">${IMM.map(([k,n,i])=>{const v=det.imm[k]??0;return `<div class="${v?'hi':''}" style="--c:var(--k-${KCOL[i]})">${ic(i)}<span>${n}</span><b>${v}%</b></div>`}).join('')}</div>`;
+}
+function itemModal(cid,x){
+  modal(mhead(x?'تعديل عنصر':'عنصر جديد')+`<div class="bd"><label>الاسم</label><input id="fn" maxlength="80" value="${esc(x?x.name:'')}"><label>الرتبة</label><input id="fr" maxlength="30" value="${esc(x?x.item_rank:'')}"><label>الوزن (كغ)</label><input id="fw" type="number" min="0" step="0.01" inputmode="decimal" value="${x?+x.weight:0}"><label>الوصف (حتى 2000 حرف)</label><textarea id="fd" maxlength="2000">${esc(x?x.description:'')}</textarea></div><div class="ft"><button class="btn" data-isv="${cid}" data-iid="${x?x.id:''}">${ic('check')}حفظ</button></div>`);
+}
+function itemView(x){
+  const c=S.chars.find(y=>y.id===S.det.id),ed=c&&(c.owner_id===S.p.id||isDM());
+  modal(mhead(esc(x.name))+`<div class="bd"><div class="pr" style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill g">${esc(x.item_rank)||'بلا رتبة'}</span><span class="pill">${+x.weight} كغ</span></div><p style="white-space:pre-wrap;margin-top:12px;font-size:16px">${esc(x.description)||'لا يوجد وصف.'}</p></div><div class="ft">${ed?`<div class="row2"><button class="btn" data-ied="${x.id}">${ic('edit')}تعديل</button><button class="btn red" data-idl="${x.id}">${ic('trash')}حذف</button></div>`:''}</div>`);
+}
+function immModal(cid){
+  modal(mhead('تعديل الحصانات')+`<div class="bd">${IMM.map(([k,n])=>`<label>${n} %</label><input data-ik="${k}" type="number" min="0" max="1000" inputmode="numeric" value="${S.det.imm[k]??0}">`).join('')}</div><div class="ft"><button class="btn" data-isvm="${cid}">${ic('check')}حفظ</button></div>`);
+}
+const RANKS=v=>[0,1,2,3,4,5,6,7,8,9,10].map(r=>`<option value="${r}"${r==v?' selected':''}>${r==0?'حيلة':r}</option>`).join('');
+const AFF=v=>'<option value="">بلا انتماء</option>'+STATS.map(([k,n])=>`<option value="${k}"${k==v?' selected':''}>${n}</option>`).join('');
+function ckForm(k){
+  k=k||{name:'',skill_rank:0,modifier:0,affinity:'',description:''};
+  return `<label>الاسم</label><input id="kn" maxlength="80" value="${esc(k.name)}"><label>الرتبة</label><select id="krk">${RANKS(k.skill_rank)}</select><label>المعدل</label><input id="kmd" type="number" min="-50" max="50" inputmode="numeric" value="${k.modifier}"><label>الانتماء</label><select id="kaf">${AFF(k.affinity||'')}</select><label>الوصف (حتى 2000 حرف)</label><textarea id="kds" maxlength="2000">${esc(k.description)}</textarea>`;
+}
+function ckView(k){
+  const dm=isDM(),a=k.affinity?STATS.find(x=>x[0]===k.affinity):null;
+  modal(mhead(esc(k.name))+`<div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill g">${rk(k.skill_rank)}</span><span class="pill">المعدل ${sg(k.modifier)}</span>${a?`<span class="pill" style="color:var(--k-${KCOL[a[2]]})">${ic(a[2])}${a[1]}</span>`:''}</div><p style="white-space:pre-wrap;margin-top:12px;font-size:17px">${esc(k.description)||'لا يوجد وصف.'}</p></div><div class="ft">${dm?`<div class="row2"><button class="btn" data-cke="${k.id}">${ic('edit')}تعديل</button><button class="btn red" data-ckd="${k.id}">${ic('trash')}حذف</button></div>`:''}</div>`);
+}
+function ckEdit(k){modal(mhead('تعديل مهارة')+`<div class="bd">${ckForm(k)}</div><div class="ft"><button class="btn" data-cks="${S.det.id}" data-kid="${k.id}">${ic('check')}حفظ</button></div>`)}
+function ckAdd(cid){
+  const own=new Set((S.det.skills||[]).map(k=>k.source_skill_id));
+  const opts=S.skillsAll.filter(x=>!own.has(x.id)).map(x=>`<option value="${x.id}">${esc(x.name)} (${rk(x.skill_rank)})</option>`).join('');
+  modal(mhead('إضافة مهارة')+`<div class="bd"><label>من مهارات المتجر</label><select id="ksel"><option value="">اختر…</option>${opts}</select><button class="btn" data-ckg="${cid}">منح المهارة</button><h2 style="margin-top:22px">أو مهارة مخصصة</h2>${ckForm()}</div><div class="ft"><button class="btn" data-cks="${cid}" data-kid="">${ic('check')}حفظ المهارة المخصصة</button></div>`);
+}
+async function skEdit(id){
+  let k={name:'',skill_rank:0,types:[],modifier:0,affinity:'',price:0,stock:1,description:'',tier:1};
+  if(id){const r=await sb.from('skills').select('*, skill_admin(tier)').eq('id',id).maybeSingle();if(r.error||!r.data)return toast('تعذّر تحميل المهارة',1);k={...r.data,tier:tierOf(r.data.skill_admin)||1}}
+  modal(mhead(id?'تعديل مهارة':'مهارة جديدة')+`<div class="bd">${ckForm(k)}<label>النوع (يمكن اختيار أكثر من نوع)</label><div class="tg">${TYPES.map(([t,n])=>`<label class="tgl"><input type="checkbox" data-ty="${t}"${k.types.includes(t)?' checked':''}>${n}</label>`).join('')}</div><div class="row2"><div><label>السعر</label><input id="kpr" type="number" min="0" inputmode="numeric" value="${k.price}"></div><div><label>العدد</label><input id="kst" type="number" min="0" inputmode="numeric" value="${k.stock}"></div></div><label>الدرجة</label><select id="kti">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}"${i==k.tier?' selected':''}>الدرجة ${i}</option>`).join('')}</select></div><div class="ft"><button class="btn" data-sks="${id||''}">${ic('check')}حفظ</button>${id?`<button class="btn red" data-skd="${id}">${ic('trash')}حذف المهارة</button>`:''}</div>`);
 }
 
-function paintDm(){
-  const el=$('#dlist');if(!el)return;
-  const q=S.dq.toLowerCase(),a=S.skillsAll.filter(x=>(!q||x.name.toLowerCase().includes(q))&&(!S.dtier||x.tier==S.dtier));
-  el.innerHTML=a.slice(0,80).map(x=>`<div class="it" data-ske="${x.id}" style="cursor:pointer;margin-bottom:6px"><div class="t">${esc(x.name)}</div><div class="m"><span>${rk(x.skill_rank)} · درجة ${x.tier}</span><span>${x.price} نقطة · ${x.stock} نسخة</span></div></div>`).join('')+(a.length>80?`<p class="mut">يُعرض 80 من ${a.length}، استخدم البحث.</p>`:'')+(a.length?'':'<p class="mut">لا توجد مهارات.</p>');
-}
-
+/* ================= Shop ================= */
 function shopView(){
-  const h=S.shop,os=S.p.mode==='oneshot',o=(v,l,c)=>`<option value="${v}"${String(c)===String(v)?' selected':''}>${l}</option>`;
-  return `<h2>🛒 المتجر</h2><input id="sq" placeholder="ابحث باسم المهارة" value="${esc(h.q)}"><div class="row2"><select id="sr">${o('','كل الرتب',h.rank)}${[0,1,2,3,4,5,6,7,8,9,10].map(r=>o(r,r==0?'حيلة':'رتبة '+r,h.rank)).join('')}</select><select id="st">${o('','كل الأنواع',h.type)}${TYPES.map(([k,n])=>o(k,n,h.type)).join('')}</select></div><select id="ss">${o('rank','ترتيب: الرتبة',h.sort)}${o('price','ترتيب: الأرخص',h.sort)}${o('priceD','ترتيب: الأغلى',h.sort)}${o('name','ترتيب: الاسم',h.sort)}</select>${os?'<p class="mut" style="margin-top:6px">حساب ون شوت: كل المهارات مجانية.</p>':''}<div id="shoplist" style="margin-top:10px"></div>`;
+  const h=S.shop,os=isOS(),o=(v,l,c)=>`<option value="${v}"${String(c)===String(v)?' selected':''}>${l}</option>`;
+  return `<h2>المتجر</h2><input id="sq" placeholder="ابحث باسم المهارة" value="${esc(h.q)}" style="margin-top:0"><div class="row2"><select id="sr">${o('','كل الرتب',h.rank)}${[0,1,2,3,4,5,6,7,8,9,10].map(r=>o(r,r==0?'حيلة':'رتبة '+r,h.rank)).join('')}</select><select id="st">${o('','كل الأنواع',h.type)}${TYPES.map(([k,n])=>o(k,n,h.type)).join('')}</select></div><select id="ss">${o('rank','ترتيب: الرتبة',h.sort)}${o('price','ترتيب: الأرخص',h.sort)}${o('priceD','ترتيب: الأغلى',h.sort)}${o('name','ترتيب: الاسم',h.sort)}</select>${os?`<div class="osb" style="margin-top:10px">${ic('dice')}<span>شخصيتك المعتمدة ون شوت: المهارات تُضاف مجانًا.</span></div>`:''}<div id="shoplist" style="margin-top:12px"></div>`;
 }
-
 function paintShop(){
   const el=$('#shoplist');if(!el)return;
-  const h=S.shop,os=S.p.mode==='oneshot';
-  el.innerHTML=(h.items.length?`<div class="sec2">${h.items.map(x=>`<div class="it" data-sk="${x.id}" style="cursor:pointer"><div class="t">${esc(x.name)}</div><div class="m"><span>${rk(x.skill_rank)}</span><b style="color:var(--gold)">${os?'مجانية':x.price+' نقطة'}</b></div></div>`).join('')}</div>`:`<p class="mut" style="text-align:center">${h.loaded&&!h.busy?'لا توجد مهارات مطابقة.':'جارٍ التحميل…'}</p>`)+(h.more?'<button class="btn" id="smore">تحميل المزيد</button>':'');
+  const h=S.shop,os=isOS();
+  el.innerHTML=(h.items.length?`<div class="sec2">${h.items.map((x,i)=>`<div class="it" data-sk="${x.id}" style="--i:${Math.min(i,10)}"><div class="t">${esc(x.name)}</div><div class="m"><span class="pill g">${rk(x.skill_rank)}</span><b style="display:flex;align-items:center;gap:4px">${os?'مجانية':ic('coin',15)+x.price}</b></div></div>`).join('')}</div>`:(h.loaded&&!h.busy?'<p class="mut" style="text-align:center;margin-top:16px">لا توجد مهارات مطابقة.</p>':'<div class="sec2"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>'))+(h.more?'<button class="btn sec" id="smore">تحميل المزيد</button>':'');
 }
-
 async function shopLoad(reset){
   const h=S.shop;if(reset){h.page=0;h.items=[];h.more=false}
   const my=h.req=(h.req||0)+1;h.busy=true;paintShop();
+  if(isDM()){   /* DM previews the shop exactly as players see it: open tiers only (data already loaded for the admin tools) */
+    const ot=new Set(S.tiers.filter(t=>t.is_open).map(t=>t.tier));
+    let a=S.skillsAll.filter(x=>ot.has(x.tier));
+    if(h.q)a=a.filter(x=>x.name.toLowerCase().includes(h.q.toLowerCase()));
+    if(h.rank!=='')a=a.filter(x=>x.skill_rank==+h.rank);
+    if(h.type)a=a.filter(x=>(x.types||[]).includes(h.type));
+    const nm=(x,y)=>x.name.localeCompare(y.name,'ar');
+    const cmp={rank:(x,y)=>x.skill_rank-y.skill_rank||nm(x,y),price:(x,y)=>x.price-y.price||nm(x,y),priceD:(x,y)=>y.price-x.price||nm(x,y),name:nm}[h.sort];
+    a=a.slice().sort(cmp);
+    h.items=h.items.concat(a.slice(h.page*30,h.page*30+30));h.more=a.length>(h.page+1)*30;h.page++;h.busy=false;h.loaded=true;paintShop();return;
+  }
   let q=sb.from('skills').select('id,name,skill_rank,price,stock');
   if(h.q)q=q.ilike('name','%'+h.q.replace(/[\\%_]/g,m=>'\\'+m)+'%');
   if(h.rank!=='')q=q.eq('skill_rank',+h.rank);
@@ -256,89 +495,456 @@ async function shopLoad(reset){
   if(error){paintShop();return toast('تعذّر تحميل المتجر',1)}
   h.items=h.items.concat(data);h.more=data.length===30;h.page++;h.loaded=true;paintShop();
 }
-
 async function skillModal(id){
   const r=await sb.from('skills').select('*').eq('id',id).maybeSingle();
   if(r.error||!r.data)return toast('المهارة غير متاحة',1);
-  const k=r.data,os=S.p.mode==='oneshot',tc=S.chars.find(x=>x.owner_id===S.p.id&&x.is_approved),a=k.affinity?STATS.find(x=>x[0]===k.affinity):null;
+  const k=r.data,tc=appr(),os=!!(tc&&tc.is_oneshot),a=k.affinity?STATS.find(x=>x[0]===k.affinity):null;
   S.curSkill=k;S.skillKey=crypto.randomUUID();
-  let nd=0;if(!os&&k.price>=2&&k.stock>0){const q=await sb.from('player_discounts').select('id',{count:'exact',head:true}).is('used_at',null);nd=q.count||0}
-  const btn=!tc?'<button class="btn" disabled>لا توجد شخصية معتمدة</button>':os?`<button class="btn" data-sadd="${k.id}">➕ إضافة</button>`:k.stock<1?'<button class="btn" disabled>نفدت النسخ</button>':`<button class="btn" data-sbuy="${k.id}">شراء — ${k.price} نقطة</button>`;
-  modal(`<div class="bd"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="color:var(--gold)">${esc(k.name)}</h3>${a?`<span class="chip">${a[2]} ${a[1]}</span>`:''}</div>${os?'':`<p class="mut">العدد المتبقي: ${k.stock}</p>`}${tc?`<p class="mut">الشخصية المستهدفة: ${esc(tc.name)}</p>`:''}<p style="white-space:pre-wrap;font-size:17px;margin-top:10px">${esc(k.description)||'لا يوجد وصف.'}</p></div><div class="ft">${nd&&tc?`<label class="tgl" style="margin:0 0 6px"><input type="checkbox" id="udisc">🏷️ استخدام خصم 50% (لديك ${nd}) — السعر يصبح ${Math.ceil(k.price/2)}</label>`:''}${btn}<button class="btn" data-cp="1" style="border-color:var(--ln)">📋 نسخ الوصف</button>${GHOST}</div>`);
+  let nd=0;if(tc&&!os&&k.price>=2&&k.stock>0){const q=await sb.from('player_discounts').select('id',{count:'exact',head:true}).is('used_at',null);nd=q.count||0}
+  const btn=!tc?`<button class="btn" disabled>لا توجد شخصية معتمدة</button>`:os?`<button class="btn" data-sadd="${k.id}">${ic('plus')}إضافة مجانًا</button>`:k.stock<1?`<button class="btn" disabled>نفدت النسخ</button>`:`<button class="btn" data-sbuy="${k.id}">${ic('coin')}<span id="sbp">شراء — ${k.price} نقطة</span></button>`;
+  modal(mhead(esc(k.name))+`<div class="bd"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill g">${rk(k.skill_rank)}</span>${a?`<span class="pill" style="color:var(--k-${KCOL[a[2]]})">${ic(a[2])}${a[1]}</span>`:''}${os?'':`<span class="pill">المتبقي ${k.stock}</span>`}</div>${tc?`<p class="mut" style="margin-top:8px">الشخصية المستهدفة: ${esc(tc.name)}${os?' (ون شوت)':''}</p>`:''}<p style="white-space:pre-wrap;font-size:17px;margin-top:12px">${esc(k.description)||'لا يوجد وصف.'}</p></div><div class="ft">${nd&&tc?`<label class="tgl" style="margin:0 0 6px">${ic('tag',18)}<input type="checkbox" id="udisc">استخدام خصم 50% (لديك ${nd}) — السعر ${Math.ceil(k.price/2)}</label>`:''}${btn}<button class="btn sec" data-cp="1">${ic('copy')}نسخ الوصف</button></div>`);
 }
 
-const RANKS=v=>[0,1,2,3,4,5,6,7,8,9,10].map(r=>`<option value="${r}"${r==v?' selected':''}>${r==0?'حيلة':r}</option>`).join('');
-const AFF=v=>'<option value="">بلا انتماء</option>'+STATS.map(([k,n])=>`<option value="${k}"${k==v?' selected':''}>${n}</option>`).join('');
-function ckForm(k){
-  k=k||{name:'',skill_rank:0,modifier:0,affinity:'',description:''};
-  return `<label>الاسم</label><input id="kn" maxlength="80" value="${esc(k.name)}"><label>الرتبة</label><select id="krk">${RANKS(k.skill_rank)}</select><label>المعدل</label><input id="kmd" type="number" min="-50" max="50" inputmode="numeric" value="${k.modifier}"><label>الانتماء</label><select id="kaf">${AFF(k.affinity||'')}</select><label>الوصف (حتى 2000 حرف)</label><textarea id="kds" maxlength="2000">${esc(k.description)}</textarea>`;
+/* ================= Admin ================= */
+function adminView(){
+  const subs=[['chars','NPC'],['accounts','الحسابات'],['skills','المهارات'],['tiers','الدرجات'],['tree','الشجرة'],['settings','الإعدادات'],['log','السجل']];
+  const nv=`<div class="sw s5" style="grid-template-columns:repeat(4,1fr)">${subs.map(([k,n])=>`<button data-as="${k}" class="${S.asub===k?'on':''}">${n}</button>`).join('')}</div>`;
+  let b;
+  if(S.asub==='chars')b=`<h2>إنشاء NPC</h2><div class="card"><label style="margin-top:0">اسم الشخصية</label><input id="npcn" maxlength="60"><button class="btn" id="npc">${ic('plus')}إنشاء</button></div><p class="mut">لتعديل أي شخصية افتحها من تبويب «الشخصيات» ثم «أدوات DM».</p>`;
+  else if(S.asub==='tiers')b='<h2>درجات المتجر</h2>'+S.tiers.map(t=>{const n=S.skillsAll.filter(x=>x.tier===t.tier).length;return `<div class="card" style="display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:10px"><b style="flex:1">الدرجة ${t.tier}</b><span class="mut">${n} مهارة</span><span class="pill ${t.is_open?'g':''}">${t.is_open?'مفتوحة':'مغلقة'}</span><button class="ib sm" data-tg="${t.tier}" aria-label="${t.is_open?'إغلاق':'فتح'}">${ic(t.is_open?'lock':'check')}</button></div>`}).join('');
+  else if(S.asub==='skills')b=`<h2>المهارات (${S.skillsAll.length})</h2><button class="btn" id="sknew">${ic('plus')}مهارة جديدة</button><input id="dq" placeholder="بحث باسم المهارة" value="${esc(S.dq)}"><select id="dt"><option value="">كل الدرجات</option>${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}"${S.dtier==i?' selected':''}>الدرجة ${i}</option>`).join('')}</select><div id="dlist" style="margin-top:12px"></div>`;
+  else if(S.asub==='tree'){S.tmode='edit';b=treeScreen('edit')}
+  else if(S.asub==='settings')b=settingsView();
+  else if(S.asub==='accounts')b=accountsView();
+  else b=`<h2>سجل العمليات</h2><div class="card">${S.log.length?S.log.map(l=>`<div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--ln)"><span>${esc(LBL[l.action_type]||l.action_type)}</span><span class="mut">${new Date(l.created_at).toLocaleString('ar')}</span></div>`).join(''):'<p class="mut">السجل فارغ.</p>'}</div>`;
+  return nv+b;
 }
-function skillsHtml(c,det,ed,dm){
-  const sk=det.skills||[];
-  return `<h2>⚡ المهارات${dm?`<button class="ib" data-cka="${c.id}" aria-label="إضافة مهارة">＋</button>`:''}</h2>`+(sk.length?`<div class="sec2">${sk.map(k=>`<div class="it"><div class="t">${esc(k.name)}</div><div class="m"><span>${rk(k.skill_rank)}</span></div><div class="m"><button data-cd="${k.id}" aria-label="نسخ الوصف">📋</button><button data-cr="${k.id}" aria-label="نسخ أمر النرد">🎲</button><button data-cv="${k.id}" aria-label="عرض المعلومات">👁</button></div></div>`).join('')}</div>`:'<p class="mut">لا مهارات بعد.</p>');
+function paintDm(){
+  const el=$('#dlist');if(!el)return;
+  const q=S.dq.toLowerCase(),a=S.skillsAll.filter(x=>(!q||x.name.toLowerCase().includes(q))&&(!S.dtier||x.tier==S.dtier));
+  el.innerHTML=a.slice(0,80).map(x=>`<div class="it" data-ske="${x.id}" style="margin-bottom:8px"><div class="t">${esc(x.name)}</div><div class="m"><span>${rk(x.skill_rank)} · درجة ${x.tier}</span><span>${x.price} نقطة · ${x.stock} نسخة</span></div></div>`).join('')+(a.length>80?`<p class="mut">يُعرض 80 من ${a.length}، استخدم البحث.</p>`:'')+(a.length?'':'<p class="mut">لا توجد مهارات.</p>');
 }
-function ckView(k){
-  const dm=S.p.role==='dm',a=k.affinity?STATS.find(x=>x[0]===k.affinity):null;
-  modal(`<div class="bd"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 style="color:var(--gold)">${esc(k.name)}</h3>${a?`<span class="chip">${a[2]} ${a[1]}</span>`:''}</div><p class="mut">${rk(k.skill_rank)} · المعدل ${sg(k.modifier)}</p><p style="white-space:pre-wrap;margin-top:10px;font-size:17px">${esc(k.description)||'لا يوجد وصف.'}</p></div><div class="ft">${dm?`<div class="row2"><button class="btn" data-cke="${k.id}">تعديل</button><button class="btn red" data-ckd="${k.id}">حذف</button></div>`:''}${GHOST}</div>`);
+function paintAcc(){
+  const el=$('#alist');if(!el)return;
+  const q=S.aq.toLowerCase(),a=S.accounts.filter(x=>!q||x.username.toLowerCase().includes(q));
+  el.innerHTML=a.map(x=>{const cs=S.chars.filter(c=>c.owner_id===x.id),os=cs.filter(c=>c.is_oneshot).length;return `<div class="it" data-acc="${x.id}" style="margin-bottom:8px"><div class="t">${esc(x.username)}${x.role==='dm'?' <span class="tag">DM</span>':''}${x.is_disabled?' <span class="tag">معطّل</span>':''}</div><div class="m"><span>${cs.length} شخصية${os?` · ${os} ون شوت`:''}</span><span>${new Date(x.created_at).toLocaleDateString('ar')}</span></div></div>`}).join('')||'<p class="mut">لا توجد حسابات.</p>';
 }
-function ckEdit(k){modal(`<div class="bd"><h3 style="color:var(--gold)">تعديل مهارة</h3>${ckForm(k)}</div><div class="ft"><button class="btn" data-cks="${S.det.id}" data-kid="${k.id}">حفظ</button>${GHOST}</div>`)}
-function ckAdd(cid){
-  const own=new Set((S.det.skills||[]).map(k=>k.source_skill_id));
-  const opts=S.skillsAll.filter(x=>!own.has(x.id)).map(x=>`<option value="${x.id}">${esc(x.name)} (${rk(x.skill_rank)})</option>`).join('');
-  modal(`<div class="bd"><h3 style="color:var(--gold)">إضافة مهارة</h3><label>من مهارات المتجر</label><select id="ksel"><option value="">اختر…</option>${opts}</select><button class="btn" data-ckg="${cid}">منح المهارة</button><h3 style="color:var(--gold);margin-top:16px">أو مهارة مخصصة</h3>${ckForm()}</div><div class="ft"><button class="btn" data-cks="${cid}" data-kid="">حفظ المهارة المخصصة</button>${GHOST}</div>`);
+const accountsView=()=>`<h2>الحسابات (${S.accounts.length})</h2><input id="aq" placeholder="ابحث باسم المستخدم" value="${esc(S.aq)}" style="margin-top:0"><div id="alist" style="margin-top:12px"></div>`;
+function accModal(id){
+  const u=S.accounts.find(x=>x.id===id);if(!u)return;
+  const cs=S.chars.filter(c=>c.owner_id===id);
+  modal(mhead(esc(u.username),`${u.role==='dm'?'حساب DM':'لاعب'} · ${u.is_disabled?'معطّل':'نشط'}`)+`<div class="bd"><h2>الشخصيات (${cs.length})</h2>${cs.map(c=>`<div class="it" data-acc-ch="${c.id}" style="margin-bottom:8px"><div class="t">${esc(c.name)}${c.is_oneshot?' <span class="tag ostag">ون شوت</span>':''}</div><div class="m"><span>${c.is_approved?'معتمدة':'—'}</span><span>متجر ${c.shop_points} · مسار ${c.path_points}</span></div></div>`).join('')||'<p class="mut">لا شخصيات.</p>'}<p class="mut">لتعديل نقاط شخصية افتحها من القائمة ثم «أدوات DM».</p></div><div class="ft">${u.role!=='dm'?`<div class="row2"><button class="btn red" data-adis="${u.id}">${u.is_disabled?'تفعيل الحساب':'تعطيل الحساب'}</button><button class="btn" data-apw="${u.id}">${ic('key')}كلمة مؤقتة</button></div>`:''}</div>`);
 }
-async function skEdit(id){
-  let k={name:'',skill_rank:0,types:[],modifier:0,affinity:'',price:0,stock:1,description:'',tier:1};
-  if(id){const r=await sb.from('skills').select('*, skill_admin(tier)').eq('id',id).maybeSingle();if(r.error||!r.data)return toast('تعذّر تحميل المهارة',1);k={...r.data,tier:tierOf(r.data.skill_admin)||1}}
-  modal(`<div class="bd"><h3 style="color:var(--gold)">${id?'تعديل مهارة':'مهارة جديدة'}</h3>${ckForm(k)}<label>النوع (يمكن اختيار أكثر من نوع)</label><div class="tg">${TYPES.map(([t,n])=>`<label class="tgl"><input type="checkbox" data-ty="${t}"${k.types.includes(t)?' checked':''}>${n}</label>`).join('')}</div><div class="row2"><div><label>السعر</label><input id="kpr" type="number" min="0" inputmode="numeric" value="${k.price}"></div><div><label>العدد</label><input id="kst" type="number" min="0" inputmode="numeric" value="${k.stock}"></div></div><label>الدرجة</label><select id="kti">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}"${i==k.tier?' selected':''}>الدرجة ${i}</option>`).join('')}</select></div><div class="ft"><button class="btn" data-sks="${id||''}">حفظ</button>${id?`<button class="btn red" data-skd="${id}">حذف المهارة</button>`:''}${GHOST}</div>`);
+function settingsView(){
+  const tot=S.wslots.reduce((s,x)=>s+x.weight,0)||1;
+  return `<h2>احتمالات عجلة الحظ</h2><div class="card"><p class="mut">احتمال كل خانة = وزنها ÷ مجموع الأوزان. هذه هي الاحتمالات الفعلية المطبقة على اللاعبين (وهي مخفية عنهم). التدوير يكلف نقطة متجر والانتظار 24 ساعة.</p>${S.wslots.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span style="flex:1;display:flex;align-items:center;gap:8px">${ic(slotIcon(x),20)}${esc(x.label)}</span><input data-w="${x.id}" type="number" min="1" max="1000" inputmode="numeric" value="${x.weight}" style="width:90px;margin:0;min-height:42px"><b data-wp="${x.id}" style="width:58px;color:var(--gold)">${(x.weight*100/tot).toFixed(1)}%</b></div>`).join('')}<button class="btn" id="wsave">${ic('check')}حفظ الاحتمالات</button></div>`;
 }
 
+/* ================= Menus ================= */
+function themeModal(){
+  const cur=document.body.dataset.theme||'dark-fantasy';
+  modal(mhead('المظهر')+`<div class="bd">${THEMES.map(([k,n,c])=>`<button class="btn sec th${k===cur?' on':''}" data-th="${k}" style="justify-content:flex-start;${k===cur?'border-color:var(--gold);color:var(--gold)':''}"><span style="display:flex;gap:3px">${c.map(x=>`<b style="width:20px;height:20px;border-radius:50%;border:1px solid #fff3;background:${x};display:block"></b>`).join('')}</span><span>${n}</span>${k===cur?ic('check'):''}</button>`).join('')}</div>`);
+}
+function menuModal(){modal(mhead(esc(S.p.username),S.p.role==='dm'?'حساب DM':'لاعب')+`<div class="bd"><button class="btn" data-chpw="1">${ic('key')}تغيير كلمة المرور</button><button class="btn red" data-lo="1">${ic('logout')}تسجيل الخروج</button></div>`)}
+function pwModal(){modal(mhead('تغيير كلمة المرور')+`<div class="bd"><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="np1" type="password" autocomplete="new-password" dir="ltr"><label>تأكيد كلمة المرور</label><input id="np2" type="password" autocomplete="new-password" dir="ltr"></div><div class="ft"><button class="btn" data-chsave="1">${ic('check')}حفظ</button></div>`)}
+
+/* ================= Lucky wheel ================= */
+const slotIcon=x=>x.kind==='shop'?'coin':x.kind==='path'?'compass':x.kind==='discount'?'tag':'ban';
+const WCOL={shop:'--k-gold',path:'--k-cyan',discount:'--k-violet',nothing:'--k-steel'};
+function wheelGeom(slots){const tot=slots.reduce((s,x)=>s+x.weight,0);let a=0;return slots.map(x=>{const w=x.weight*360/tot,g={...x,a0:a,a1:a+w,mid:a+w/2,pct:x.weight*100/tot};a+=w;return g})}
+const pol=(r,a)=>{const t=a*Math.PI/180;return [150+r*Math.sin(t),165-r*Math.cos(t)]};
+function wheelSvg(slots,rot){
+  const sec=wheelGeom(slots).map((x,i)=>{
+    const [x0,y0]=pol(130,x.a0),[x1,y1]=pol(130,x.a1),[tx,ty]=pol(90,x.mid),big=(x.a1-x.a0)>180?1:0,mix=i%2?44:34;
+    const sm=x.pct<6,sz=sm?17:22,sc=sz/24,iy=sm?ty:ty-7;
+    const num=!sm&&x.kind!=='nothing'?`<text x="${tx.toFixed(1)}" y="${(ty+17).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="pointer-events:none;font-family:'Reem Kufi',Cairo">${x.kind==='discount'?x.amount+'%':'×'+x.amount}</text>`:'';
+    return `<path d="M150,165 L${x0.toFixed(1)},${y0.toFixed(1)} A130,130 0 ${big} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" style="fill:color-mix(in srgb,var(${WCOL[x.kind]}) ${mix}%,#050308)" stroke="#07050a" stroke-width="2"/><g class="wic" transform="translate(${(tx-sz/2).toFixed(1)} ${(iy-sz/2).toFixed(1)}) scale(${sc.toFixed(3)})">${IC[slotIcon(x)]}</g>${num}`;
+  }).join('');
+  return `<svg viewBox="0 0 300 310" width="100%" style="display:block"><defs><filter id="wsh"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".6"/></filter></defs><g id="wrot" filter="url(#wsh)" style="transform-origin:150px 165px;transform:rotate(${rot}deg)">${sec}<circle cx="150" cy="165" r="130" fill="none" style="stroke:var(--gold)" stroke-width="5"/><circle cx="150" cy="165" r="17" style="fill:var(--c1);stroke:var(--gold)" stroke-width="3.5"/></g><path d="M134,12 L166,12 L150,48 Z" style="fill:var(--gold)" stroke="#07050a" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+}
+function wheelApply(d){
+  const W=S.wheel;W.slots=d.slots;W.cost=d.cost;W.shop_points=d.shop_points;W.character=d.character;W.discounts=d.discounts;
+  W.remain=d.next_spin_at?new Date(d.next_spin_at)-new Date(d.server_now):0;W.t0=performance.now();
+}
+function wheelPaint(res){
+  const W=S.wheel,rem=Math.max(0,W.remain-(performance.now()-W.t0)),can=rem<=0&&(W.shop_points||0)>=W.cost;
+  const rr=res?`<div class="wres">${ring(slotIcon(res),52)}<span>${res.kind==='nothing'?'لا شيء هذه المرة':esc(res.label)}</span></div>`:'<div class="wres" style="opacity:.0"></div>';
+  modal(mhead('عجلة الحظ')+`<div class="bd"><div class="wrap">${wheelSvg(W.slots,W.rot)}</div><div id="wresw">${rr}</div><p class="mut" style="text-align:center;margin-top:4px">${esc(W.character||'')} · نقاط المتجر: <b style="color:var(--gold)">${W.shop_points??0}</b>${W.discounts?` · خصومات: ${W.discounts}`:''}</p></div><div class="ft"><button class="btn" id="wspin"${can?'':' disabled'}>${rem>0?`${ic('hourglass')}<span class="cd" id="wcd">${fmtT(rem)}</span>`:(W.shop_points||0)<W.cost?'نقاط المتجر غير كافية':`${ic('dice')}تدوير — تكلفة ${W.cost} نقطة متجر`}</button></div>`);
+  clearInterval(wt);if(rem>0)wt=setInterval(wheelTick,1000);
+}
+function wheelTick(){
+  const W=S.wheel,rem=W.remain-(performance.now()-W.t0),el=$('#wcd');
+  if(!el||$('#modal').style.display!=='flex'){clearInterval(wt);return}
+  if(rem<=0){clearInterval(wt);wheelRefresh()}else el.textContent=fmtT(rem);
+}
+async function wheelRefresh(res,msg){
+  const r=await sb.rpc('wheel_status');if(r.error)return toast(r.error.message,1);
+  if($('#modal').style.display!=='flex'||!$('#wrot')){if(msg)toast(msg);return}
+  wheelApply(r.data);wheelPaint(res);
+}
+async function wheelOpen(){
+  const r=await sb.rpc('wheel_status');if(r.error)return toast(r.error.message,1);
+  if(r.data.locked){
+    const why=r.data.reason==='oneshot'?'العجلة مقفلة للشخصية المعتمدة الحالية (ون شوت). اعتمد شخصية عادية لاستخدامها.':'اعتمد شخصية لتتمكن من استخدام العجلة.';
+    return modal(mhead('عجلة الحظ')+`<div class="bd" style="text-align:center"><div class="emb" style="width:70px;height:70px">${ic('lock')}</div><p>${why}</p></div>`);
+  }
+  S.wheel={rot:0,key:crypto.randomUUID()};wheelApply(r.data);wheelPaint();
+}
+async function wheelSpin(){
+  if(busy)return;busy=true;const b=$('#wspin');if(b)b.disabled=true;
+  try{
+    const r=await sb.rpc('spin_wheel',{p_key:S.wheel.key});if(r.error)throw r.error;
+    const res=r.data,W=S.wheel;W.key=crypto.randomUUID();
+    const sl=wheelGeom(W.slots).find(x=>x.id===res.slot_id);
+    const th=sl.a0+(sl.a1-sl.a0)*(.15+.7*Math.random());
+    W.rot=(Math.floor(W.rot/360)+6)*360+((360-th)%360);
+    const el=$('#wrot');if(el){el.style.transition=RM&&RM.matches?'none':'transform 4.4s cubic-bezier(.12,.7,.1,1)';el.style.transform=`rotate(${W.rot}deg)`}
+    await new Promise(ok=>setTimeout(ok,RM&&RM.matches?50:4600));
+    const msg=res.kind==='nothing'?'لا شيء هذه المرة':'ربحت: '+res.label;
+    busy=false;await wheelRefresh(res,msg);
+    if(res.kind!=='nothing'){const w=$('#wrot');const bb=w?w.getBoundingClientRect():null;burst(bb?bb.left+bb.width/2:null,bb?bb.top+bb.height/2:null,`var(${WCOL[res.kind]})`)}
+    load();
+  }catch(e){toast(e.message||'تعذّر التدوير',1);const b2=$('#wspin');if(b2)b2.disabled=false}
+  finally{busy=false}
+}
+/* ================= Path tree ================= */
+const rwText=(k,secret)=>k==='unknown'?(secret||'مكافأة مجهولة'):STATK.includes(k)?'+1 '+RW[k][1]:k==='health'?'+10 صحة':k==='unassigned'?'+1 نقطة إحصائية غير مخصصة':'+10% حصانة '+RW[k][1];
+const rwShort=k=>k==='unknown'?'مجهول':STATK.includes(k)?'+1 '+RW[k][1]:k==='health'?'+10 صحة':k==='unassigned'?'+1 نقطة':'+10% '+RW[k][1];
+const TV={x:0,y:0,k:1,mode:'move',fit:true,edit:false,dragging:false};
+const NR=30,tnode=id=>S.tr.nodes.find(n=>n.id===id);
+const liveNodes=()=>S.tr.nodes.filter(n=>!n.deleted_at);
+const nname=n=>n.label||(n.kind==='level'?`المستوى ${n.level_no}`:rwShort(n.reward_kind));
+const trunc=(s,n)=>{s=String(s);return s.length>n?s.slice(0,n-1)+'…':s};
+
+async function treeLoad(){
+  const [n,e]=await Promise.all([sb.from('tree_nodes').select('*').order('created_at'),sb.from('tree_edges').select('*')]);
+  if(n.error||e.error)return toast('تعذّر تحميل الشجرة',1);
+  S.tr={nodes:n.data,edges:e.data,loaded:true};
+}
+async function treeState(cid){if(!cid)return null;const r=await sb.rpc('tree_state',{p_character:cid});if(r.error){toast(r.error.message,1);return null}return r.data}
+let tEns=0;
+async function treeEnsure(){
+  const me=++tEns,m=S.tmode,cid=S.tcid;if(!m)return;
+  if(!S.tr.loaded)await treeLoad();
+  if(m!=='edit'&&(!S.tdata||S.tdata.cid!==cid||S.tdata.stale)){const st=await treeState(cid);S.tdata={cid,state:st}}
+  if(me!==tEns)return;
+  treeMount();
+}
+function treeScreen(mode,cid){
+  const c=cid&&S.chars.find(x=>x.id===cid);let h='';
+  if(mode==='view')h+=`<div class="mh"><button class="ib" id="tback" aria-label="رجوع">${ic('back')}</button><h3>شجرة ${esc(c?c.name:'')}</h3></div>`;
+  if(mode==='play')h+=`<div class="mh"><h3>شجرة المسار</h3><span class="pill g">${ic('compass')}${c?c.path_points:0} نقطة مسار</span></div>`;
+  if(mode==='edit')h+=`<h2>محرر الشجرة</h2><div class="sw" style="grid-template-columns:repeat(4,1fr);margin:0 0 8px"><button data-tm="move" class="${TV.mode==='move'?'on':''}">${ic('move',18)}<span>تحريك</span></button><button data-tm="link" class="${TV.mode==='link'?'on':''}">${ic('link',18)}<span>ربط</span></button><button id="tadd">${ic('plus',18)}<span>انبثاق</span></button><button id="taddl">${ic('crown',18)}<span>مستوى</span></button></div><div class="tbar" id="tbar"></div><div id="torph"></div>`;
+  h+=`<div class="tvw"><div id="tv"></div><div class="tz"><button class="ib sm" data-tz="in" aria-label="تكبير">${ic('plus')}</button><button class="ib sm" data-tz="out" aria-label="تصغير">${ic('minus')}</button><button class="ib sm" data-tz="fit" aria-label="ملاءمة">${ic('fit')}</button></div></div>`;
+  h+=mode==='edit'?`<button class="btn sec" id="tlayout">${ic('layout')}إعادة التوزيع التلقائي</button><p class="mut" style="margin-top:8px">اضغط انبثاقًا لتحديده، واسحبه لتحريكه (يُثبَّت مكانه). الإضافة والحذف يعيدان ترتيب غير المثبّتين تلقائيًا.</p>`:`<p class="mut" style="margin-top:8px">النقطة الذهبية فوق الانبثاق = إجباري. الإطار الأخضر متاح للفتح، والذهبي مفتوح.</p>`;
+  return h;
+}
+function treeTab(){
+  const c=appr();
+  if(!c)return `<div class="card" style="text-align:center"><div class="emb" style="width:64px;height:64px">${ic('tree')}</div><p>اعتمد شخصية لتبدأ رحلتك في شجرة المسار.</p></div>`;
+  if(c.is_oneshot)return `<div class="card" style="text-align:center"><div class="emb" style="width:64px;height:64px">${ic('lock')}</div><h3>شجرة المسار مقفلة</h3><p class="mut">شخصيتك المعتمدة «${esc(c.name)}» من نوع ون شوت. اعتمد شخصية عادية لاستخدام الشجرة.</p></div>`;
+  S.tmode='play';S.tcid=c.id;return treeScreen('play',c.id);
+}
+const vpApply=()=>{const g=$('#vp');if(g)g.setAttribute('transform',`translate(${TV.x},${TV.y}) scale(${TV.k})`)};
+function edgeD(key){const [f,t]=key.split('|'),a=tnode(f),b=tnode(t);if(!a||!b)return '';const m=(a.y+b.y)/2;return `M${a.x},${a.y} C${a.x},${m} ${b.x},${m} ${b.x},${b.y}`}
+function tFit(){
+  const el=$('#tv'),ns=liveNodes();if(!el)return;
+  const w=el.clientWidth||360,h=el.clientHeight||420;
+  if(!ns.length){TV.k=1;TV.x=w/2;TV.y=h/2;return}
+  const xs=ns.map(n=>n.x),ys=ns.map(n=>n.y),x0=Math.min(...xs)-80,x1=Math.max(...xs)+80,y0=Math.min(...ys)-60,y1=Math.max(...ys)+80;
+  TV.k=Math.max(.25,Math.min(1.4,w/(x1-x0),h/(y1-y0)));
+  TV.x=w/2-((x0+x1)/2)*TV.k;TV.y=h/2-((y0+y1)/2)*TV.k;
+}
+function zoomAt(cx,cy,f){
+  const el=$('#tsvg');if(!el)return;
+  const r=el.getBoundingClientRect(),nk=Math.max(.25,Math.min(3,TV.k*f)),px=cx-r.left,py=cy-r.top;
+  TV.x=px-(px-TV.x)*(nk/TV.k);TV.y=py-(py-TV.y)*(nk/TV.k);TV.k=nk;vpApply();
+}
+function nodeSvg(n,cls,sel,pop){
+  const T=`transform="translate(${n.x},${n.y})"`;
+  if(n.kind==='level')return `<g class="tn ${cls}${sel}${pop}" data-n="${n.id}" ${T}><rect class="bg" x="-54" y="-24" width="108" height="48" rx="16"/><g class="ico" style="--c:var(--gold)" transform="translate(-42 -10) scale(.8333)">${IC.crown}</g><text x="12" y="6" font-size="14.5" font-weight="800">المستوى ${n.level_no}</text>${cls==='lock'?`<g class="ico" style="--c:var(--mu)" transform="translate(30 -22) scale(.6)">${IC.lock}</g>`:''}</g>`;
+  const [icn]=RW[n.reward_kind]||RW.unknown;
+  return `<g class="tn ${cls}${sel}${pop}" data-n="${n.id}" ${T}><circle class="halo" r="${NR+8}"/><circle class="bg" r="${NR}"/><g class="ico" style="--c:var(--k-${KCOL[icn]||'gold'})" transform="translate(-14 -14) scale(1.1667)">${IC[icn]}</g><text y="${NR+17}" class="lb">${esc(trunc(nname(n),13))}</text>${n.mandatory?`<circle class="dot" cy="${-NR-3}" r="5.5"/>`:''}${cls==='done'?`<g transform="translate(${NR-5} ${-NR+5})"><circle class="ok" r="9.5"/><path class="okc" d="M-4.2 0l3 3 5.2-6"/></g>`:''}${cls==='lock'?`<g class="ico" style="--c:var(--mu)" transform="translate(${NR-12} ${-NR-4}) scale(.6)">${IC.lock}</g>`:''}</g>`;
+}
+function tPaint(){
+  const g=$('#vp');if(!g)return;
+  const st=(S.tdata&&S.tdata.state)||{},ed=S.tmode==='edit',op=st.open_levels||[],un=st.unlocked||[],av=st.available||[],L=liveNodes();
+  const cls=n=>ed?'ed':n.kind==='level'?(op.includes(n.level_no)?'open':'lock'):un.includes(n.id)?'done':av.includes(n.id)?'avail':'lock';
+  const active=n=>n.kind==='level'?op.includes(n.level_no):un.includes(n.id);
+  const ids=new Set(L.map(n=>n.id));
+  const edges=S.tr.edges.map(e=>{if(!ids.has(e.from_id)||!ids.has(e.to_id))return '';const a=tnode(e.from_id);return `<path class="te${!ed&&active(a)?' on':''}" data-e="${e.from_id}|${e.to_id}" d="${edgeD(e.from_id+'|'+e.to_id)}"/>`}).join('');
+  const jo=S.justOpened;
+  g.innerHTML=edges+L.map(n=>nodeSvg(n,cls(n),S.tsel===n.id?' sel':'',jo===n.id?' pop':'')).join('');vpApply();
+  if(jo){S.justOpened=null;const el=document.querySelector(`[data-n="${jo}"]`);if(el){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}}
+}
+function updNode(n){
+  const g=document.querySelector(`[data-n="${n.id}"]`);if(g)g.setAttribute('transform',`translate(${n.x},${n.y})`);
+  document.querySelectorAll(`[data-e*="${n.id}"]`).forEach(p=>p.setAttribute('d',edgeD(p.dataset.e)));
+}
+function tBar(){
+  const el=$('#tbar');if(!el)return;
+  const n=S.tsel&&tnode(S.tsel);
+  if(!n||n.deleted_at){S.tsel=null;el.innerHTML=`<span class="mut" style="flex:1">اضغط انبثاقًا لتحديده وإدارته.</span>`;return}
+  el.innerHTML=`<span class="nm">${esc(nname(n))}</span><button class="ib sm" data-tedit="1" aria-label="تعديل">${ic('edit')}</button><button class="ib sm" data-tchild="1" aria-label="إضافة تابع">${ic('plus')}</button><button class="ib sm" data-tdel="1" aria-label="حذف">${ic('trash')}</button><button class="ib sm" data-tdesel="1" aria-label="إلغاء التحديد">${ic('close')}</button>`;
+}
+function tOrph(){
+  const el=$('#torph');if(!el)return;
+  const ids=new Set(liveNodes().map(n=>n.id));
+  const o=liveNodes().filter(n=>n.kind==='node'&&!S.tr.edges.some(e=>e.to_id===n.id&&ids.has(e.from_id)));
+  el.innerHTML=o.length?`<div class="why" style="margin:0 0 8px">${ic('link')}<b>${o.length} انبثاق غير مرتبط بالشجرة</b> — لا يستطيع اللاعبون الوصول إليه.<button class="btn" id="tlink" style="margin-top:8px">${ic('link')}ربطها تلقائيًا بمستواها</button></div>`:'';
+}
+async function persistMove(n){
+  const r=await sb.rpc('dm_tree_move_nodes',{p_moves:[{id:n.id,x:n.x,y:n.y}]});
+  if(r.error){toast(r.error.message,1);S.tr.loaded=false;treeEnsure()}else n.pinned=true;
+}
+function treeMount(){
+  const el=$('#tv');if(!el||!S.tmode)return;
+  TV.edit=S.tmode==='edit';
+  el.innerHTML='<svg id="tsvg" width="100%" height="100%" style="touch-action:none;display:block;user-select:none;-webkit-user-select:none"><g id="vp"></g></svg>';
+  if(TV.fit){tFit();TV.fit=false}
+  tPaint();tBind(el.firstChild);tBar();tOrph();
+}
+function tBind(svg){
+  const P=new Map();let drag=null,pan=null,pinch=null,moved=false,sx=0,sy=0,tap=null,bg=false;
+  const safeTap=id=>treeTap(id).catch(err=>toast((err&&err.message)||'تعذّر فتح التفاصيل',1));
+  svg.addEventListener('pointerdown',e=>{
+    P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:TV.k,x:TV.x,y:TV.y,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};drag=null;pan=null;tap=null;moved=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}return}
+    moved=false;sx=e.clientX;sy=e.clientY;
+    const g=e.target.closest?e.target.closest('[data-n]'):null;tap=g?g.dataset.n:null;bg=!g;
+    if(g&&TV.edit&&TV.mode==='move'){const n=tnode(tap);drag={n,ox:n.x,oy:n.y}}else pan={x:TV.x,y:TV.y};
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2&&pinch){
+      const [a,b]=[...P.values()],r=svg.getBoundingClientRect(),nk=Math.max(.25,Math.min(3,pinch.k*(Math.hypot(a.x-b.x,a.y-b.y)||1)/pinch.d));
+      const px=pinch.cx-r.left,py=pinch.cy-r.top,cx=(a.x+b.x)/2-r.left,cy=(a.y+b.y)/2-r.top;
+      TV.x=cx-(px-pinch.x)*(nk/pinch.k);TV.y=cy-(py-pinch.y)*(nk/pinch.k);TV.k=nk;vpApply();return;
+    }
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){moved=true;TV.dragging=!!drag;try{svg.setPointerCapture(e.pointerId)}catch(_){}}
+    if(!moved)return;
+    if(drag){drag.n.x=drag.ox+(e.clientX-sx)/TV.k;drag.n.y=drag.oy+(e.clientY-sy)/TV.k;updNode(drag.n)}
+    else if(pan){TV.x=pan.x+e.clientX-sx;TV.y=pan.y+e.clientY-sy;vpApply()}
+  });
+  const up=e=>{
+    P.delete(e.pointerId);if(P.size<2)pinch=null;
+    if(P.size>0)return;
+    TV.dragging=false;
+    if(drag&&moved){const n=drag.n;n.x=Math.round(n.x);n.y=Math.round(n.y);updNode(n);persistMove(n)}
+    else if(!moved&&tap)safeTap(tap);
+    else if(!moved&&bg&&TV.edit&&S.tsel){S.tsel=null;tPaint();tBar()}
+    drag=null;pan=null;tap=null;
+  };
+  svg.addEventListener('pointerup',up);
+  svg.addEventListener('pointercancel',e=>{moved=true;up(e)});
+  svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.12:1/1.12)},{passive:false});
+}
+async function treeTap(id){
+  const n=tnode(id);if(!n||n.deleted_at)return;
+  if(S.tmode==='edit'){
+    if(TV.mode==='link'){
+      if(!S.tsel){S.tsel=id;tPaint();tBar();return toast('اختر الانبثاق الهدف')}
+      if(S.tsel===id){S.tsel=null;tPaint();tBar();return}
+      const from=S.tsel,ex=S.tr.edges.some(e=>e.from_id===from&&e.to_id===id);S.tsel=null;
+      const r=await sb.rpc('dm_tree_set_edge',{p_from:from,p_to:id,p_on:!ex});
+      if(r.error)return toast(r.error.message,1);
+      S.tr.loaded=false;toast(ex?'أُزيل الربط':'تم الربط');return treeEnsure();
+    }
+    if(S.tsel===id)return nodeEdit(n);
+    S.tsel=id;tPaint();tBar();return;
+  }
+  return nodeInfo(n);
+}
+function lockWhy(n,st){
+  const op=st.open_levels||[],un=new Set(st.unlocked||[]),L=liveNodes(),R=[],nm=x=>esc(nname(x));
+  const levels=L.filter(x=>x.kind==='level').sort((a,b)=>a.level_no-b.level_no),i=levels.findIndex(x=>x.level_no===n.level_no);
+  if(!op.includes(n.level_no)){
+    if(i<0)R.push(`انبثاق المستوى ${n.level_no} غير موجود في الشجرة.`);
+    else if(i>0){
+      const pv=levels[i-1].level_no;
+      if(!op.includes(pv))R.push(`المستوى ${pv} لم يُفتح بعد، افتحه أولًا.`);
+      const miss=L.filter(x=>x.kind==='node'&&x.mandatory&&x.level_no===pv&&!un.has(x.id));
+      if(miss.length)R.push(`افتح الانبثاقات الإجبارية في المستوى ${pv} (متبقٍ ${miss.length}): ${miss.slice(0,4).map(nm).join('، ')}${miss.length>4?'…':''}`);
+    }
+    return R;
+  }
+  if(n.kind==='level')return R;
+  const parents=S.tr.edges.filter(e=>e.to_id===n.id).map(e=>tnode(e.from_id)).filter(p=>p&&!p.deleted_at);
+  R.push(parents.length?`افتح أحد الانبثاقات المرتبطة به أولًا: ${parents.map(nm).join('، ')}`:'هذا الانبثاق غير مرتبط بأي انبثاق في الشجرة.');
+  return R;
+}
+async function nodeInfo(n){
+  const st=(S.tdata&&S.tdata.state)||{},cid=S.tcid,play=S.tmode==='play';
+  const un=(st.unlocked||[]).includes(n.id),av=(st.available||[]).includes(n.id),op=st.open_levels||[];
+  if(n.kind==='level'){
+    const o=op.includes(n.level_no),why=o?[]:lockWhy(n,st);
+    return modal(mhead(esc(nname(n)))+`<div class="bd"><div class="mrow">${ring('crown',62)}<div class="big">${o?'مفتوح':'مقفل'}</div></div><div class="st-line">${ic('tree')}<span>انبثاق مستوى — يُفتح تلقائيًا عند فتح كل الانبثاقات الإجبارية في المستوى السابق.</span></div>${why.length?`<div class="why">${ic('lock')}<b>سبب القفل</b><ul>${why.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div>`);
+  }
+  let snap=null,secret=null;
+  if(un&&cid){const r=await sb.from('tree_progress').select('reward_kind,reward_label,unlocked_at').eq('character_id',cid).eq('node_id',n.id).maybeSingle();snap=r.data}
+  const rk0=(un&&snap&&snap.reward_kind)||n.reward_kind;
+  if(rk0==='unknown'||n.reward_kind==='unknown'){const r=await sb.from('tree_node_secrets').select('reward_text').eq('node_id',n.id).maybeSingle();secret=r.data&&r.data.reward_text}
+  S.nkey=crypto.randomUUID();
+  const [icn]=RW[rk0]||RW.unknown;
+  const reward=rk0==='unknown'?(secret?esc(secret):un?'مكافأة مجهولة':'مكافأة مجهولة — يظهر وصفها بعد الفتح'):rwText(rk0);
+  const why=!un&&!av?lockWhy(n,st):[];
+  const c=S.chars.find(x=>x.id===cid),pts=c?c.path_points:0;
+  let btn='';
+  if(play){btn=un?`<button class="btn" disabled>${ic('check')}تم فتحه</button>`:av?(pts<1?`<button class="btn" disabled>نقاط المسار غير كافية (لديك ${pts})</button>`:`<button class="btn" data-unl="${n.id}">${ic('compass')}فتح الانبثاق — 1 نقطة مسار</button>`):`<button class="btn" disabled>${ic('lock')}مقفل</button>`}
+  modal(mhead(esc(nname(n)))+`<div class="bd"><div class="mrow">${ring(icn,62)}<div><div class="big" style="white-space:pre-wrap">${rk0==='unknown'?'المجهول':rwText(rk0)}</div><span class="pill ${n.mandatory?'g':''}" style="margin-top:4px">${n.mandatory?'إلزامي لختم المرحلة':'اختياري'}</span></div></div>${rk0==='unknown'?`<div class="okb" style="white-space:pre-wrap">${reward}</div>`:''}<div class="st-line">${ic('tree')}<span>انبثاق تابع · المستوى <b>${n.level_no}</b></span></div><div class="st-line">${ic('compass')}<span>${un?'السعر المدفوع':'تكلفة الفتح'}: <b>1 نقطة مسار</b></span></div><div class="st-line">${ic(un?'check':av?'sparkle':'lock')}<span>الحالة: <b>${un?'مفتوح (مكتمل)':av?'متاح للفتح':'مقفل'}</b></span></div>${un?`<div class="okb">المكافأة التي حصلت عليها: <b>${rk0==='unknown'?'مكافأة مخصصة':rwText(rk0)}</b></div>`:''}${why.length?`<div class="why">${ic('lock')}<b>سبب القفل</b><ul>${why.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div><div class="ft">${btn}</div>`);
+}
+
+/* ===== DM editor: auto layout ===== */
+function layoutCompute(reset){
+  const L=liveNodes(),by=new Map(L.map(n=>[n.id,n])),kids=new Map(L.map(n=>[n.id,[]])),has=new Set();
+  S.tr.edges.forEach(e=>{const a=by.get(e.from_id),b=by.get(e.to_id);if(!a||!b||b.kind==='level'||has.has(b.id))return;kids.get(a.id).push(b.id);has.add(b.id)});
+  const levels=L.filter(n=>n.kind==='level').sort((a,b)=>a.level_no-b.level_no);
+  L.filter(n=>n.kind==='node'&&!has.has(n.id)).forEach(n=>{const lv=levels.find(l=>l.level_no===n.level_no);if(lv){kids.get(lv.id).push(n.id);has.add(n.id)}});
+  const GAP=104,DY=124,LG=150,pos=new Map(),W=new Map(),seen=new Set(),vis=new Set();let curMax=0;
+  const width=id=>{if(W.has(id))return W.get(id);if(vis.has(id))return GAP;vis.add(id);const w=Math.max(GAP,(kids.get(id)||[]).reduce((s,c)=>s+width(c),0));vis.delete(id);W.set(id,w);return w};
+  const place=(id,cx,y)=>{
+    if(seen.has(id))return;seen.add(id);const n=by.get(id);
+    const px=!reset&&n.pinned?n.x:cx,py=!reset&&n.pinned?n.y:y;
+    pos.set(id,{x:px,y:py});curMax=Math.max(curMax,py);
+    const ch=(kids.get(id)||[]).filter(c=>!seen.has(c)),total=ch.reduce((s,c)=>s+width(c),0);let st=px-total/2;
+    ch.forEach(c=>{const w=width(c);place(c,st+w/2,py+DY);st+=w});
+  };
+  let y=0;
+  levels.forEach(lv=>{curMax=y;place(lv.id,0,y);y=curMax+LG});
+  let ox=0;L.filter(n=>!seen.has(n.id)).forEach(n=>{place(n.id,ox,y);ox+=GAP});
+  return pos;
+}
+async function treeRelayout(reset){
+  const pos=layoutCompute(reset),by=new Map(liveNodes().map(n=>[n.id,n]));
+  const arr=[...pos].filter(([id])=>reset||!by.get(id).pinned).map(([id,p])=>({id,x:Math.round(p.x),y:Math.round(p.y)}));
+  if(!arr.length&&!reset)return;
+  const r=await sb.rpc('dm_tree_apply_layout',{p_positions:arr,p_reset:!!reset});
+  if(r.error){toast(r.error.message,1);return}
+  S.tr.loaded=false;await treeLoad();
+}
+async function nodeEdit(n,opts){
+  opts=opts||{};let sec='';
+  const L=liveNodes(),levels=L.filter(x=>x.kind==='level'),maxL=Math.max(0,...levels.map(x=>x.level_no));
+  if(!n){
+    const par=opts.parent?tnode(opts.parent):null,kind=opts.kind||(levels.length?'node':'level');
+    n={kind,level_no:kind==='level'?maxL+1:(par?par.level_no:Math.max(1,maxL)),mandatory:false,reward_kind:'str',label:'',x:par?par.x:0,y:par?par.y+120:(L.length?Math.max(...L.map(x=>x.y))+120:0),_parent:par?par.id:null};
+  }else if(n.reward_kind==='unknown'){const r=await sb.from('tree_node_secrets').select('reward_text').eq('node_id',n.id).maybeSingle();sec=r.data?r.data.reward_text:''}
+  const o=g=>g.map(k=>`<option value="${k}"${k===n.reward_kind?' selected':''}>${esc(RW[k][1])}</option>`).join('');
+  const lvOpts=levels.map(x=>x.level_no);
+  const ptxt=!n.id?(n._parent?`سيرتبط تلقائيًا بالانبثاق: <b>${esc(nname(tnode(n._parent)))}</b>`:'سيرتبط تلقائيًا بانبثاق مستواه (أو بالمستوى السابق إن كان مستوى جديدًا).'):'';
+  modal(mhead(n.id?'تعديل انبثاق':(n.kind==='level'?'مستوى جديد':'انبثاق جديد'))+`<div class="bd">${ptxt?`<p class="mut">${ptxt}</p>`:''}<input type="hidden" id="nkind" value="${n.kind}"><label>${n.kind==='level'?'رقم المستوى':'ينتمي إلى المستوى'}</label><input id="nlv" type="number" min="1" max="100" inputmode="numeric" value="${n.level_no}"><label>الاسم (اختياري)</label><input id="nlb" maxlength="40" value="${esc(n.label||'')}" placeholder="${n.kind==='level'?'مثال: بداية الرحلة':'يُستخدم اسم المكافأة افتراضيًا'}"><div id="nf" style="display:${n.kind==='node'?'block':'none'}"><label class="tgl" style="margin-top:12px"><input type="checkbox" id="nmd"${n.mandatory?' checked':''}> إجباري (يلزم فتحه للمستوى التالي)</label><label>المكافأة</label><select id="nrw"><optgroup label="الإحصائيات (+1)">${o(STATK)}</optgroup><optgroup label="الحصانات (+10%)">${o(IMMK)}</optgroup><optgroup label="أخرى">${o(['health','unassigned','unknown'])}</optgroup></select><div id="nun" style="display:${n.reward_kind==='unknown'?'block':'none'}"><label>وصف المكافأة المجهولة (حتى 2000 حرف)</label><textarea id="nrt" maxlength="2000">${esc(sec)}</textarea></div>${n.id?`<p class="mut" style="margin-top:8px">تغيير المكافأة يسري على من يفتحه لاحقًا فقط، ولا يمس ما حصل عليه اللاعبون.</p>`:''}</div></div><div class="ft"><button class="btn" data-nsv="${n.id||''}" data-px="${Math.round(n.x)}" data-py="${Math.round(n.y)}" data-par="${n._parent||''}">${ic('check')}حفظ</button>${n.id?`<button class="btn red" data-ndl="${n.id}">${ic('trash')}حذف الانبثاق</button>`:''}</div>`);
+}
+
+/* ===== realtime for the tree ===== */
+let trt=null;
+function onTreeEvent(p){
+  S.tr.loaded=false;
+  clearTimeout(trt);
+  trt=setTimeout(()=>{
+    if(!S.p||!S.tmode||TV.dragging)return;
+    if(S.tdata&&S.tmode!=='edit')S.tdata.stale=true;
+    treeEnsure();
+  },350);
+}
+/* ================= Rendering ================= */
+const go=fn=>{S.anim=true;fn();render()};
+function paintDetail(){
+  const el=$('#pd');if(!el)return;
+  const id=curId(),c=id&&S.chars.find(x=>x.id===id);if(!c)return;
+  el.innerHTML=pocketHtml(c,c.owner_id===S.p.id||isDM(),isDM());
+}
 function render(){
   const A=$('#app');
   if(S.recovery){A.innerHTML=recoveryView();return}
   if(!S.p){A.innerHTML=authView();return}
-  const dm=S.p.role==='dm';
-  const tabs=dm?[['chars','الشخصيات','🧙'],['admin','الإدارة','👑']]:[['chars','الشخصيات','🧙'],['mine','شخصيتي','🛡️'],['shop','المتجر','🛒'],['tree','شجرة المسار','🌳']];
-  let body;S.tmode=null;S.tcid=null;
+  const dm=isDM();
+  const tabs=[['chars','الشخصيات','users'],['mine','شخصيتي','hero'],['shop','المتجر','shop'],['tree','الشجرة','tree']];if(dm)tabs.push(['admin','الإدارة','wand']);
+  S.tmode=null;S.tcid=null;
+  let body;
   const oc=S.open&&S.chars.find(x=>x.id===S.open);
   if(S.tview&&S.chars.find(x=>x.id===S.tview)){S.tmode='view';S.tcid=S.tview;body=treeScreen('view',S.tview)}
-  else if(oc)body=profile(oc);else{S.tview=null;S.open=null;body=S.tab==='chars'?listView():S.tab==='mine'?mineView():S.tab==='shop'?shopView():S.tab==='tree'?treeTab():adminView()}
-  A.innerHTML=`<div class="hd"><h1>سجل الحملة</h1>${S.p.mode==='oneshot'?'<span class="chip">🎲 ون شوت</span>':''}${dm?'<span class="chip">DM</span>':'<button class="ib" id="wheel" aria-label="عجلة الحظ">🎡</button>'}<button class="ib" id="themebtn" aria-label="المظهر">🎨</button><button class="ib" id="out" aria-label="خروج">⏻</button></div><main>${body}</main><nav>${tabs.map(([k,n,i])=>`<button data-t="${k}" class="${S.tab===k?'on':''}"><i>${i}</i>${n}</button>`).join('')}</nav>`;
-  if(!oc&&S.tab==='shop'){if(!S.shop.loaded)shopLoad(true);else paintShop()}
-  if(!oc&&S.tab==='admin'&&S.asub==='skills')paintDm();
-  if(!oc&&S.tab==='admin'&&S.asub==='accounts')paintAcc();
+  else if(oc)body=profile(oc);
+  else{S.tview=null;S.open=null;body=S.tab==='chars'?listView():S.tab==='mine'?mineView():S.tab==='shop'?shopView():S.tab==='tree'?treeTab():adminView()}
+  A.innerHTML=`<div class="hd"><div class="brand">${ic('emblem')}<span>سجل الحملة</span></div>${dm?`<span class="chip">${ic('crown')}DM</span>`:''}<button class="ib" id="wheel" aria-label="عجلة الحظ">${ic('wheel')}</button><button class="ib" id="themebtn" aria-label="المظهر">${ic('palette')}</button><button class="ib" id="out" aria-label="الحساب">${ic('user')}</button></div><main class="${S.anim?'pg':''}">${body}</main><nav>${tabs.map(([k,n,i])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${ic(i)}<span>${n}</span></button>`).join('')}</nav>`;
+  S.anim=false;
+  const top=!oc&&!S.tview;
+  if(top&&S.tab==='shop'){if(!S.shop.loaded)shopLoad(true);else paintShop()}
+  if(top&&S.tab==='admin'&&S.asub==='skills')paintDm();
+  if(top&&S.tab==='admin'&&S.asub==='accounts')paintAcc();
   if(S.tmode)treeEnsure();
 }
 
+/* ================= Actions ================= */
+function resize(file){
+  return new Promise((ok,no)=>{
+    const im=new Image(),u=URL.createObjectURL(file);
+    im.onload=()=>{const s=Math.min(1,512/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):no(new Error('تعذّرت معالجة الصورة')),'image/jpeg',.85)};
+    im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('ملف الصورة غير صالح'))};
+    im.src=u;
+  });
+}
+async function uploadImage(cid,file,old){
+  const b=await resize(file),path=`${S.p.id}/${cid}-${Date.now()}.jpg`,st=sb.storage.from('character-images');
+  const up=await st.upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
+  const r=await sb.rpc('update_character_profile',{p_character:cid,p_image_path:path});
+  if(r.error){await st.remove([path]);throw r.error}
+  if(old)st.remove([old]);
+}
+async function createChar(){
+  const nm=$('#cn').value.trim();if(!nm)return toast('اسم الشخصية إلزامي',1);
+  if(busy)return;busy=true;document.querySelectorAll('#modal button').forEach(b=>b.disabled=true);
+  try{
+    const r=await sb.rpc('create_character',{p_name:nm,p_oneshot:S.newType==='oneshot'});if(r.error)throw r.error;
+    const id=r.data;
+    if(S.newImg){try{await uploadImage(id,S.newImg)}catch(e){toast('أُنشئت الشخصية لكن تعذّر رفع الصورة: '+(e.message||''),1)}}
+    busy=false;closeModal();S.newImg=null;
+    S.tab='chars';S.open=id;S.tview=null;S.det=null;S.anim=true;await load();burst();
+  }catch(e){busy=false;toast(e.message||'تعذّر إنشاء الشخصية',1);document.querySelectorAll('#modal button').forEach(b=>b.disabled=false)}
+}
 async function submitAuth(){
   if(busy)return;
   const su=S.auth==='signup',b=$('#go');busy=true;b.disabled=true;
   try{
     const body={action:su?'signup':'login',username:$('#u').value.trim(),password:$('#pw').value};
-    if(su){body.email=$('#e').value;body.mode=S.mode}
+    if(su)body.email=$('#e').value;
     const r=await gw(body);
     const {error}=await sb.auth.setSession({access_token:r.access_token,refresh_token:r.refresh_token});
     if(error)throw error;
-    S.tab='chars';S.open=null;busy=false;await load();
+    S.tab='chars';S.open=null;S.anim=true;busy=false;await load();
   }catch(e){busy=false;toast(e.message||'تعذّر الدخول',1);const g=$('#go');if(g)g.disabled=false}
 }
+async function doLogout(){
+  closeModal();await sb.auth.signOut();
+  S.p=null;S.open=null;S.det=null;S.tab='chars';S.tview=null;S.tdata=null;S.tsel=null;S.chars=[];S.anim=true;
+  S.shop={q:'',rank:'',type:'',sort:'rank',items:[],page:0,more:false,busy:false,loaded:false};
+  applyTheme();render();
+}
 
-document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('input'))return;if(S.recovery)return $('#rcset')&&$('#rcset').click();if(!S.p){if(S.auth==='recover')return $('#rcsend')&&$('#rcsend').click();submitAuth()}});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.matches('input'))return;
+  if(S.recovery)return $('#rcset')&&$('#rcset').click();
+  if(!S.p){if(S.auth==='recover')return $('#rcsend')&&$('#rcsend').click();submitAuth()}
+});
 
 document.addEventListener('click',async e=>{
+  try{await onClick(e)}catch(err){busy=false;toast((err&&err.message)||'حدث خطأ غير متوقع',1)}
+});
+async function onClick(e){
   if(e.target.id==='modal')return closeModal();
-  const t=e.target.closest('[data-o],[data-sk],[data-ske],[data-acc],[data-acc-ch],button');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-o],[data-sk],[data-ske],[data-acc],[data-acc-ch],[data-iti],button');if(!t)return;const d=t.dataset;
   if(d.x)return closeModal();
-  if(d.m){S.mode=d.m;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));return}
+  if(d.ct){S.newType=d.ct;document.querySelectorAll('[data-ct]').forEach(b=>b.classList.toggle('on',b.dataset.ct===d.ct));const h=$('#cth');if(h)h.textContent=CT_HINT[d.ct];return}
   if(busy)return;
-  if(t.id==='sw'){S.auth=S.auth==='login'?'signup':'login';return render()}
-  if(t.id==='forgot'){S.auth='recover';return render()}
-  if(t.id==='rcback'){S.auth='login';return render()}
+  /* --- auth --- */
+  if(t.id==='sw'){S.auth=S.auth==='login'?'signup':'login';return go(()=>{})}
+  if(t.id==='forgot'){S.auth='recover';return go(()=>{})}
+  if(t.id==='rcback'){S.auth='login';return go(()=>{})}
+  if(t.id==='go')return submitAuth();
   if(t.id==='rcsend'){
     const u=$('#u').value.trim();if(!u)return toast('أدخل اسم المستخدم',1);
     busy=true;t.disabled=true;
     try{await gw({action:'recover',username:u,redirect:location.origin+location.pathname});toast('إن كان الحساب موجودًا فسيصل رابط الاستعادة إلى بريده')}
-    catch(e){toast(e.message,1)}finally{busy=false;t.disabled=false}
+    catch(er){toast(er.message,1)}finally{busy=false;t.disabled=false}
     return;
   }
   if(t.id==='rcset'){
@@ -347,36 +953,77 @@ document.addEventListener('click',async e=>{
     if(a!==b)return toast('كلمتا المرور غير متطابقتين',1);
     busy=true;t.disabled=true;
     try{const r=await sb.auth.updateUser({password:a});if(r.error)throw r.error;S.recovery=false;history.replaceState(null,'',location.pathname);busy=false;toast('تم تغيير كلمة المرور');await load()}
-    catch(e){busy=false;toast(e.message||'تعذّر تغيير كلمة المرور',1);t.disabled=false}
+    catch(er){busy=false;toast(er.message||'تعذّر تغيير كلمة المرور',1);t.disabled=false}
     return;
   }
-  if(t.id==='go')return submitAuth();
+  /* --- header / menus --- */
+  if(t.id==='wheel')return wheelOpen();
+  if(t.id==='wspin')return wheelSpin();
+  if(t.id==='themebtn')return themeModal();
   if(t.id==='out')return menuModal();
+  if(d.lo)return doLogout();
   if(d.chpw)return pwModal();
   if(d.chsave){
     const a=$('#np1').value,b=$('#np2').value;
     if(a.length<8)return toast('كلمة المرور يجب ألا تقل عن 8 أحرف',1);
     if(a!==b)return toast('كلمتا المرور غير متطابقتين',1);
     busy=true;
-    try{const r=await sb.auth.updateUser({password:a});if(r.error)throw r.error;closeModal();toast('تم تغيير كلمة المرور')}catch(e){toast(e.message||'تعذّر تغيير كلمة المرور',1)}finally{busy=false}
+    try{const r=await sb.auth.updateUser({password:a});if(r.error)throw r.error;closeModal();toast('تم تغيير كلمة المرور')}catch(er){toast(er.message||'تعذّر تغيير كلمة المرور',1)}finally{busy=false}
     return;
   }
-  if(d.lo){closeModal();await sb.auth.signOut();S.p=null;S.open=null;S.det=null;applyTheme();S.tab='chars';S.tview=null;S.tdata=null;S.shop={q:'',rank:'',type:'',sort:'rank',items:[],page:0,more:false,busy:false,loaded:false};return render()}
-  if(d.t){S.tab=d.t;S.open=null;S.tview=null;S.tdata=null;TV.fit=true;S.det=null;render();await loadDetail();return render()}
-  if(d.o){S.open=d.o;S.det=null;render();await loadDetail();return render()}
-  if(t.id==='back'){S.open=null;S.det=null;return render()}
-  if(t.id==='new'){
-    const n=prompt('اسم الشخصية الجديدة');if(!n||!n.trim())return;
-    const r=await act(()=>sb.rpc('create_character',{p_name:n.trim()}),'تم إنشاء الشخصية');
-    if(r&&r.data){S.open=r.data;S.det=null;render();await loadDetail();render()}return;
+  if(d.th){
+    const prev=document.body.dataset.theme;applyTheme(d.th);themeModal();
+    const r=await sb.rpc('set_theme',{p_theme:d.th});
+    if(r.error){applyTheme(prev);themeModal();toast(r.error.message,1)}else{S.p.theme=d.th;toast('تم تغيير المظهر')}
+    return;
   }
-  if(t.id==='npc'){const n=$('#npcn').value.trim();if(!n)return toast('أدخل اسم الشخصية',1);return act(()=>sb.rpc('dm_create_npc',{p_name:n}),'تم إنشاء الشخصية')}
-  if(d.img){const f=$('#fi');f.dataset.c=d.img;return f.click()}
+  /* --- navigation --- */
+  if(d.t){go(()=>{S.tab=d.t;S.open=null;S.tview=null;S.tdata=null;S.tsel=null;TV.fit=true;S.det=null});if(d.t==='mine'){await loadDetail();paintDetail()}return}
+  if(d.o){go(()=>{S.open=d.o;S.det=null});await loadDetail();return paintDetail()}
+  if(t.id==='back')return go(()=>{S.open=null;S.det=null});
+  if(t.id==='tback')return go(()=>{S.tview=null;S.tdata=null});
+  if(d.vt)return go(()=>{S.tview=d.vt;S.tdata=null;TV.fit=true});
+  if(d.as)return go(()=>{S.asub=d.as;S.tsel=null;TV.fit=true});
+  /* --- characters --- */
+  if(t.id==='new')return charModal();
+  if(d.cimg){const f=$('#fi');f.dataset.mode='new';f.dataset.c='';return f.click()}
+  if(d.cimgx){S.newImg=null;const p=$('#cprev');if(p)p.innerHTML=ic('image',32);t.style.display='none';return}
+  if(d.csave)return createChar();
+  if(d.roll){const r=await act(()=>sb.rpc('roll_character_stats',{p_character:d.roll}),'تم رمي الإحصائيات');if(r&&!r.error)burst();return}
+  if(d.al)return act(()=>sb.rpc('allocate_stat_point',{p_character:d.c,p_stat:d.al}),'تمت زيادة الإحصائية');
+  if(d.ap)return act(()=>sb.rpc('set_approved_character',{p_character:d.ap}),'تم اعتماد الشخصية');
+  if(d.ren){
+    const c=S.chars.find(x=>x.id===d.ren),n=prompt('الاسم الجديد',c.name);
+    if(n&&n.trim()&&n.trim()!==c.name)return act(()=>sb.rpc('update_character_profile',{p_character:d.ren,p_name:n.trim()}),'تم تغيير الاسم');return;
+  }
+  if(d.img){const f=$('#fi');f.dataset.mode='';f.dataset.c=d.img;return f.click()}
   if(d.rmi){
     if(!confirm('حذف صورة الشخصية؟'))return;
     const old=S.chars.find(x=>x.id===d.rmi).image_path;
     return act(async()=>{const r=await sb.rpc('update_character_profile',{p_character:d.rmi,p_clear_image:true});if(!r.error&&old)sb.storage.from('character-images').remove([old]);return r},'تم حذف الصورة');
   }
+  if(d.sv){
+    const c=S.chars.find(x=>x.id===d.sv),ch={};let bad=false;
+    t.closest('details').querySelectorAll('[data-f]').forEach(i=>{
+      const k=i.dataset.f,raw=i.value.trim();
+      if(raw===String(c[k]))return;
+      if(k==='name')ch[k]=raw;else if(raw===''||isNaN(Number(raw)))bad=true;else ch[k]=Number(raw);
+    });
+    if(bad)return toast('قيمة رقمية غير صالحة',1);
+    const want=$('#dtype').value==='1',typeChanged=want!==!!c.is_oneshot;
+    if(!Object.keys(ch).length&&!typeChanged)return toast('لا توجد تغييرات');
+    return act(async()=>{
+      if(typeChanged){const r1=await sb.rpc('dm_set_character_type',{p_character:c.id,p_oneshot:want});if(r1.error)return r1}
+      if(Object.keys(ch).length)return sb.rpc('dm_update_character',{p_character:c.id,p_changes:ch});
+      return {};
+    },'تم حفظ التعديلات');
+  }
+  if(d.del){
+    if(!confirm('حذف هذه الشخصية نهائيًا؟'))return;
+    const r=await act(()=>sb.rpc('dm_delete_character',{p_character:d.del}),'تم حذف الشخصية');
+    if(r&&!r.error)go(()=>{S.open=null});return;
+  }
+  /* --- pocket / immunities --- */
   if(d.itn)return itemModal(d.itn);
   if(d.iti){const x=S.det&&S.det.items.find(i=>i.id===d.iti);return x&&itemView(x)}
   if(d.ied){const x=S.det&&S.det.items.find(i=>i.id===d.ied);return x&&itemModal(S.det.id,x)}
@@ -399,28 +1046,7 @@ document.addEventListener('click',async e=>{
     if(!Object.keys(ch).length)return toast('لا توجد تغييرات');
     const r=await act(()=>sb.rpc('dm_set_immunities',{p_character:d.isvm,p_values:ch}),'تم حفظ الحصانات');if(r&&!r.error)closeModal();return;
   }
-  if(d.as){S.asub=d.as;TV.fit=true;return render()}
-  if(d.tg){const o=S.tiers.find(x=>x.tier==d.tg);return act(()=>sb.rpc('dm_set_tier',{p_tier:+d.tg,p_open:!o.is_open}),o.is_open?'أُغلقت الدرجة':'فُتحت الدرجة')}
-  if(t.id==='sknew')return skEdit();
-  if(d.ske)return skEdit(d.ske);
-  if('sks' in d){
-    const nm=$('#kn').value.trim();if(!nm)return toast('أدخل اسم المهارة',1);
-    const nv=i=>$('#'+i).value===''?NaN:Number($('#'+i).value),md=nv('kmd'),pr=nv('kpr'),st=nv('kst');
-    if([md,pr,st].some(isNaN))return toast('قيمة رقمية غير صالحة',1);
-    const types=[...document.querySelectorAll('[data-ty]:checked')].map(i=>i.dataset.ty);
-    const r=await act(()=>sb.rpc('dm_save_skill',{p_skill:d.sks||null,p_name:nm,p_rank:+$('#krk').value,p_types:types,p_modifier:md,p_affinity:$('#kaf').value,p_price:pr,p_stock:st,p_tier:+$('#kti').value,p_description:$('#kds').value}),'تم حفظ المهارة');
-    if(r&&!r.error)closeModal();return;
-  }
-  if(d.skd){if(!confirm('حذف المهارة من المتجر؟ تبقى نسخ اللاعبين كما هي.'))return;const r=await act(()=>sb.rpc('dm_delete_skill',{p_skill:d.skd}),'تم حذف المهارة');if(r&&!r.error)closeModal();return}
-  if(d.sk)return skillModal(d.sk);
-  if(t.id==='smore')return shopLoad(false);
-  if(d.sbuy){
-    const ud=!!($('#udisc')&&$('#udisc').checked);
-    const r=await act(()=>sb.rpc('purchase_skill',{p_skill:d.sbuy,p_key:S.skillKey,p_use_discount:ud}),ud?'تم الشراء بخصم 50%':'تم الشراء');
-    if(r&&!r.error){closeModal();if(r.data&&r.data.duplicate)toast('تمت العملية مسبقًا');shopLoad(true)}return;
-  }
-  if(d.sadd){const r=await act(()=>sb.rpc('add_skill_oneshot',{p_skill:d.sadd}),'تمت إضافة المهارة');if(r&&!r.error)closeModal();return}
-  if(d.cp)return copyText(S.curSkill.description);
+  /* --- character skills --- */
   if(d.cd){const k=S.det.skills.find(x=>x.id===d.cd);return copyText(k.description)}
   if(d.cr){const k=S.det.skills.find(x=>x.id===d.cr),c=S.chars.find(x=>x.id===S.det.id);return copyText(dice(k,c))}
   if(d.cv)return ckView(S.det.skills.find(x=>x.id===d.cv));
@@ -434,33 +1060,42 @@ document.addEventListener('click',async e=>{
     if(r&&!r.error)closeModal();return;
   }
   if(d.ckd){if(!confirm('حذف هذه المهارة من الشخصية؟'))return;const r=await act(()=>sb.rpc('dm_delete_char_skill',{p_id:d.ckd}),'تم حذف المهارة');if(r&&!r.error)closeModal();return}
-  if(t.id==='tback'){S.tview=null;S.tdata=null;return render()}
-  if(d.vt){S.tview=d.vt;S.tdata=null;TV.fit=true;return render()}
-  if(d.tm){TV.mode=d.tm;TV.sel=null;document.querySelectorAll('[data-tm]').forEach(b=>b.classList.toggle('on',b.dataset.tm===TV.mode));return hilite()}
-  if(d.tz){const sv=$('#tsvg');if(!sv)return;if(d.tz==='fit'){tFit();return vpApply()}const r=sv.getBoundingClientRect();return zoomAt(r.left+r.width/2,r.top+r.height/2,d.tz==='in'?1.25:.8)}
-  if(t.id==='tadd')return nodeEdit(null);
-  if(d.unl){const r=await act(()=>sb.rpc('unlock_node',{p_character:S.tcid,p_node:d.unl,p_key:S.nkey}),'تم فتح الانبثاق');if(r&&!r.error){closeModal();if(r.data&&r.data.duplicate)toast('تمت العملية مسبقًا')}return}
-  if('nsv' in d){
-    const kind=$('#nkind').value,lv=Number($('#nlv').value);
-    if(!lv||lv<1||lv>100)return toast('رقم مستوى غير صالح',1);
-    S.tr.loaded=false;
-    const r=await act(()=>sb.rpc('dm_tree_save_node',{p_node:d.nsv||null,p_kind:kind,p_level_no:lv,p_mandatory:kind==='node'&&$('#nmd').checked,p_reward_kind:kind==='node'?$('#nrw').value:null,p_reward_text:$('#nrt')?$('#nrt').value:'',p_x:+d.px,p_y:+d.py}),'تم حفظ الانبثاق');
+  /* --- shop --- */
+  if(d.sk)return skillModal(d.sk);
+  if(t.id==='smore')return shopLoad(false);
+  if(d.sbuy){
+    const ud=!!($('#udisc')&&$('#udisc').checked);
+    const r=await act(()=>sb.rpc('purchase_skill',{p_skill:d.sbuy,p_key:S.skillKey,p_use_discount:ud}),ud?'تم الشراء بخصم 50%':'تم الشراء');
+    if(r&&!r.error){closeModal();burst();if(r.data&&r.data.duplicate)toast('تمت العملية مسبقًا');shopLoad(true)}return;
+  }
+  if(d.sadd){const r=await act(()=>sb.rpc('add_skill_oneshot',{p_skill:d.sadd}),'تمت إضافة المهارة');if(r&&!r.error){closeModal();burst()}return}
+  if(d.cp)return copyText(S.curSkill.description);
+  /* --- admin --- */
+  if(t.id==='npc'){const n=$('#npcn').value.trim();if(!n)return toast('أدخل اسم الشخصية',1);return act(()=>sb.rpc('dm_create_npc',{p_name:n}),'تم إنشاء الشخصية')}
+  if(d.tg){const o=S.tiers.find(x=>x.tier==d.tg);return act(()=>sb.rpc('dm_set_tier',{p_tier:+d.tg,p_open:!o.is_open}),o.is_open?'أُغلقت الدرجة':'فُتحت الدرجة')}
+  if(t.id==='sknew')return skEdit();
+  if(d.ske)return skEdit(d.ske);
+  if('sks' in d){
+    const nm=$('#kn').value.trim();if(!nm)return toast('أدخل اسم المهارة',1);
+    const nv=i=>$('#'+i).value===''?NaN:Number($('#'+i).value),md=nv('kmd'),pr=nv('kpr'),st=nv('kst');
+    if([md,pr,st].some(isNaN))return toast('قيمة رقمية غير صالحة',1);
+    const types=[...document.querySelectorAll('[data-ty]:checked')].map(i=>i.dataset.ty);
+    const r=await act(()=>sb.rpc('dm_save_skill',{p_skill:d.sks||null,p_name:nm,p_rank:+$('#krk').value,p_types:types,p_modifier:md,p_affinity:$('#kaf').value,p_price:pr,p_stock:st,p_tier:+$('#kti').value,p_description:$('#kds').value}),'تم حفظ المهارة');
     if(r&&!r.error)closeModal();return;
   }
-  if(d.ndl){if(!confirm('حذف الانبثاق نهائيًا؟ تُحذف روابطه وتقدم اللاعبين فيه، والمكافآت الممنوحة تبقى.'))return;S.tr.loaded=false;const r=await act(()=>sb.rpc('dm_tree_delete_node',{p_node:d.ndl}),'تم حذف الانبثاق');if(r&&!r.error)closeModal();return}
-  if(t.id==='themebtn')return themeModal();
-  if(d.th){
-    const prev=document.body.dataset.theme;applyTheme(d.th);themeModal();
-    const r=await sb.rpc('set_theme',{p_theme:d.th});
-    if(r.error){applyTheme(prev);themeModal();toast(r.error.message,1)}else{S.p.theme=d.th;toast('تم تغيير المظهر')}
-    return;
+  if(d.skd){if(!confirm('حذف المهارة من المتجر؟ تبقى نسخ اللاعبين كما هي.'))return;const r=await act(()=>sb.rpc('dm_delete_skill',{p_skill:d.skd}),'تم حذف المهارة');if(r&&!r.error)closeModal();return}
+  if(t.id==='wsave'){
+    const o={};let bad=false;
+    document.querySelectorAll('[data-w]').forEach(i=>{const v=Number(i.value);if(i.value===''||!Number.isInteger(v)||v<1||v>1000)bad=true;else o[i.dataset.w]=v});
+    if(bad)return toast('كل وزن يجب أن يكون رقمًا صحيحًا بين 1 و1000',1);
+    return act(()=>sb.rpc('dm_set_wheel_weights',{p_weights:o}),'تم حفظ احتمالات العجلة');
   }
   if(d.acc)return accModal(d.acc);
-  if(d.accCh){closeModal();S.tab='chars';S.open=d.accCh;S.det=null;render();await loadDetail();return render()}
-  if(d.amode){
-    const u=S.accounts.find(x=>x.id===d.amode),nm=u.mode==='oneshot'?'normal':'oneshot';
-    if(!confirm('تغيير وضع الحساب «'+u.username+'» إلى '+(nm==='oneshot'?'الون شوت':'العادي')+'؟'))return;
-    const r=await act(()=>sb.rpc('dm_set_account_mode',{p_user:u.id,p_mode:nm}),'تم تغيير وضع الحساب');if(r&&!r.error)closeModal();return;
+  if(d.accCh){closeModal();S.tab='chars';S.tview=null;go(()=>{S.open=d.accCh;S.det=null});await loadDetail();return paintDetail()}
+  if(d.adis){
+    const u=S.accounts.find(x=>x.id===d.adis),dis=!u.is_disabled;
+    if(!confirm((dis?'تعطيل':'تفعيل')+' الحساب «'+u.username+'»؟'))return;
+    const r=await act(()=>sb.rpc('dm_set_account_disabled',{p_user:u.id,p_disabled:dis}),dis?'تم تعطيل الحساب':'تم تفعيل الحساب');if(r&&!r.error)closeModal();return;
   }
   if(d.apw){
     const u=S.accounts.find(x=>x.id===d.apw);
@@ -471,329 +1106,52 @@ document.addEventListener('click',async e=>{
       const r=await fetch(SB_URL+'/functions/v1/dm-reset-password',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({user_id:u.id})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'تعذّر تعيين كلمة المرور');
       S.tmpPw=j.password;
-      modal(`<div class="bd" style="text-align:center"><h3 style="color:var(--gold)">🔑 كلمة المرور المؤقتة</h3><p class="mut">للحساب «${esc(j.username)}» — أرسلها للاعب وسيغيرها بعد الدخول. لن تظهر مرة أخرى.</p><p dir="ltr" style="font-size:24px;font-weight:800;letter-spacing:2px;margin:14px 0;user-select:all">${esc(j.password)}</p></div><div class="ft"><button class="btn" data-cpw="1">📋 نسخ كلمة المرور</button>${GHOST}</div>`);
-    }catch(e){toast(e.message,1)}finally{busy=false}
+      modal(mhead('كلمة المرور المؤقتة')+`<div class="bd" style="text-align:center"><p class="mut">للحساب «${esc(j.username)}» — أرسلها للاعب وسيغيرها بعد الدخول. لن تظهر مرة أخرى.</p><p dir="ltr" style="font:700 26px 'Reem Kufi';letter-spacing:2px;margin:16px 0;user-select:all">${esc(j.password)}</p></div><div class="ft"><button class="btn" data-cpw="1">${ic('copy')}نسخ كلمة المرور</button></div>`);
+    }catch(er){toast(er.message,1)}finally{busy=false}
     return;
   }
   if(d.cpw)return copyText(S.tmpPw||'');
-  if(d.adis){
-    const u=S.accounts.find(x=>x.id===d.adis),dis=!u.is_disabled;
-    if(!confirm((dis?'تعطيل':'تفعيل')+' الحساب «'+u.username+'»؟'))return;
-    const r=await act(()=>sb.rpc('dm_set_account_disabled',{p_user:u.id,p_disabled:dis}),dis?'تم تعطيل الحساب':'تم تفعيل الحساب');if(r&&!r.error)closeModal();return;
+  /* --- tree --- */
+  if(d.tm){TV.mode=d.tm;S.tsel=null;document.querySelectorAll('[data-tm]').forEach(b=>b.classList.toggle('on',b.dataset.tm===TV.mode));tPaint();return tBar()}
+  if(d.tz){const sv=$('#tsvg');if(!sv)return;if(d.tz==='fit'){tFit();return vpApply()}const r=sv.getBoundingClientRect();return zoomAt(r.left+r.width/2,r.top+r.height/2,d.tz==='in'?1.25:.8)}
+  if(t.id==='tadd')return nodeEdit(null,{parent:S.tsel,kind:'node'});
+  if(t.id==='taddl')return nodeEdit(null,{kind:'level'});
+  if(d.tedit){const n=tnode(S.tsel);return n&&nodeEdit(n)}
+  if(d.tchild)return nodeEdit(null,{parent:S.tsel,kind:'node'});
+  if(d.tdesel){S.tsel=null;tPaint();return tBar()}
+  if(d.tdel||d.ndl){
+    const id=d.ndl||S.tsel;if(!id)return;
+    if(!confirm('حذف الانبثاق؟ تبقى المكافآت التي حصل عليها اللاعبون وسجل تقدمهم كما هو، وتُعاد روابط أبنائه إلى أبيه.'))return;
+    S.tr.loaded=false;
+    const r=await act(()=>sb.rpc('dm_tree_delete_node',{p_node:id}),'تم حذف الانبثاق');
+    if(r&&!r.error){closeModal();S.tsel=null;await treeRelayout(false);treeEnsure()}return;
   }
-  if(t.id==='wheel')return wheelOpen();
-  if(t.id==='wspin')return wheelSpin();
-  if(t.id==='wsave'){
-    const o={};let bad=false;
-    document.querySelectorAll('[data-w]').forEach(i=>{const v=Number(i.value);if(i.value===''||!Number.isInteger(v)||v<1||v>1000)bad=true;else o[i.dataset.w]=v});
-    if(bad)return toast('كل وزن يجب أن يكون رقمًا صحيحًا بين 1 و1000',1);
-    return act(()=>sb.rpc('dm_set_wheel_weights',{p_weights:o}),'تم حفظ احتمالات العجلة');
+  if(t.id==='tlink'){
+    S.tr.loaded=false;
+    const r=await act(()=>sb.rpc('dm_tree_link_orphans'),'تم ربط الانبثاقات بمستوياتها');
+    if(r&&!r.error){await treeRelayout(false);treeEnsure()}return;
   }
-  if(d.roll)return act(()=>sb.rpc('roll_character_stats',{p_character:d.roll}),'تم رمي الإحصائيات 🎲');
-  if(d.al)return act(()=>sb.rpc('allocate_stat_point',{p_character:d.c,p_stat:d.al}),'تمت زيادة الإحصائية');
-  if(d.ap)return act(()=>sb.rpc('set_approved_character',{p_character:d.ap}),'تم اعتماد الشخصية');
-  if(d.ren){
-    const c=S.chars.find(x=>x.id===d.ren),n=prompt('الاسم الجديد',c.name);
-    if(n&&n.trim()&&n.trim()!==c.name)return act(()=>sb.rpc('update_character_profile',{p_character:d.ren,p_name:n.trim()}),'تم تغيير الاسم');return;
+  if(t.id==='tlayout'){
+    if(!confirm('إعادة توزيع كل الانبثاقات تلقائيًا؟ ستُلغى مواضعك اليدوية.'))return;
+    busy=true;try{await treeRelayout(true);toast('تمت إعادة التوزيع');TV.fit=true;treeEnsure()}finally{busy=false}return;
   }
-  if(d.sv){
-    const c=S.chars.find(x=>x.id===d.sv),ch={};let bad=false;
-    t.closest('details').querySelectorAll('[data-f]').forEach(i=>{
-      const k=i.dataset.f,raw=i.value.trim();
-      if(raw===String(c[k]))return;
-      if(k==='name')ch[k]=raw;else if(raw===''||isNaN(Number(raw)))bad=true;else ch[k]=Number(raw);
-    });
-    if(bad)return toast('قيمة رقمية غير صالحة',1);
-    if(!Object.keys(ch).length)return toast('لا توجد تغييرات');
-    return act(()=>sb.rpc('dm_update_character',{p_character:c.id,p_changes:ch}),'تم حفظ التعديلات');
+  if(d.unl){
+    S.justOpened=d.unl;
+    const r=await act(()=>sb.rpc('unlock_node',{p_character:S.tcid,p_node:d.unl,p_key:S.nkey}),'تم فتح الانبثاق');
+    if(r&&!r.error){closeModal();if(r.data&&r.data.duplicate)toast('تمت العملية مسبقًا')}else S.justOpened=null;
+    return;
   }
-  if(d.del){
-    if(!confirm('حذف هذه الشخصية نهائيًا؟'))return;
-    const r=await act(()=>sb.rpc('dm_delete_character',{p_character:d.del}),'تم حذف الشخصية');
-    if(r&&!r.error){S.open=null;render()}return;
+  if('nsv' in d){
+    const kind=$('#nkind').value,lv=Number($('#nlv').value);
+    if(!lv||lv<1||lv>100)return toast('رقم مستوى غير صالح',1);
+    S.tr.loaded=false;
+    const r=await act(()=>sb.rpc('dm_tree_save_node',{p_node:d.nsv||null,p_kind:kind,p_level_no:lv,p_mandatory:kind==='node'&&$('#nmd').checked,p_reward_kind:kind==='node'?$('#nrw').value:null,p_reward_text:$('#nrt')?$('#nrt').value:'',p_x:+d.px,p_y:+d.py,p_label:$('#nlb').value,p_parent:d.par||null}),'تم حفظ الانبثاق');
+    if(r&&!r.error){closeModal();if(!d.nsv){await treeRelayout(false);treeEnsure()}}
+    return;
   }
-});
-
-/* ===== Path tree ===== */
-const RW={str:['⚔️','القوة'],dex:['🏹','الرشاقة'],con:['🛡️','الصلابة'],int:['📖','الذكاء'],wis:['🔮','الحكمة'],cha:['👑','الكاريزما'],slashing:['🗡️','القطع'],bludgeoning:['🔨','السحق'],piercing:['📌','الثقب'],fire:['🔥','النار'],cold:['❄️','البرد'],lightning:['⚡','البرق'],poison:['☠️','السم'],acid:['🧪','الحمض'],force:['💥','القوة'],necrotic:['💀','النخر'],psychic:['🌀','النفس'],radiant:['✨','المقدس'],health:['❤️','الصحة'],unassigned:['⭐','نقطة'],unknown:['❓','مجهول']};
-const STATK=['str','dex','con','int','wis','cha'],IMMK=IMM.map(x=>x[0]);
-const rwText=(k,secret)=>k==='unknown'?(secret||'مكافأة مجهولة'):STATK.includes(k)?'+1 '+RW[k][1]:k==='health'?'+10 صحة':k==='unassigned'?'+1 نقطة إحصائية غير مخصصة':'+10% حصانة '+RW[k][1];
-const TV={x:0,y:0,k:1,mode:'move',sel:null,fit:true,edit:false};
-const NR=30,tnode=id=>S.tr.nodes.find(n=>n.id===id);
-
-async function treeLoad(){
-  const [n,e]=await Promise.all([sb.from('tree_nodes').select('*').order('created_at'),sb.from('tree_edges').select('*')]);
-  if(n.error||e.error)return toast('تعذّر تحميل الشجرة',1);
-  S.tr={nodes:n.data,edges:e.data,loaded:true};
-}
-async function treeState(cid){const r=await sb.rpc('tree_state',{p_character:cid});if(r.error){toast(r.error.message,1);return null}return r.data}
-let tEns=0;
-async function treeEnsure(){
-  const me=++tEns,m=S.tmode,cid=S.tcid;if(!m)return;
-  if(!S.tr.loaded)await treeLoad();
-  if(m!=='edit'&&(!S.tdata||S.tdata.cid!==cid)){const st=await treeState(cid);S.tdata={cid,state:st}}
-  if(me!==tEns)return;
-  treeMount();
 }
 
-function treeScreen(mode,cid){
-  const c=cid&&S.chars.find(x=>x.id===cid);let h='';
-  if(mode==='view')h+=`<div class="ph"><button class="ib" id="tback" aria-label="رجوع">→</button><h3>🌳 شجرة ${esc(c?c.name:'')}</h3></div>`;
-  if(mode==='play')h+=`<div class="ph"><h3>🌳 شجرة المسار</h3><span class="chip">نقاط المسار: ${c.path_points}</span></div>`;
-  if(mode==='edit')h+=`<h2>محرر الشجرة</h2><div class="sw" style="grid-template-columns:repeat(3,1fr);margin:0 0 8px"><button data-tm="move" class="${TV.mode==='move'?'on':''}">✋ تحريك</button><button data-tm="link" class="${TV.mode==='link'?'on':''}">🔗 ربط</button><button id="tadd">＋ انبثاق</button></div>`;
-  h+=`<div class="tvw"><div id="tv"></div><div class="tz"><button class="ib" data-tz="in" aria-label="تكبير">＋</button><button class="ib" data-tz="out" aria-label="تصغير">－</button><button class="ib" data-tz="fit" aria-label="ملاءمة">🎯</button></div></div>`;
-  h+=mode==='edit'?'<p class="mut">تحريك: اسحب الانبثاق. ربط: اضغط المصدر ثم الهدف (الضغط على رابط موجود يحذفه). الحفظ تلقائي.</p>':'<p class="mut">النقطة الصغيرة فوق الانبثاق = إجباري. الأخضر متاح للفتح، والذهبي مفتوح.</p>';
-  return h;
-}
-function treeTab(){
-  if(S.p.mode==='oneshot')return '<div class="card" style="text-align:center"><p>🔒 شجرة المسار مقفلة في وضع الون شوت.</p></div>';
-  const c=S.chars.find(x=>x.owner_id===S.p.id&&x.is_approved);
-  if(!c)return '<div class="card" style="text-align:center"><p>لا توجد شخصية معتمدة بعد.</p></div>';
-  S.tmode='play';S.tcid=c.id;return treeScreen('play',c.id);
-}
-
-const vpApply=()=>{const g=$('#vp');if(g)g.setAttribute('transform',`translate(${TV.x},${TV.y}) scale(${TV.k})`)};
-function edgeD(key){const [f,t]=key.split('|'),a=tnode(f),b=tnode(t);if(!a||!b)return '';const m=(a.y+b.y)/2;return `M${a.x},${a.y} C${a.x},${m} ${b.x},${m} ${b.x},${b.y}`}
-function tFit(){
-  const el=$('#tv'),ns=S.tr.nodes;if(!el)return;
-  const w=el.clientWidth||360,h=el.clientHeight||420;
-  if(!ns.length){TV.k=1;TV.x=w/2;TV.y=h/2;return}
-  const xs=ns.map(n=>n.x),ys=ns.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-60,y1=Math.max(...ys)+70;
-  TV.k=Math.max(.2,Math.min(1.5,w/(x1-x0),h/(y1-y0)));
-  TV.x=w/2-((x0+x1)/2)*TV.k;TV.y=h/2-((y0+y1)/2)*TV.k;
-}
-function zoomAt(cx,cy,f){
-  const el=$('#tsvg');if(!el)return;
-  const r=el.getBoundingClientRect(),nk=Math.max(.2,Math.min(3,TV.k*f)),px=cx-r.left,py=cy-r.top;
-  TV.x=px-(px-TV.x)*(nk/TV.k);TV.y=py-(py-TV.y)*(nk/TV.k);TV.k=nk;vpApply();
-}
-function tPaint(){
-  const g=$('#vp');if(!g)return;
-  const st=(S.tdata&&S.tdata.state)||{},ed=S.tmode==='edit',op=st.open_levels||[],un=st.unlocked||[],av=st.available||[];
-  const cls=n=>ed?'ed':n.kind==='level'?(op.includes(n.level_no)?'open':'lock'):un.includes(n.id)?'done':av.includes(n.id)?'avail':'lock';
-  const active=n=>n.kind==='level'?op.includes(n.level_no):un.includes(n.id);
-  const edges=S.tr.edges.map(e=>{const a=tnode(e.from_id),b=tnode(e.to_id);if(!a||!b)return '';return `<path class="te${!ed&&active(a)?' on':''}" data-e="${e.from_id}|${e.to_id}" d="${edgeD(e.from_id+'|'+e.to_id)}"/>`}).join('');
-  const nodes=S.tr.nodes.map(n=>{
-    const c=cls(n),sel=TV.sel===n.id?' sel':'';
-    if(n.kind==='level')return `<g class="tn ${c}${sel}" data-n="${n.id}" transform="translate(${n.x},${n.y})"><rect x="-48" y="-22" width="96" height="44" rx="14"/><text y="6" font-size="15" font-weight="800">المستوى ${n.level_no}</text></g>`;
-    const r=RW[n.reward_kind]||RW.unknown;
-    return `<g class="tn ${c}${sel}" data-n="${n.id}" transform="translate(${n.x},${n.y})"><circle r="${NR}"/><text y="9" font-size="26">${r[0]}</text><text y="${NR+15}" font-size="11" class="lb">${r[1]}</text>${n.mandatory?`<circle class="dot" cy="${-NR-7}" r="5"/>`:''}${!ed&&c==='lock'?`<text x="${NR-6}" y="${-NR+10}" font-size="13">🔒</text>`:''}</g>`;
-  }).join('');
-  g.innerHTML=edges+nodes;vpApply();
-}
-function updNode(n){
-  const g=document.querySelector(`[data-n="${n.id}"]`);if(g)g.setAttribute('transform',`translate(${n.x},${n.y})`);
-  document.querySelectorAll(`[data-e*="${n.id}"]`).forEach(p=>p.setAttribute('d',edgeD(p.dataset.e)));
-}
-const hilite=()=>document.querySelectorAll('.tn').forEach(g=>g.classList.toggle('sel',g.dataset.n===TV.sel));
-async function persistMove(n){
-  const r=await sb.rpc('dm_tree_move_nodes',{p_moves:[{id:n.id,x:n.x,y:n.y}]});
-  if(r.error){toast(r.error.message,1);S.tr.loaded=false;treeEnsure()}
-}
-function treeMount(){
-  const el=$('#tv');if(!el||!S.tmode)return;
-  TV.edit=S.tmode==='edit';
-  el.innerHTML='<svg id="tsvg" width="100%" height="100%" style="touch-action:none;display:block"><g id="vp"></g></svg>';
-  if(TV.fit){tFit();TV.fit=false}
-  tPaint();tBind(el.firstChild);
-}
-function tBind(svg){
-  const P=new Map();let drag=null,pan=null,pinch=null,moved=false,sx=0,sy=0,tap=null;
-  svg.addEventListener('pointerdown',e=>{
-    svg.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:TV.k,x:TV.x,y:TV.y,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};drag=null;pan=null;tap=null;moved=true;return}
-    moved=false;sx=e.clientX;sy=e.clientY;
-    const g=e.target.closest('[data-n]');tap=g?g.dataset.n:null;
-    if(g&&TV.edit&&TV.mode==='move'){const n=tnode(tap);drag={n,ox:n.x,oy:n.y}}else pan={x:TV.x,y:TV.y};
-  });
-  svg.addEventListener('pointermove',e=>{
-    if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(P.size===2&&pinch){
-      const [a,b]=[...P.values()],r=svg.getBoundingClientRect(),nk=Math.max(.2,Math.min(3,pinch.k*(Math.hypot(a.x-b.x,a.y-b.y)||1)/pinch.d));
-      const px=pinch.cx-r.left,py=pinch.cy-r.top,cx=(a.x+b.x)/2-r.left,cy=(a.y+b.y)/2-r.top;
-      TV.x=cx-(px-pinch.x)*(nk/pinch.k);TV.y=cy-(py-pinch.y)*(nk/pinch.k);TV.k=nk;vpApply();return;
-    }
-    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>6)moved=true;
-    if(!moved)return;
-    if(drag){drag.n.x=drag.ox+(e.clientX-sx)/TV.k;drag.n.y=drag.oy+(e.clientY-sy)/TV.k;updNode(drag.n)}
-    else if(pan){TV.x=pan.x+e.clientX-sx;TV.y=pan.y+e.clientY-sy;vpApply()}
-  });
-  const up=e=>{
-    P.delete(e.pointerId);if(P.size<2)pinch=null;
-    if(P.size>0)return;
-    if(drag&&moved){const n=drag.n;n.x=Math.round(n.x);n.y=Math.round(n.y);updNode(n);persistMove(n)}
-    else if(!moved&&tap)treeTap(tap);
-    drag=null;pan=null;tap=null;
-  };
-  svg.addEventListener('pointerup',up);
-  svg.addEventListener('pointercancel',e=>{moved=true;up(e)});
-  svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.12:1/1.12)},{passive:false});
-}
-
-async function treeTap(id){
-  const n=tnode(id);if(!n)return;
-  if(S.tmode==='edit'){
-    if(TV.mode==='link'){
-      if(!TV.sel){TV.sel=id;hilite();return toast('اختر الانبثاق الهدف')}
-      if(TV.sel===id){TV.sel=null;hilite();return}
-      const from=TV.sel,ex=S.tr.edges.some(e=>e.from_id===from&&e.to_id===id);TV.sel=null;
-      const r=await sb.rpc('dm_tree_set_edge',{p_from:from,p_to:id,p_on:!ex});
-      if(r.error)return toast(r.error.message,1);
-      S.tr.loaded=false;toast(ex?'أُزيل الربط':'تم الربط');return treeEnsure();
-    }
-    return nodeEdit(n);
-  }
-  return nodeInfo(n);
-}
-async function nodeInfo(n){
-  const st=(S.tdata&&S.tdata.state)||{},un=(st.unlocked||[]).includes(n.id),av=(st.available||[]).includes(n.id);
-  if(n.kind==='level'){
-    const o=(st.open_levels||[]).includes(n.level_no);
-    return modal(`<div class="bd"><h3 style="color:var(--gold)">المستوى ${n.level_no}</h3><p>الحالة: ${o?'مفتوح':'مغلق'}</p><p class="mut">يُفتح تلقائيًا عند فتح كل الانبثاقات الإجبارية في المستوى السابق.</p></div><div class="ft">${GHOST}</div>`);
-  }
-  let secret=null;
-  if(n.reward_kind==='unknown'){const r=await sb.from('tree_node_secrets').select('reward_text').eq('node_id',n.id).maybeSingle();secret=r.data&&r.data.reward_text}
-  S.nkey=crypto.randomUUID();
-  const reward=n.reward_kind==='unknown'?(secret?esc(secret):un?'مكافأة مجهولة':'مكافأة مجهولة — يظهر وصفها بعد الفتح'):rwText(n.reward_kind);
-  modal(`<div class="bd"><h3 style="color:var(--gold)">${RW[n.reward_kind][0]} ${n.mandatory?'انبثاق إجباري':'انبثاق اختياري'}</h3><p style="white-space:pre-wrap;font-size:17px">المكافأة: ${reward}</p><p>التكلفة: نقطة مسار واحدة</p><p>الحالة: ${un?'مفتوح':av?'متاح للفتح':'مغلق'}</p></div><div class="ft">${S.tmode==='play'&&av?`<button class="btn" data-unl="${n.id}">فتح الانبثاق</button>`:''}${GHOST}</div>`);
-}
-async function nodeEdit(n){
-  let sec='';
-  if(!n){const el=$('#tv'),w=el.clientWidth||360,h=el.clientHeight||420;n={kind:S.tr.nodes.length?'node':'level',level_no:1,mandatory:false,reward_kind:'str',x:Math.round((w/2-TV.x)/TV.k),y:Math.round((h/2-TV.y)/TV.k)}}
-  else if(n.reward_kind==='unknown'){const r=await sb.from('tree_node_secrets').select('reward_text').eq('node_id',n.id).maybeSingle();sec=r.data?r.data.reward_text:''}
-  const o=g=>g.map(k=>`<option value="${k}"${k===n.reward_kind?' selected':''}>${RW[k][0]} ${RW[k][1]}</option>`).join('');
-  modal(`<div class="bd"><h3 style="color:var(--gold)">${n.id?'تعديل انبثاق':'انبثاق جديد'}</h3><label>النوع</label><select id="nkind"><option value="level"${n.kind==='level'?' selected':''}>انبثاق مستوى</option><option value="node"${n.kind==='node'?' selected':''}>انبثاق تابع</option></select><label>رقم المستوى (للتابع: المستوى الذي ينتمي إليه)</label><input id="nlv" type="number" min="1" max="100" inputmode="numeric" value="${n.level_no}"><div id="nf" style="display:${n.kind==='node'?'block':'none'}"><label class="tgl" style="margin-top:10px"><input type="checkbox" id="nmd"${n.mandatory?' checked':''}> إجباري (يلزم فتحه للمستوى التالي)</label><label>المكافأة</label><select id="nrw"><optgroup label="الإحصائيات (+1)">${o(STATK)}</optgroup><optgroup label="الحصانات (+10%)">${o(IMMK)}</optgroup><optgroup label="أخرى">${o(['health','unassigned','unknown'])}</optgroup></select><div id="nun" style="display:${n.reward_kind==='unknown'?'block':'none'}"><label>وصف المكافأة المجهولة (حتى 2000 حرف)</label><textarea id="nrt" maxlength="2000">${esc(sec)}</textarea></div></div></div><div class="ft"><button class="btn" data-nsv="${n.id||''}" data-px="${n.x}" data-py="${n.y}">حفظ</button>${n.id?`<button class="btn red" data-ndl="${n.id}">حذف الانبثاق</button>`:''}${GHOST}</div>`);
-}
-
-/* ===== Lucky wheel ===== */
-const KIC={shop:'🪙',path:'🧭',discount:'🏷️',nothing:'💨'},KCOL={shop:['#6b5316','#7f6320'],path:['#1d4e6b','#256184'],discount:['#6b2a77','#7d3489'],nothing:['#3a3340','#2c2631']};
-const slotTxt=x=>x.kind==='nothing'?KIC.nothing:KIC[x.kind]+x.amount+(x.kind==='discount'?'%':'');
-const fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),p=n=>String(n).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60)};
-let wt=null;
-function wheelGeom(slots){const tot=slots.reduce((s,x)=>s+x.weight,0);let a=0;return slots.map(x=>{const w=x.weight*360/tot,g={...x,a0:a,a1:a+w,mid:a+w/2,pct:x.weight*100/tot};a+=w;return g})}
-const pol=(r,a)=>{const t=a*Math.PI/180;return [150+r*Math.sin(t),165-r*Math.cos(t)]};
-function wheelSvg(slots,rot){
-  const sec=wheelGeom(slots).map((x,i)=>{
-    const [x0,y0]=pol(130,x.a0),[x1,y1]=pol(130,x.a1),[tx,ty]=pol(88,x.mid),big=(x.a1-x.a0)>180?1:0;
-    return `<path d="M150,165 L${x0.toFixed(1)},${y0.toFixed(1)} A130,130 0 ${big} 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${KCOL[x.kind][i%2]}" stroke="#0d0b10" stroke-width="2"/><text x="${tx.toFixed(1)}" y="${(ty+6).toFixed(1)}" text-anchor="middle" font-size="${x.pct<6?14:17}" fill="#efe6d8" style="pointer-events:none">${x.pct<6&&x.kind!=='nothing'?KIC[x.kind]:slotTxt(x)}</text>`;
-  }).join('');
-  return `<svg viewBox="0 0 300 310" width="100%" style="max-width:340px;display:block;margin:0 auto"><g id="wrot" style="transform-origin:150px 165px;transform:rotate(${rot}deg)">${sec}<circle cx="150" cy="165" r="130" fill="none" stroke="#d8ab4e" stroke-width="4"/><circle cx="150" cy="165" r="14" fill="#17131c" stroke="#d8ab4e" stroke-width="3"/></g><path d="M136,14 L164,14 L150,46 Z" fill="#d8ab4e" stroke="#0d0b10" stroke-width="2"/></svg>`;
-}
-function wheelApply(d){
-  const W=S.wheel;
-  W.slots=d.slots;W.cost=d.cost;W.shop_points=d.shop_points;W.character=d.character;W.discounts=d.discounts;
-  W.remain=d.next_spin_at?new Date(d.next_spin_at)-new Date(d.server_now):0;W.t0=performance.now();
-}
-function wheelPaint(msg){
-  const W=S.wheel,rem=Math.max(0,W.remain-(performance.now()-W.t0)),can=rem<=0&&(W.shop_points||0)>=W.cost;
-  modal(`<div class="bd"><h3 style="color:var(--gold);text-align:center">🎡 عجلة الحظ</h3>${wheelSvg(W.slots,W.rot)}<div id="wres" style="text-align:center;min-height:30px;font-size:18px;font-weight:800;margin-top:6px">${msg||''}</div><p class="mut" style="text-align:center">الشخصية: ${esc(W.character||'—')} · نقاط المتجر: <b>${W.shop_points??0}</b>${W.discounts?` · خصومات: ${W.discounts}`:''}</p><div class="kv" style="margin-top:8px">${wheelGeom(W.slots).map(x=>`<div><span>${slotTxt(x)} ${esc(x.label)}</span><b>${x.pct.toFixed(1)}%</b></div>`).join('')}</div></div><div class="ft"><button class="btn" id="wspin"${can?'':' disabled'}>${rem>0?'⏳ <span id="wcd">'+fmtT(rem)+'</span>':(W.shop_points||0)<W.cost?'نقاط المتجر غير كافية':'🎲 تدوير — تكلفة '+W.cost+' نقطة متجر'}</button>${GHOST}</div>`);
-  clearInterval(wt);if(rem>0)wt=setInterval(wheelTick,1000);
-}
-function wheelTick(){
-  const W=S.wheel,rem=W.remain-(performance.now()-W.t0),el=$('#wcd');
-  if(!el||$('#modal').style.display!=='flex'){clearInterval(wt);return}
-  if(rem<=0){clearInterval(wt);wheelRefresh()}else el.textContent=fmtT(rem);
-}
-async function wheelRefresh(msg){
-  const r=await sb.rpc('wheel_status');if(r.error)return toast(r.error.message,1);
-  if($('#modal').style.display!=='flex'||!$('#wrot')){if(msg)toast(msg);return}
-  wheelApply(r.data);wheelPaint(msg);
-}
-async function wheelOpen(){
-  const r=await sb.rpc('wheel_status');if(r.error)return toast(r.error.message,1);
-  if(r.data.locked)return modal(`<div class="bd" style="text-align:center"><h3 style="color:var(--gold)">🎡 عجلة الحظ</h3><p>العجلة مقفلة${r.data.reason==='oneshot'?' في وضع الون شوت':''}.</p></div><div class="ft">${GHOST}</div>`);
-  S.wheel={rot:0,key:crypto.randomUUID()};wheelApply(r.data);wheelPaint();
-}
-async function wheelSpin(){
-  if(busy)return;busy=true;const b=$('#wspin');if(b)b.disabled=true;
-  try{
-    const r=await sb.rpc('spin_wheel',{p_key:S.wheel.key});if(r.error)throw r.error;
-    const res=r.data,W=S.wheel;W.key=crypto.randomUUID();
-    const sl=wheelGeom(W.slots).find(x=>x.id===res.slot_id);
-    const th=sl.a0+(sl.a1-sl.a0)*(.15+.7*Math.random());
-    W.rot=(Math.floor(W.rot/360)+6)*360+((360-th)%360);
-    const el=$('#wrot');if(el){el.style.transition='transform 4.4s cubic-bezier(.12,.7,.1,1)';el.style.transform=`rotate(${W.rot}deg)`}
-    await new Promise(ok=>setTimeout(ok,4600));
-    const msg=res.kind==='nothing'?'لا شيء هذه المرة 💨':'🎉 '+res.label;
-    busy=false;await wheelRefresh(msg);load();
-  }catch(e){toast(e.message||'تعذّر التدوير',1);const b2=$('#wspin');if(b2)b2.disabled=false}
-  finally{busy=false}
-}
-function settingsView(){
-  const tot=S.wslots.reduce((s,x)=>s+x.weight,0)||1;
-  return `<h2>🎡 احتمالات عجلة الحظ</h2><div class="card"><p class="mut">احتمال كل خانة = وزنها ÷ مجموع الأوزان، وهو الاحتمال الفعلي الذي يُطبَّق على اللاعبين ويُعرض لهم. تكلفة التدوير نقطة متجر، والانتظار 24 ساعة.</p>${S.wslots.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="flex:1">${slotTxt(x)} ${esc(x.label)}</span><input data-w="${x.id}" type="number" min="1" max="1000" inputmode="numeric" value="${x.weight}" style="width:90px;margin:0"><b data-wp="${x.id}" style="width:58px;color:var(--gold)">${(x.weight*100/tot).toFixed(1)}%</b></div>`).join('')}<button class="btn" id="wsave">حفظ الاحتمالات</button></div>`;
-}
-
-/* ===== Themes & accounts ===== */
-const THEMES=[['dark-fantasy','الفانتازيا المظلمة',['#0d0b10','#d8ab4e','#2a1d38']],['crimson','قرمزي',['#0e0708','#e8643e','#3a1216']],['arcane','أركاني',['#060c18','#5cd2ff','#12315c']],['abyss','الهاوية',['#040909','#4ee0b4','#0b2a28']]];
-const applyTheme=t=>{document.body.dataset.theme=t||'dark-fantasy'};
-function themeModal(){
-  const cur=document.body.dataset.theme||'dark-fantasy';
-  modal(`<div class="bd"><h3 style="color:var(--gold)">🎨 المظهر</h3>${THEMES.map(([k,n,c])=>`<button class="th${k===cur?' on':''}" data-th="${k}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i><span>${n}</span></button>`).join('')}</div><div class="ft">${GHOST}</div>`);
-}
-function paintAcc(){
-  const el=$('#alist');if(!el)return;
-  const q=S.aq.toLowerCase(),a=S.accounts.filter(x=>!q||x.username.toLowerCase().includes(q));
-  el.innerHTML=a.map(x=>{const n=S.chars.filter(c=>c.owner_id===x.id).length;return `<div class="it" data-acc="${x.id}" style="cursor:pointer;margin-bottom:6px"><div class="t">${esc(x.username)}${x.role==='dm'?' <span class="tag">DM</span>':''}${x.is_disabled?' <span class="tag">معطّل</span>':''}${x.mode==='oneshot'?' <span class="tag ostag">ون شوت</span>':''}</div><div class="m"><span>${n} شخصية</span><span>${new Date(x.created_at).toLocaleDateString('ar')}</span></div></div>`}).join('')||'<p class="mut">لا توجد حسابات.</p>';
-}
-function accountsView(){return `<h2>الحسابات (${S.accounts.length})</h2><input id="aq" placeholder="ابحث باسم المستخدم" value="${esc(S.aq)}"><div id="alist" style="margin-top:10px"></div>`}
-function accModal(id){
-  const u=S.accounts.find(x=>x.id===id);if(!u)return;
-  const cs=S.chars.filter(c=>c.owner_id===id);
-  modal(`<div class="bd"><h3 style="color:var(--gold)">${esc(u.username)}</h3><p class="mut">${u.role==='dm'?'حساب DM':u.mode==='oneshot'?'وضع الون شوت':'الوضع العادي'} · ${u.is_disabled?'معطّل':'نشط'}</p><h2>الشخصيات (${cs.length})</h2>${cs.map(c=>`<div class="it" data-acc-ch="${c.id}" style="cursor:pointer;margin-bottom:6px"><div class="t">${esc(c.name)}</div><div class="m"><span>${c.is_approved?'معتمدة':'—'}</span><span>متجر ${c.shop_points} · مسار ${c.path_points}</span></div></div>`).join('')||'<p class="mut">لا شخصيات.</p>'}<p class="mut">لتعديل نقاط شخصية افتحها من القائمة أعلاه ثم «تعديل DM».</p></div><div class="ft">${u.role!=='dm'?`<div class="row2"><button class="btn" data-amode="${u.id}">${u.mode==='oneshot'?'تحويل للعادي':'تحويل لون شوت'}</button><button class="btn red" data-adis="${u.id}">${u.is_disabled?'تفعيل الحساب':'تعطيل الحساب'}</button></div><button class="btn" data-apw="${u.id}">🔑 كلمة مرور مؤقتة</button>`:''}${GHOST}</div>`);
-}
-
-function menuModal(){modal(`<div class="bd"><h3 style="color:var(--gold)">${esc(S.p.username)}</h3><p class="mut">${S.p.role==='dm'?'حساب DM':S.p.mode==='oneshot'?'حساب ون شوت':'حساب عادي'}</p><button class="btn" data-chpw="1">🔑 تغيير كلمة المرور</button><button class="btn red" data-lo="1">⏻ تسجيل الخروج</button></div><div class="ft">${GHOST}</div>`)}
-function pwModal(){modal(`<div class="bd"><h3 style="color:var(--gold)">🔑 تغيير كلمة المرور</h3><label>كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="np1" type="password" autocomplete="new-password" dir="ltr"><label>تأكيد كلمة المرور</label><input id="np2" type="password" autocomplete="new-password" dir="ltr"></div><div class="ft"><button class="btn" data-chsave="1">حفظ</button>${GHOST}</div>`)}
-function modal(h){const m=$('#modal');m.innerHTML=`<div class="box">${h}</div>`;m.style.display='flex'}
-function closeModal(){clearInterval(wt);$('#modal').style.display='none'}
-const GHOST='<button class="btn" data-x="1" style="border-color:var(--ln);color:var(--mu)">إغلاق</button>';
-
-function pocketHtml(c,ed,dm){
-  const det=S.det&&S.det.id===c.id?S.det:null;
-  if(!det)return '<p class="mut" style="margin-top:12px">جارٍ التحميل…</p>';
-  const cur=det.items.reduce((s,x)=>s+Number(x.weight),0),mx=6*c.stat_str,over=cur>mx;
-  return skillsHtml(c,det,ed,dm)+`<h2>🎒 الجيب</h2><div class="card pocket${over?' over':''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="mut"${over?' style="color:var(--rd)"':''}>${over?'⚠️ ':''}الوزن ${+cur.toFixed(2)} / ${mx} كغ</span>${ed?`<button class="ib" data-itn="${c.id}" aria-label="إضافة عنصر">＋</button>`:''}</div>${det.items.length?`<div class="sec2" style="margin-top:8px">${det.items.map(x=>`<div class="it"><div class="t">${esc(x.name)}</div><div class="m"><span>${esc(x.item_rank)||'—'} · ${+x.weight} كغ</span><button data-iti="${x.id}" aria-label="عرض الوصف">👁</button></div></div>`).join('')}</div>`:'<p class="mut" style="margin-top:8px">الجيب فارغ.</p>'}</div><h2>🛡 الحصانات${dm?`<button class="ib" data-imm="${c.id}" aria-label="تعديل الحصانات">✏️</button>`:''}</h2><div class="im">${IMM.map(([k,n,i])=>`<div>${i} ${n}<b>${det.imm[k]??0}%</b></div>`).join('')}</div>`;
-}
-
-function itemModal(cid,x){
-  modal(`<div class="bd"><h3 style="color:var(--gold)">${x?'تعديل عنصر':'عنصر جديد'}</h3><label>الاسم</label><input id="fn" maxlength="80" value="${esc(x?x.name:'')}"><label>الرتبة</label><input id="fr" maxlength="30" value="${esc(x?x.item_rank:'')}"><label>الوزن (كغ)</label><input id="fw" type="number" min="0" step="0.01" inputmode="decimal" value="${x?+x.weight:0}"><label>الوصف (حتى 2000 حرف)</label><textarea id="fd" maxlength="2000">${esc(x?x.description:'')}</textarea></div><div class="ft"><button class="btn" data-isv="${cid}" data-iid="${x?x.id:''}">حفظ</button>${GHOST}</div>`);
-}
-
-function itemView(x){
-  const c=S.chars.find(y=>y.id===S.det.id),ed=c&&(c.owner_id===S.p.id||S.p.role==='dm');
-  modal(`<div class="bd"><h3 style="color:var(--gold)">${esc(x.name)}</h3><p class="mut">${esc(x.item_rank)||'بلا رتبة'} · ${+x.weight} كغ</p><p style="white-space:pre-wrap;margin-top:10px;font-size:16px">${esc(x.description)||'لا يوجد وصف.'}</p></div><div class="ft">${ed?`<div class="row2"><button class="btn" data-ied="${x.id}">تعديل</button><button class="btn red" data-idl="${x.id}">حذف</button></div>`:''}${GHOST}</div>`);
-}
-
-function immModal(cid){
-  modal(`<div class="bd"><h3 style="color:var(--gold)">تعديل الحصانات</h3>${IMM.map(([k,n,i])=>`<label>${i} ${n} %</label><input data-ik="${k}" type="number" min="0" max="1000" inputmode="numeric" value="${S.det.imm[k]??0}">`).join('')}</div><div class="ft"><button class="btn" data-isvm="${cid}">حفظ</button>${GHOST}</div>`);
-}
-
-function resize(file){
-  return new Promise((ok,no)=>{
-    const im=new Image(),u=URL.createObjectURL(file);
-    im.onload=()=>{const s=Math.min(1,512/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):no(new Error('تعذّرت معالجة الصورة')),'image/jpeg',.85)};
-    im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('ملف الصورة غير صالح'))};
-    im.src=u;
-  });
-}
-
-document.addEventListener('change',async e=>{
-  if(e.target.id!=='fi')return;
-  const f=e.target.files[0],cid=e.target.dataset.c;e.target.value='';
-  if(!f||busy)return;
-  if(!f.type.startsWith('image/')||f.size>15e6)return toast('اختر صورة صالحة (حتى 15 ميغابايت)',1);
-  const old=S.chars.find(x=>x.id===cid).image_path;
-  await act(async()=>{
-    const b=await resize(f),path=`${S.p.id}/${cid}-${Date.now()}.jpg`,st=sb.storage.from('character-images');
-    const up=await st.upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
-    const r=await sb.rpc('update_character_profile',{p_character:cid,p_image_path:path});
-    if(r.error){await st.remove([path]);throw r.error}
-    if(old)st.remove([old]);
-    return r;
-  },'تم تحديث الصورة');
-});
-
+/* ================= Inputs ================= */
 let sqt;
 document.addEventListener('input',e=>{
   if(e.target.id==='sq'){S.shop.q=e.target.value.trim();clearTimeout(sqt);sqt=setTimeout(()=>shopLoad(true),350)}
@@ -804,25 +1162,42 @@ document.addEventListener('input',e=>{
     ins.forEach(i=>{const p=document.querySelector(`[data-wp="${i.dataset.w}"]`);if(p)p.textContent=((Number(i.value)||0)*100/tot).toFixed(1)+'%'});
   }
 });
-document.addEventListener('change',e=>{
+document.addEventListener('change',async e=>{
   const i=e.target.id,v=e.target.value;
+  if(i==='fi'){
+    const f=e.target.files[0],mode=e.target.dataset.mode,cid=e.target.dataset.c;e.target.value='';
+    if(!f)return;
+    if(!f.type.startsWith('image/')||f.size>15e6)return toast('اختر صورة صالحة (حتى 15 ميغابايت)',1);
+    if(mode==='new'){S.newImg=f;const p=$('#cprev');if(p){p.innerHTML=`<img src="${URL.createObjectURL(f)}" alt="">`;const x=$('#cimgx');if(x)x.style.display='block'}return}
+    if(busy)return;
+    const old=S.chars.find(x=>x.id===cid).image_path;
+    await act(()=>uploadImage(cid,f,old),'تم تحديث الصورة');return;
+  }
   if(i==='sr'){S.shop.rank=v;shopLoad(true)}
   if(i==='st'){S.shop.type=v;shopLoad(true)}
   if(i==='ss'){S.shop.sort=v;shopLoad(true)}
   if(i==='dt'){S.dtier=v;paintDm()}
-  if(i==='udisc'){const b=document.querySelector('[data-sbuy]');if(b)b.textContent='شراء — '+(e.target.checked?Math.ceil(S.curSkill.price/2):S.curSkill.price)+' نقطة'}
-  if(i==='nkind')$('#nf').style.display=v==='node'?'block':'none';
-  if(i==='nrw')$('#nun').style.display=v==='unknown'?'block':'none';
+  if(i==='udisc'){const b=$('#sbp');if(b)b.textContent='شراء — '+(e.target.checked?Math.ceil(S.curSkill.price/2):S.curSkill.price)+' نقطة'}
+  if(i==='nrw'){const u=$('#nun');if(u)u.style.display=v==='unknown'?'block':'none'}
 });
+
+/* ================= Boot ================= */
+sb.auth.onAuthStateChange(ev=>{
+  if(ev==='PASSWORD_RECOVERY'){S.recovery=true;render()}
+  if(ev==='SIGNED_OUT'){S.p=null;S.recovery=false;render()}
+});
+sb.channel('chars').on('postgres_changes',{event:'*',schema:'public',table:'characters'},()=>{
+  clearTimeout(rt);rt=setTimeout(()=>{if(S.p&&!busy&&!document.activeElement?.matches('input,textarea'))load()},400);
+}).subscribe();
 sb.channel('skills').on('postgres_changes',{event:'*',schema:'public',table:'skills'},()=>{
   if(!S.p)return;
   if(S.p.role==='dm'){if(!busy&&!document.activeElement?.matches('input,textarea'))load()}
-  else if(S.tab==='shop'&&!S.open&&!document.activeElement?.matches('input'))shopLoad(true);
+  if(S.tab==='shop'&&!S.open&&!document.activeElement?.matches('input'))shopLoad(true);
 }).subscribe();
-sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){S.recovery=true;render()}if(ev==='SIGNED_OUT'){S.p=null;S.recovery=false;render()}});
-sb.channel('chars').on('postgres_changes',{event:'*',schema:'public',table:'characters'},()=>{
-  clearTimeout(rt);rt=setTimeout(()=>{if(S.p&&!busy&&!document.activeElement?.matches('input'))load()},400);
-}).subscribe();
+sb.channel('tree').on('postgres_changes',{event:'*',schema:'public',table:'tree_nodes'},onTreeEvent)
+  .on('postgres_changes',{event:'*',schema:'public',table:'tree_edges'},onTreeEvent)
+  .on('postgres_changes',{event:'*',schema:'public',table:'tree_progress'},onTreeEvent)
+  .on('postgres_changes',{event:'*',schema:'public',table:'tree_node_secrets'},onTreeEvent).subscribe();
 load();
 </script>
 </body>
