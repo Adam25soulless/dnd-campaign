@@ -192,6 +192,34 @@ summary .ic{width:18px;height:18px}
 .wres{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;margin-top:6px;font:700 20px 'Reem Kufi',Cairo;animation:up .35s both}
 .wres .ring{--s:52px}
 .cd{font:700 22px 'Reem Kufi';letter-spacing:2px}
+.pane{animation:none}.pane[hidden]{display:none}.pane.pin{animation:paneIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@keyframes flip{50%{transform:rotateY(90deg) scale(.92)}}
+.avb{position:relative;cursor:pointer;border-radius:50%;transition:transform .15s;perspective:400px;-webkit-user-select:none;user-select:none}
+.avb:active{transform:scale(.94)}.avb.spin .av{animation:flip .42s ease}
+.avb .bdg{position:absolute;bottom:-3px;inset-inline-start:-3px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#1a1206;border:2px solid var(--c1);box-shadow:0 2px 8px #000a}
+.avb .bdg .ic{width:15px;height:15px;stroke-width:2.1}
+.avb.on .bdg{background:linear-gradient(145deg,var(--c3),var(--c2));color:var(--gold);border-color:var(--gold)}
+.quote{position:relative;text-align:center;font:600 18px/1.9 'Reem Kufi',Cairo;letter-spacing:var(--ls);padding:16px 18px;border-radius:var(--rad);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,var(--c1)),var(--c0));border:1px solid color-mix(in srgb,var(--gold) 38%,var(--ln));box-shadow:var(--glow);overflow-wrap:anywhere}
+.basic{display:flex;margin-top:14px;border:1px solid var(--ln);border-radius:var(--rad2);background:var(--c0);overflow:hidden}
+.basic>div{flex:1;text-align:center;padding:9px 4px;border-inline-start:1px solid var(--ln);min-width:0}.basic>div:first-child{border-inline-start:0}
+.basic span{display:block;font-size:11.5px;color:var(--mu)}.basic b{font:700 15px 'Reem Kufi',Cairo;display:block;overflow-wrap:anywhere}.basic small{font-size:11px;color:var(--gold);margin-inline-start:4px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tagc{display:inline-block;max-width:100%;padding:6px 15px;font-size:14px;line-height:1.5;border-radius:var(--rad2);background:linear-gradient(180deg,var(--c3),var(--c2));border:1px solid var(--ln);color:var(--tx);overflow-wrap:anywhere;box-shadow:var(--glow)}
+.story .sb{white-space:pre-wrap;font-size:16px;line-height:1.95;overflow-wrap:anywhere}
+.story.clamp .sb{max-height:9.6em;overflow:hidden;transition:max-height .4s ease}
+.story.clamp:not(.open) .sb{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.story.clamp.open .sb{max-height:none}.story .rm{margin-top:6px;min-height:42px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gi{padding:0;border:1px solid var(--ln);border-radius:var(--rad2);overflow:hidden;aspect-ratio:1;background:var(--c0);transition:transform .15s,border-color .2s;box-shadow:var(--glow)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}.gi:active{transform:scale(.95)}.gi:hover{border-color:var(--gold)}
+.pg .gi{animation:up .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*30ms)}
+.lbi{display:grid;place-items:center;min-height:200px;max-height:64vh;border-radius:var(--rad2);background:var(--c0);border:1px solid var(--ln);overflow:hidden}
+.lbi img{max-width:100%;max-height:64vh;object-fit:contain;display:block}
+.add{border-style:dashed;min-height:46px;margin-top:0}
+.trr{display:flex;gap:8px;align-items:center;margin-top:8px}.trr input{margin-top:0}
+.flipx{transform:scaleX(-1)}
+@media(min-width:700px){.gal{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
@@ -201,6 +229,7 @@ summary .ic{width:18px;height:18px}
 <div id="modal"></div>
 <div id="fx" aria-hidden="true"></div>
 <input type="file" id="fi" accept="image/*" hidden>
+<input type="file" id="fg" accept="image/*" multiple hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SB_URL='https://gcugljwwejvmjlpwxacs.supabase.co';
@@ -271,7 +300,10 @@ const IC={
  ban:C(12,12,8.6)+P('M6 18L18 6'),
  sparkle:F('M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'),
  image:RC(3.5,4.5,17,15,2.5)+C(9,10,1.8)+P('M4 17l5-4.5 3.5 3L15.5 13l4.5 4'),
- emblem:F('M12 2.8l7.7 3v5.6c0 4.6-3.2 8.4-7.7 9.8-4.5-1.4-7.7-5.2-7.7-9.8V5.8z')+P('M8.5 14l-.6-4.2 2.5 2L12 8.2l1.6 3.6 2.5-2L15.5 14zM9.2 16.2h5.6')
+ emblem:F('M12 2.8l7.7 3v5.6c0 4.6-3.2 8.4-7.7 9.8-4.5-1.4-7.7-5.2-7.7-9.8V5.8z')+P('M8.5 14l-.6-4.2 2.5 2L12 8.2l1.6 3.6 2.5-2L15.5 14zM9.2 16.2h5.6'),
+ scroll:F('M8 3.5h9.5A1.5 1.5 0 0 1 19 5v11.5a3.5 3.5 0 0 1-3.5 3.5H6.5a3 3 0 0 0 3-3V5A1.5 1.5 0 0 0 8 3.5z')+P('M9.5 17.5h8M12 8h4M12 11.5h4'),
+ images:RC(3.5,6.5,16.5,13,2.5)+C(8.8,11.2,1.6)+P('M4 17.2l4.3-3.8 3.4 2.8 3-2.4 4.9 3.9M6.5 6.5V5.2A1.2 1.2 0 0 1 7.7 4h11.1A1.2 1.2 0 0 1 20 5.2V14'),
+ quote:F('M9.5 7.5C7 8.5 5.5 10.5 5.5 13v3.5H10V12H7.5c0-1.3.8-2.3 2-2.8zM18.5 7.5C16 8.5 14.5 10.5 14.5 13v3.5H19V12h-2.5c0-1.3.8-2.3 2-2.8z')
 };
 const KCOL={sword:'red',wind:'green',shield:'orange',book:'blue',eye:'violet',crown:'pink',slash:'steel',hammer:'brown',pierce:'slate',flame:'fire',snow:'cyan',bolt:'yellow',flask:'green',drop:'lime',force:'violet',skull:'steel',psychic:'pink',sun:'gold',heart:'red',star:'yellow',question:'steel',coin:'gold',compass:'cyan',tag:'violet',ban:'steel'};
 const ic=(n,sz,cls)=>`<svg class="ic${cls?' '+cls:''}" viewBox="0 0 24 24"${sz?` style="width:${sz}px;height:${sz}px"`:''} aria-hidden="true">${IC[n]||''}</svg>`;
@@ -297,7 +329,7 @@ const fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),p=n=>String(n).padStart(2
 const S={p:null,chars:[],log:[],tab:'chars',open:null,auth:'login',det:null,recovery:false,anim:true,
  tview:null,tdata:null,tr:{nodes:[],edges:[],loaded:false},tmode:null,tcid:null,nkey:null,tsel:null,
  wslots:[],wheel:{},accounts:[],aq:'',tiers:[],skillsAll:[],asub:'chars',dq:'',dtier:'',
- shop:{q:'',rank:'',type:'',sort:'rank',items:[],page:0,more:false,busy:false,loaded:false},newImg:null};
+ shop:{q:'',rank:'',type:'',sort:'rank',items:[],page:0,more:false,busy:false,loaded:false},newImg:null,pane:{},storyOpen:{}};
 const meChars=()=>S.p?S.chars.filter(c=>c.owner_id===S.p.id):[];
 const appr=()=>S.p&&S.chars.find(c=>c.owner_id===S.p.id&&c.is_approved)||null;
 const isOS=()=>{const a=appr();return !!(a&&a.is_oneshot)};
@@ -339,8 +371,8 @@ async function act(fn,ok){
 function curId(){if(S.open)return S.open;if(S.tab==='mine'&&S.p){const c=appr();return c&&c.id}return null}
 async function loadDetail(){
   const id=curId();if(!id){S.det=null;return}
-  const [i,m,k]=await Promise.all([sb.from('character_items').select('*').eq('character_id',id).order('created_at'),sb.from('character_immunities').select('*').eq('character_id',id),sb.from('character_skills').select('*').eq('character_id',id).order('created_at')]);
-  S.det=(i.error||m.error||k.error)?null:{id,items:i.data,skills:k.data,imm:Object.fromEntries(m.data.map(r=>[r.kind,r.pct]))};
+  const [i,m,k,inf,tr,im]=await Promise.all([sb.from('character_items').select('*').eq('character_id',id).order('created_at'),sb.from('character_immunities').select('*').eq('character_id',id),sb.from('character_skills').select('*').eq('character_id',id).order('created_at'),sb.from('character_info').select('*').eq('character_id',id).maybeSingle(),sb.from('character_traits').select('*').eq('character_id',id).order('position'),sb.from('character_images').select('*').eq('character_id',id).order('position')]);
+  S.det=(i.error||m.error||k.error)?null:{id,items:i.data,skills:k.data,imm:Object.fromEntries(m.data.map(r=>[r.kind,r.pct])),info:(inf&&inf.data)||{},traits:(tr&&tr.data)||[],images:(im&&im.data)||[]};
 }
 async function load(){
   const {data:{session}}=await sb.auth.getSession();
@@ -396,7 +428,9 @@ function profile(c){
   let h='';
   const back=S.open?`<button class="ib" id="back" aria-label="رجوع">${ic('back')}</button>`:'';
   const tb=!c.is_npc&&!c.is_oneshot?`<button class="ib" data-vt="${c.id}" aria-label="شجرة المسار">${ic('tree')}</button>`:'';
-  h+=`<div class="card hero${c.is_oneshot?' os':''}">${av(c)}<div><div class="nm">${esc(c.name)}</div><div class="pr"><span class="pill g">${ic('star')}المستوى ${c.level}</span>${c.is_npc?'<span class="pill">NPC</span>':''}${c.is_oneshot?`<span class="pill os">${ic('dice')}ون شوت</span>`:''}${own&&c.is_approved?`<span class="pill g">${ic('check')}معتمدة</span>`:''}</div></div><div style="display:flex;flex-direction:column;gap:8px">${back}${tb}</div></div>`;
+  const pane=S.pane[c.id]==='info'?'info':'stats';
+  h+=`<div class="card hero${c.is_oneshot?' os':''}"><div class="avb${pane==='info'?' on':''}" role="button" tabindex="0" data-flip="${c.id}" aria-label="${pane==='info'?'العودة إلى الإحصائيات':'عرض معلومات الشخصية'}">${av(c)}<span class="bdg">${ic(pane==='info'?'shield':'scroll')}</span></div><div><div class="nm">${esc(c.name)}</div><div class="pr"><span class="pill g">${ic('star')}المستوى ${c.level}</span>${c.is_npc?'<span class="pill">NPC</span>':''}${c.is_oneshot?`<span class="pill os">${ic('dice')}ون شوت</span>`:''}${own&&c.is_approved?`<span class="pill g">${ic('check')}معتمدة</span>`:''}</div></div><div style="display:flex;flex-direction:column;gap:8px">${back}${tb}</div></div>`;
+  h+=`<div id="pane-stats" class="pane"${pane==='info'?' hidden':''}>`;
   if(c.is_oneshot)h+=`<div class="osb">${ic('dice')}<span>شخصية ون شوت — عند اعتمادها تتعطل النقاط وشجرة المسار والعجلة وتُضاف المهارات مجانًا.</span></div>`;
   if(!c.stats_rolled){
     h+=own?`<div class="card" style="text-align:center"><div class="emb" style="width:64px;height:64px">${ic('dice')}</div><h3>حان وقت تحديد إحصائيات شخصيتك</h3><p class="mut">ست رميات من 4d6 مع إسقاط أدنى نرد. لا يمكن إعادة الرمي.</p><button class="btn" data-roll="${c.id}">${ic('dice')}نرد الإحصائيات</button></div>`:'<p class="mut">لم تُحدَّد إحصائيات هذه الشخصية بعد.</p>';
@@ -414,7 +448,58 @@ function profile(c){
     const f=[['name','الاسم',1],['level','المستوى'],...STATS.map(([k,n])=>['stat_'+k,n]),['health','الصحة'],['unassigned_points','نقاط غير مخصصة'],['path_points','نقاط المسار'],['shop_points','نقاط المتجر']];
     h+=`<details class="card" style="margin-top:14px"><summary>${ic('wand')}أدوات DM</summary><label>نوع الشخصية</label><select id="dtype"><option value="0"${c.is_oneshot?'':' selected'}>عادية</option><option value="1"${c.is_oneshot?' selected':''}>ون شوت</option></select>${f.map(([k,n,t])=>`<label>${n}</label><input data-f="${k}" ${t?'maxlength="60"':'type="number" min="0" inputmode="numeric"'} value="${esc(c[k])}">`).join('')}<button class="btn" data-sv="${c.id}">${ic('check')}حفظ التعديلات</button><button class="btn red" data-del="${c.id}">${ic('trash')}حذف الشخصية</button></details>`;
   }
+  h+=`</div><div id="pane-info" class="pane"${pane==='info'?'':' hidden'}>${infoHtml(c)}</div>`;
   return h;
+}
+
+/* ===== character information view ===== */
+const fmtN=v=>String(+Number(v).toFixed(2));
+function infoHtml(c){
+  const det=S.det&&S.det.id===c.id?S.det:null;
+  if(!det)return `<div class="sk" style="margin-top:6px"></div><div class="sk" style="margin-top:10px"></div><div class="sk" style="margin-top:10px;height:120px"></div>`;
+  const ed=c.owner_id===S.p.id||isDM(),info=det.info||{},tr=det.traits||[],im=det.images||[];
+  const pen=k=>ed?`<button class="ib sm" data-ie="${k}" aria-label="تعديل">${ic('edit')}</button>`:'';
+  const add=(k,t)=>ed?`<button class="btn sec add" data-ie="${k}">${ic('plus')}${t}</button>`:'';
+  let h='';
+  if(info.introduction)h+=`<h2>${ic('quote',18)}نبذة${pen('intro')}</h2><div class="quote">${esc(info.introduction)}</div>`;
+  else if(ed)h+=`<h2>${ic('quote',18)}نبذة</h2>${add('intro','أضف نبذة قصيرة')}`;
+  const cells=[['العمر',info.age,'سنة'],['الوزن',info.weight,'kg'],['الطول',info.height,'cm']].filter(x=>x[1]!=null);
+  if(cells.length)h+=`<div class="basic">${cells.map(([l,v,u])=>`<div><span>${l}</span><b>${fmtN(v)}<small>${u}</small></b></div>`).join('')}</div>${ed?`<div style="text-align:end;margin-top:6px"><button class="ib sm" data-ie="basic" aria-label="تعديل البيانات الأساسية">${ic('edit')}</button></div>`:''}`;
+  else if(ed)h+=`<div style="margin-top:14px">${add('basic','أضف العمر والوزن والطول')}</div>`;
+  if(tr.length)h+=`<h2>${ic('tag',18)}الصفات${pen('traits')}</h2><div class="tags">${tr.map(t=>`<span class="tagc">${esc(t.label)}</span>`).join('')}</div>`;
+  else if(ed)h+=`<h2>${ic('tag',18)}الصفات</h2>${add('traits','أضف صفات للشخصية')}`;
+  const st=info.background;
+  if(st){
+    const long=st.length>420||(st.match(/\n/g)||[]).length>5,open=!!S.storyOpen[c.id];
+    h+=`<h2>${ic('scroll',18)}القصة${pen('story')}</h2><div class="story${long?' clamp':''}${open?' open':''}"><div class="sb">${esc(st)}</div>${long?`<button class="btn sec rm" data-story="${c.id}" aria-expanded="${open}">${open?'عرض أقل':'قراءة المزيد'}</button>`:''}</div>`;
+  }else if(ed)h+=`<h2>${ic('scroll',18)}القصة</h2>${add('story','اكتب قصة الشخصية')}`;
+  if(im.length)h+=`<h2>${ic('images',18)}المزيد من الصور <span class="mut">(${im.length})</span>${ed?`<button class="ib sm" data-gadd="${c.id}" aria-label="إضافة صور">${ic('plus')}</button>`:''}</h2><div class="gal">${im.map((x,i)=>`<button class="gi" data-gv="${i}" style="--i:${Math.min(i,9)}" aria-label="عرض الصورة"><img src="${imgUrl(x.path)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+  else if(ed)h+=`<h2>${ic('images',18)}المزيد من الصور</h2><button class="btn sec add" data-gadd="${c.id}">${ic('plus')}أضف صورًا إضافية</button>`;
+  if(!h)h=`<div class="card" style="text-align:center"><div class="emb" style="width:64px;height:64px">${ic('scroll')}</div><p class="mut">لم تُضف معلومات لهذه الشخصية بعد.</p></div>`;
+  return h;
+}
+const saveRow=k=>`<div class="ft"><div class="row2"><button class="btn" data-isave="${k}">${ic('check')}حفظ</button><button class="btn sec" data-x="1">إلغاء</button></div></div>`;
+const trRow=v=>`<div class="trr"><input maxlength="40" value="${esc(v)}" placeholder="اكتب صفة"><button class="ib sm" data-trdel="1" aria-label="حذف الصفة">${ic('trash')}</button></div>`;
+function infoEdit(kind){
+  const info=S.det.info||{},tr=S.det.traits||[];
+  if(kind==='intro')return modal(mhead('النبذة')+`<div class="bd"><label>جملة افتتاحية تلخّص هوية الشخصية</label><input id="iin" maxlength="200" value="${esc(info.introduction||'')}" placeholder="اكتب جملة قصيرة"><div class="mut" style="text-align:end;margin-top:4px"><span id="iinc">${[...(info.introduction||'')].length}</span> / 200</div></div>${saveRow(kind)}`);
+  if(kind==='basic')return modal(mhead('المعلومات الأساسية')+`<div class="bd"><label>العمر (بالسنوات)</label><input id="iag" type="number" min="0" max="1000000" step="1" inputmode="numeric" value="${info.age??''}"><label>الوزن (kg)</label><input id="iwt" type="number" min="0" step="0.1" inputmode="decimal" value="${info.weight??''}"><label>الطول (cm)</label><input id="iht" type="number" min="0" step="0.1" inputmode="decimal" value="${info.height??''}"><p class="mut" style="margin-top:10px">كل الحقول اختيارية؛ اترك ما لا تريده فارغًا.</p></div>${saveRow(kind)}`);
+  if(kind==='traits')return modal(mhead('الصفات')+`<div class="bd"><p class="mut">اكتب أي صفة تريدها. لا توجد قائمة جاهزة، ويمكنك التعديل والحذف.</p><div id="trl">${tr.map(t=>trRow(t.label)).join('')}</div><button class="btn sec" data-tradd="1">${ic('plus')}إضافة صفة</button></div>${saveRow(kind)}`);
+  if(kind==='story')return modal(mhead('القصة')+`<div class="bd"><label>ماضي الشخصية وتاريخها وخلفيتها</label><textarea id="bgt" maxlength="4000" style="min-height:260px">${esc(info.background||'')}</textarea><div class="mut" style="text-align:end;margin-top:4px"><span id="bgc">${[...(info.background||'')].length}</span> / 4000</div></div>${saveRow(kind)}`);
+}
+function lightbox(i){
+  const imgs=S.det.images,x=imgs[i];if(!x)return;
+  const c=S.chars.find(y=>y.id===S.det.id),ed=c&&(c.owner_id===S.p.id||isDM()),n=imgs.length;
+  modal(mhead(`صورة ${i+1} من ${n}`)+`<div class="bd"><div class="lbi"><img src="${imgUrl(x.path)}" alt=""></div></div><div class="ft"><div class="row2"><button class="btn sec" data-gv="${(i-1+n)%n}"${n<2?' disabled':''}>${ic('back')}السابقة</button><button class="btn sec" data-gv="${(i+1)%n}"${n<2?' disabled':''}>التالية${ic('back','','flipx')}</button></div>${ed?`<div class="row2"><button class="btn" data-grep="${x.id}">${ic('camera')}استبدال</button><button class="btn red" data-gdel="${x.id}">${ic('trash')}حذف</button></div>`:''}</div>`);
+}
+function flipPane(cid){
+  const to=S.pane[cid]==='info'?'stats':'info';S.pane[cid]=to;
+  const ps=$('#pane-stats'),pi=$('#pane-info');if(!ps||!pi)return;
+  const show=to==='info'?pi:ps,hide=to==='info'?ps:pi;
+  hide.hidden=true;show.hidden=false;
+  if(!(RM&&RM.matches)){show.classList.remove('pin');void show.offsetWidth;show.classList.add('pin')}
+  const b=document.querySelector('.avb');
+  if(b){b.classList.toggle('on',to==='info');b.setAttribute('aria-label',to==='info'?'العودة إلى الإحصائيات':'عرض معلومات الشخصية');const g=b.querySelector('.bdg');if(g)g.innerHTML=ic(to==='info'?'shield':'scroll');if(!(RM&&RM.matches)){b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')}}
 }
 
 /* ===== skills / pocket / immunities inside a profile ===== */
@@ -852,6 +937,7 @@ function paintDetail(){
   const el=$('#pd');if(!el)return;
   const id=curId(),c=id&&S.chars.find(x=>x.id===id);if(!c)return;
   el.innerHTML=pocketHtml(c,c.owner_id===S.p.id||isDM(),isDM());
+  const pi=$('#pane-info');if(pi)pi.innerHTML=infoHtml(c);
 }
 function render(){
   const A=$('#app');
@@ -875,10 +961,25 @@ function render(){
 }
 
 /* ================= Actions ================= */
-function resize(file){
+function resize(file,max){
   return new Promise((ok,no)=>{
     const im=new Image(),u=URL.createObjectURL(file);
-    im.onload=()=>{const s=Math.min(1,512/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*s));cv.height=Math.max(1,Math.round(im.height*s));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):no(new Error('تعذّرت معالجة الصورة')),'image/jpeg',.85)};
+    im.onload=async()=>{
+      URL.revokeObjectURL(u);
+      let m=max||512;
+      for(let k=0;k<4;k++){
+        const sc=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+        cv.width=Math.max(1,Math.round(im.width*sc));cv.height=Math.max(1,Math.round(im.height*sc));
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        for(const q of [.85,.7,.55]){
+          const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));
+          if(!b)return no(new Error('تعذّرت معالجة الصورة'));
+          if(b.size<=1.9e6)return ok(b);   /* storage limit is 2 MB per file */
+        }
+        m=Math.round(m*.75);
+      }
+      no(new Error('الصورة كبيرة جدًا'));
+    };
     im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('ملف الصورة غير صالح'))};
     im.src=u;
   });
@@ -889,6 +990,34 @@ async function uploadImage(cid,file,old){
   const r=await sb.rpc('update_character_profile',{p_character:cid,p_image_path:path});
   if(r.error){await st.remove([path]);throw r.error}
   if(old)st.remove([old]);
+}
+async function uploadGallery(cid,files){
+  const list=[...files].filter(f=>f.type.startsWith('image/')&&f.size<=15e6);
+  if(!list.length)return toast('اختر صورًا صالحة (حتى 15 ميغابايت لكل صورة)',1);
+  busy=true;let ok=0,fail='';const st=sb.storage.from('character-images');
+  for(let i=0;i<list.length;i++){
+    toast(`جارٍ رفع الصورة ${i+1} من ${list.length}…`);
+    try{
+      const b=await resize(list[i],1600),path=`${S.p.id}/${cid}-g-${Date.now()}-${i}.jpg`;
+      const up=await st.upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
+      const r=await sb.rpc('add_character_image',{p_character:cid,p_path:path});
+      if(r.error){await st.remove([path]);throw r.error}
+      ok++;
+    }catch(e){fail=e.message||'تعذّر رفع الصورة'}
+  }
+  busy=false;await load();toast(ok?`تمت إضافة ${ok} صورة`+(fail?` — تعذّر بعضها: ${fail}`:''):fail,!ok);
+}
+async function replaceGallery(imgId,file){
+  if(!file.type.startsWith('image/')||file.size>15e6)return toast('اختر صورة صالحة (حتى 15 ميغابايت)',1);
+  busy=true;const st=sb.storage.from('character-images');
+  try{
+    const b=await resize(file,1600),path=`${S.p.id}/${S.det.id}-g-${Date.now()}.jpg`;
+    const up=await st.upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
+    const r=await sb.rpc('replace_character_image',{p_image:imgId,p_path:path});
+    if(r.error){await st.remove([path]);throw r.error}
+    if(r.data)st.remove([r.data]);
+    busy=false;closeModal();await load();toast('تم استبدال الصورة');
+  }catch(e){busy=false;toast(e.message||'تعذّر استبدال الصورة',1)}
 }
 async function createChar(){
   const nm=$('#cn').value.trim();if(!nm)return toast('اسم الشخصية إلزامي',1);
@@ -921,6 +1050,7 @@ async function doLogout(){
 }
 
 document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.flip){e.preventDefault();return flipPane(e.target.dataset.flip)}
   if(e.key!=='Enter'||!e.target.matches('input'))return;
   if(S.recovery)return $('#rcset')&&$('#rcset').click();
   if(!S.p){if(S.auth==='recover')return $('#rcsend')&&$('#rcsend').click();submitAuth()}
@@ -931,7 +1061,7 @@ document.addEventListener('click',async e=>{
 });
 async function onClick(e){
   if(e.target.id==='modal')return closeModal();
-  const t=e.target.closest('[data-o],[data-sk],[data-ske],[data-acc],[data-acc-ch],[data-iti],button');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-o],[data-sk],[data-ske],[data-acc],[data-acc-ch],[data-iti],[data-flip],button');if(!t)return;const d=t.dataset;
   if(d.x)return closeModal();
   if(d.ct){S.newType=d.ct;document.querySelectorAll('[data-ct]').forEach(b=>b.classList.toggle('on',b.dataset.ct===d.ct));const h=$('#cth');if(h)h.textContent=CT_HINT[d.ct];return}
   if(busy)return;
@@ -978,8 +1108,8 @@ async function onClick(e){
     return;
   }
   /* --- navigation --- */
-  if(d.t){go(()=>{S.tab=d.t;S.open=null;S.tview=null;S.tdata=null;S.tsel=null;TV.fit=true;S.det=null});if(d.t==='mine'){await loadDetail();paintDetail()}return}
-  if(d.o){go(()=>{S.open=d.o;S.det=null});await loadDetail();return paintDetail()}
+  if(d.t){go(()=>{S.pane={};S.tab=d.t;S.open=null;S.tview=null;S.tdata=null;S.tsel=null;TV.fit=true;S.det=null});if(d.t==='mine'){await loadDetail();paintDetail()}return}
+  if(d.o){go(()=>{S.pane={};S.open=d.o;S.det=null});await loadDetail();return paintDetail()}
   if(t.id==='back')return go(()=>{S.open=null;S.det=null});
   if(t.id==='tback')return go(()=>{S.tview=null;S.tdata=null});
   if(d.vt)return go(()=>{S.tview=d.vt;S.tdata=null;TV.fit=true});
@@ -1022,6 +1152,42 @@ async function onClick(e){
     if(!confirm('حذف هذه الشخصية نهائيًا؟'))return;
     const r=await act(()=>sb.rpc('dm_delete_character',{p_character:d.del}),'تم حذف الشخصية');
     if(r&&!r.error)go(()=>{S.open=null});return;
+  }
+  /* --- character information --- */
+  if(d.flip)return flipPane(d.flip);
+  if(d.ie)return infoEdit(d.ie);
+  if(d.tradd){const l=$('#trl');if(l){l.insertAdjacentHTML('beforeend',trRow(''));const i=l.querySelectorAll('input');i[i.length-1].focus()}return}
+  if(d.trdel){const r=t.closest('.trr');if(r)r.remove();return}
+  if(d.story){
+    const box=t.closest('.story'),sb2=box.querySelector('.sb'),op=!box.classList.contains('open');S.storyOpen[d.story]=op;
+    if(op){sb2.style.maxHeight=sb2.scrollHeight+'px';box.classList.add('open');setTimeout(()=>{sb2.style.maxHeight=''},420)}
+    else{sb2.style.maxHeight=sb2.scrollHeight+'px';void sb2.offsetWidth;box.classList.remove('open');sb2.style.maxHeight='9.6em'}
+    t.textContent=op?'عرض أقل':'قراءة المزيد';t.setAttribute('aria-expanded',op);return;
+  }
+  if(d.gadd){const f=$('#fg');f.dataset.c=d.gadd;return f.click()}
+  if(d.gv!==undefined)return lightbox(+d.gv);
+  if(d.grep){const f=$('#fi');f.dataset.mode='gimg';f.dataset.img=d.grep;f.dataset.c='';return f.click()}
+  if(d.gdel){
+    if(!confirm('حذف هذه الصورة؟'))return;
+    const r=await act(async()=>{const r0=await sb.rpc('delete_character_image',{p_image:d.gdel});if(!r0.error&&r0.data)sb.storage.from('character-images').remove([r0.data]);return r0},'تم حذف الصورة');
+    if(r&&!r.error)closeModal();return;
+  }
+  if(d.isave){
+    const cid=S.det.id;let call;
+    if(d.isave==='intro')call=()=>sb.rpc('save_character_info',{p_character:cid,p_patch:{introduction:$('#iin').value.trim()||null}});
+    else if(d.isave==='story'){
+      const v=$('#bgt').value;if([...v].length>4000)return toast('القصة لا تتجاوز 4000 حرف',1);
+      call=()=>sb.rpc('save_character_info',{p_character:cid,p_patch:{background:v.trim()?v:null}});
+    }else if(d.isave==='basic'){
+      const num=q=>{const v=$(q).value.trim();return v===''?null:Number(v)},age=num('#iag'),w=num('#iwt'),h=num('#iht');
+      if([age,w,h].some(x=>x!==null&&(!isFinite(x)||x<0)))return toast('قيمة غير صالحة',1);
+      if(age!==null&&!Number.isInteger(age))return toast('العمر يجب أن يكون عددًا صحيحًا',1);
+      call=()=>sb.rpc('save_character_info',{p_character:cid,p_patch:{age,weight:w,height:h}});
+    }else if(d.isave==='traits'){
+      const arr=[...document.querySelectorAll('#trl input')].map(i=>i.value.trim()).filter(Boolean);
+      call=()=>sb.rpc('save_character_traits',{p_character:cid,p_traits:arr});
+    }else return;
+    const r=await act(call,'تم الحفظ');if(r&&!r.error)closeModal();return;
   }
   /* --- pocket / immunities --- */
   if(d.itn)return itemModal(d.itn);
@@ -1091,7 +1257,7 @@ async function onClick(e){
     return act(()=>sb.rpc('dm_set_wheel_weights',{p_weights:o}),'تم حفظ احتمالات العجلة');
   }
   if(d.acc)return accModal(d.acc);
-  if(d.accCh){closeModal();S.tab='chars';S.tview=null;go(()=>{S.open=d.accCh;S.det=null});await loadDetail();return paintDetail()}
+  if(d.accCh){closeModal();S.tab='chars';S.tview=null;go(()=>{S.pane={};S.open=d.accCh;S.det=null});await loadDetail();return paintDetail()}
   if(d.adis){
     const u=S.accounts.find(x=>x.id===d.adis),dis=!u.is_disabled;
     if(!confirm((dis?'تعطيل':'تفعيل')+' الحساب «'+u.username+'»؟'))return;
@@ -1156,6 +1322,8 @@ let sqt;
 document.addEventListener('input',e=>{
   if(e.target.id==='sq'){S.shop.q=e.target.value.trim();clearTimeout(sqt);sqt=setTimeout(()=>shopLoad(true),350)}
   if(e.target.id==='dq'){S.dq=e.target.value.trim();paintDm()}
+  if(e.target.id==='iin'){const c=$('#iinc');if(c)c.textContent=[...e.target.value].length}
+  if(e.target.id==='bgt'){const c=$('#bgc');if(c)c.textContent=[...e.target.value].length}
   if(e.target.id==='aq'){S.aq=e.target.value.trim();paintAcc()}
   if(e.target.dataset&&e.target.dataset.w){
     const ins=[...document.querySelectorAll('[data-w]')],tot=ins.reduce((a,i)=>a+(Number(i.value)||0),0)||1;
@@ -1168,11 +1336,13 @@ document.addEventListener('change',async e=>{
     const f=e.target.files[0],mode=e.target.dataset.mode,cid=e.target.dataset.c;e.target.value='';
     if(!f)return;
     if(!f.type.startsWith('image/')||f.size>15e6)return toast('اختر صورة صالحة (حتى 15 ميغابايت)',1);
+    if(mode==='gimg'){return replaceGallery(e.target.dataset.img,f)}
     if(mode==='new'){S.newImg=f;const p=$('#cprev');if(p){p.innerHTML=`<img src="${URL.createObjectURL(f)}" alt="">`;const x=$('#cimgx');if(x)x.style.display='block'}return}
     if(busy)return;
     const old=S.chars.find(x=>x.id===cid).image_path;
     await act(()=>uploadImage(cid,f,old),'تم تحديث الصورة');return;
   }
+  if(i==='fg'){const fs=e.target.files,cid=e.target.dataset.c;const arr=[...fs];e.target.value='';if(arr.length&&!busy)await uploadGallery(cid,arr);return}
   if(i==='sr'){S.shop.rank=v;shopLoad(true)}
   if(i==='st'){S.shop.type=v;shopLoad(true)}
   if(i==='ss'){S.shop.sort=v;shopLoad(true)}
